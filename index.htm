@@ -317,7 +317,7 @@ function giftPriceLabel(p){
  return taiwanToday()<p.regularFrom?'首週':'非首週價'
 }
 function productDate(p){
- return [giftPriceLabel(p),saleDates(p)].filter(Boolean).join(' · ')
+ return [giftPriceLabel(p),saleDates(p)].filter(Boolean).join('•')
 }
 function saleDates(p){
  if(p.category!=='limited')return ''
@@ -325,7 +325,9 @@ function saleDates(p){
  if(preorder(p)){
    if(!p.startDate)return '預購中'
    const d=days(p.startDate)
-   return d<=7?'預購 · '+d+' 天後上架':'預購 · '+p.startDate.slice(5).replace('-','/')+' 上架'
+   if(d<=7)return '預購•'+d+'天後上架'
+   const [,month,day]=p.startDate.split('-').map(Number)
+   return '預購•'+month+'/'+day+'上架'
  }
  const d=days(p.endDate)
  return d>0&&d<=7?'剩餘 '+d+' 天':''
