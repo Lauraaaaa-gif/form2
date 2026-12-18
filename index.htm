@@ -209,6 +209,7 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 .item .delete:hover{color:white}
 .item .editrow{display:flex;align-items:end}
 .flag{display:block;color:var(--lilac);font-size:.88rem;margin:6px 17px 2px}
+.flag .expiry{color:#ffab62}
 .hint .flag{margin:0}
 .remember{display:flex;align-items:center;gap:10px;color:#d3d2df;cursor:pointer;font-size:.93rem}
 .remember input{accent-color:var(--lilac);width:18px;height:18px;margin:0;flex:none}
@@ -316,19 +317,25 @@ function giftPriceLabel(p){
  if(p.category!=='limited'||!p.regularFrom)return ''
  return taiwanToday()<p.regularFrom?'首週價':'非首週價'
 }
-function productDate(p){
- return [giftPriceLabel(p),saleDates(p)].filter(Boolean).join(' · ')
+function daysUntil(date){
+ return Math.round((Date.parse(date)-Date.parse(taiwanToday()))/86400000)
 }
-function saleDates(p){
+function launchText(p){
+ if(!p.startDate||!preorder(p))return ''
+ const d=daysUntil(p.startDate)
+ if(d>0&&d<=7)return d+'天後上架'
+ if(!(d>7))return ''
+ const [,month,day]=p.startDate.split('-').map(Number)
+ return month+'/'+day+'上架'
+}
+function productDateMarkup(p){
  if(p.category!=='limited')return ''
- const days=d=>Math.round((Date.parse(d)-Date.parse(taiwanToday()))/86400000)
- if(preorder(p)){
-   if(!p.startDate)return '預購中'
-   const d=days(p.startDate)
-   return d<=60?'預購 · '+d+' 天後上架':'預購 · '+p.startDate.slice(5).replace('-','/')+' 上架'
+ const parts=[giftPriceLabel(p),launchText(p)].filter(Boolean).map(escapeText)
+ if(!preorder(p)&&p.endDate){
+   const d=daysUntil(p.endDate)
+   if(d>0&&d<=7)parts.push('<span class="expiry">'+d+'天後下架</span>')
  }
- const d=days(p.endDate)
- return d>0&&d<=7?'剩餘 '+d+' 天':''
+ return parts.length?'<span class="flag">'+parts.join('•')+'</span>':''
 }
 function readAPI(action,params={}){
  return new Promise((resolve,reject)=>{
@@ -488,13 +495,14 @@ function card(k){
  <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
  <span class="art${p.imageUrl?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name">${escapeText(p.name)}</span>
- ${productDate(p)?'<span class="flag">'+escapeText(productDate(p))+'</span>':''}</button>
+ ${productDateMarkup(p)}</button>
  <div class="bill"><span class="price"><span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
 function lines(edit=false){
  return entries().map(k=>{
  const p=products[k]
- return `<div class="item"><div class="thumb">${imageFor(p)}</div><div>${escapeText(p.name)}${preorder(p)?'<small>預購中</small>':''}${edit?`<span class="editrow">${counter(k)}<button class="delete" data-act="remove" data-id="${k}" aria-label="移除 ${escapeText(p.name)}">${icon('x')}</button></span>`:`<small>${money(p.price)} × ${cart[k]}</small>`}</div><strong>${money(cart[k]*p.price)}</strong></div>`
+ const launch=launchText(p)
+ return `<div class="item"><div class="thumb">${imageFor(p)}</div><div>${escapeText(p.name)}${launch?'<small>'+escapeText(launch)+'</small>':''}${edit?`<span class="editrow">${counter(k)}<button class="delete" data-act="remove" data-id="${k}" aria-label="移除 ${escapeText(p.name)}">${icon('x')}</button></span>`:`<small>${money(p.price)} × ${cart[k]}</small>`}</div><strong>${money(cart[k]*p.price)}</strong></div>`
  }).join('')
 }
 function summary(edit){return count()?'<div class="summary">'+lines(edit)+'</div>':empty}
