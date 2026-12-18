@@ -1410,11 +1410,11 @@
 
 @media (max-width: 780px) {
   html {
-    scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
   }
 
   .container {
-    padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(134px + env(safe-area-inset-bottom, 0px));
   }
 
   #customerDetails {
@@ -1423,23 +1423,26 @@
 
   .mobile-checkout-bar {
     position: fixed;
-    inset: auto 0 0;
+    inset: auto max(10px, env(safe-area-inset-right, 0px))
+      calc(8px + env(safe-area-inset-bottom, 0px))
+      max(10px, env(safe-area-inset-left, 0px));
     /* Keep the order result overlay above the shortcuts. */
     z-index: 9;
     display: block;
-    padding: 8px max(14px, env(safe-area-inset-right, 0px))
-      calc(9px + env(safe-area-inset-bottom, 0px))
-      max(14px, env(safe-area-inset-left, 0px));
-    background: #fff;
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -4px 18px rgba(16, 36, 61, 0.09);
+    width: auto;
+    max-width: 480px;
+    margin-inline: auto;
   }
 
   .mobile-checkout-inner {
-    max-width: 480px;
-    margin-inline: auto;
     display: grid;
-    gap: 6px;
+    gap: 9px;
+    padding: 9px 10px 10px;
+    border: 1px solid #d7e2ed;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(16, 36, 61, .10),
+      0 12px 30px rgba(16, 36, 61, .13);
   }
 
   .mobile-checkout-info {
@@ -1447,18 +1450,38 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    padding: 0 3px 7px;
+    border-bottom: 1px solid #e8eef4;
   }
 
   .mobile-selected-count {
-    padding: 2px 8px;
+    flex: none;
+    padding: 2px 9px;
     border-radius: 99px;
-    background: #edf2f7;
-    color: #334d68;
+    background: #edf3f9;
+    color: #304c68;
     font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mobile-checkout-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .mobile-total-label {
+    flex: none;
+    color: #52667e;
+    font-size: 11px;
     font-weight: 700;
   }
 
   .mobile-total-price {
+    min-width: 0;
     color: var(--navy);
     font-size: clamp(18px, 5.5vw, 23px);
     font-weight: 800;
@@ -1475,26 +1498,44 @@
   }
 
   .mobile-checkout-button {
-    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
     margin: 0;
     padding: 6px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: #173a60;
+    border: 1px solid #143854;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #244d75, #142f4e);
     color: #fff;
+    box-shadow: 0 2px 5px rgba(20, 47, 78, .15);
     font-size: 15px;
     font-weight: 800;
     line-height: 1.25;
+    --dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%2212%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%209h6M9%2013h6M9%2017h4%22%2F%3E%3C%2Fsvg%3E");
+  }
+
+  .mobile-checkout-button::before {
+    content: "";
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    background-color: currentColor;
+    -webkit-mask: var(--dock-icon) center / contain no-repeat;
+    mask: var(--dock-icon) center / contain no-repeat;
   }
 
   .mobile-checkout-button--details {
-    border-color: #cbd8e5;
-    background: #f3f7fb;
-    color: #173a60;
+    border-color: #d3e0ed;
+    background: #eef4fa;
+    color: #183b5e;
+    box-shadow: none;
+    --dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M5%2020v-1.5a7%205%200%200%201%2014%200V20%22%2F%3E%3C%2Fsvg%3E");
   }
 
   .mobile-checkout-button:active:not(:disabled) {
-    filter: brightness(0.9);
+    filter: brightness(.9);
   }
 
   .mobile-checkout-button:focus-visible {
@@ -1503,9 +1544,11 @@
   }
 
   .mobile-checkout-button:disabled {
-    background: #e2e8ef;
-    color: #4c6076;
+    border-color: #e0e7ef;
+    background: #edf1f6;
+    color: #566980;
     opacity: 1;
+    box-shadow: none;
     cursor: not-allowed;
   }
 }
@@ -1746,7 +1789,10 @@
   <div class="mobile-checkout-inner">
     <div class="mobile-checkout-info">
       <span id="mobileSelectedCount" class="mobile-selected-count">已選 0 件</span>
-      <strong id="mobileTotalPrice" class="mobile-total-price">NT$ 0</strong>
+      <div class="mobile-checkout-total">
+        <span class="mobile-total-label">合計</span>
+        <strong id="mobileTotalPrice" class="mobile-total-price">NT$ 0</strong>
+      </div>
     </div>
     <div class="mobile-checkout-actions" role="group" aria-label="訂單快捷鍵">
       <button type="button" id="mobileDetailsButton"
