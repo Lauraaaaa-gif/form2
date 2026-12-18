@@ -1165,7 +1165,7 @@
   border-bottom: none;
 }
 
-/* 手機版也維持簡潔排列 */
+/* 手機商品列：縮短留白，保留完整觸控範圍 */
 @media (max-width: 480px) {
   #products {
     display: block;
@@ -1173,13 +1173,129 @@
 
   #products > .product,
   #products > .product:last-child {
-    padding: 16px 8px;
+    padding: 8px 6px;
     min-height: auto;
     height: auto;
+    gap: 7px;
   }
 
   #products > .product:not(:last-child) {
     border-bottom: 1px solid #e9eef4;
+  }
+
+  #products > .product.is-selected {
+    background: #eef5fc;
+    border-radius: 9px;
+  }
+
+  #products > .product .product-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 7px;
+  }
+
+  #products .product-info {
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 3px 5px;
+  }
+
+  #products .product-name {
+    flex: 0 0 100%;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  #products .price {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  #products .release-tag,
+  #products .countdown-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  #products .quantity {
+    gap: 0;
+  }
+
+  #products .quantity span {
+    min-width: 18px;
+    color: var(--navy);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #products .quantity button {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--navy);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  #products .quantity button::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    z-index: -1;
+    border: 1px solid #d8e3ee;
+    border-radius: 9px;
+    background: #f1f5fa;
+  }
+
+  #products .quantity button:last-child {
+    color: #fff;
+  }
+
+  #products .quantity button:last-child::before {
+    border-color: #24476b;
+    background: #24476b;
+  }
+
+  #products .quantity button:active::before {
+    filter: brightness(.88);
+  }
+
+  #products .quantity button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+  }
+}
+
+/* 留更多文字寬度給小手機，觸控按鈕仍維持 44px。 */
+@media (max-width: 360px) {
+  #products > .product,
+  #products > .product:last-child {
+    padding-inline: 4px;
+    gap: 5px;
+  }
+
+  #products > .product .product-image {
+    width: 34px;
+    height: 34px;
+  }
+
+  #products .product-name {
+    font-size: 13px;
+  }
+
+  #products .quantity span {
+    min-width: 15px;
   }
 }
 
@@ -2115,7 +2231,8 @@ const list = PRODUCTS.filter(p => {
 
 
 
-      const row = createText("div", "product", "");
+      const quantitySelected = cart[p.id] || 0;
+      const row = createText("div", quantitySelected > 0 ? "product is-selected" : "product", "");
 
       const info = createText("div", "product-info", "");
 
@@ -2186,7 +2303,7 @@ if (remainingDays !== null) {
 
       minus.setAttribute("aria-label", `減少${p.name}數量`);
 
-      const amount = createText("span", "", String(cart[p.id] || 0));
+      const amount = createText("span", "", String(quantitySelected));
 
       const plus = createText("button", "", "+");
 
