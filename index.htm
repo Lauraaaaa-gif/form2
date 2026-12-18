@@ -1,1244 +1,521 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#153e30">
+<meta name="theme-color" content="#0b0b0e">
 <title>Bai Xi｜第五人格代儲・代送</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23c0aaff' d='M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--ink:#17231e;--muted:#4f6257;--ground:#f2f5ef;--line:#d9e4d9;--green:#153e30;--mint:#dff0d6;--lime:#d2f4a0;--white:#fff;--danger:#973d3d}
+:root{color-scheme:dark;--bg:#0b0b0e;--surface:#151519;--edge:#2b2b32;--dim:#a3a3ae;--lilac:#c4afff;--text:#f8f8fb;font:100%/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",Arial,sans-serif}
 *{box-sizing:border-box}
+body,h1,h2,h3,p,button,ul,ol,dl,dd{margin:0}
+body{background:var(--bg);color:var(--text);min-height:100vh;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .16s,color .16s,border-color .16s;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus,textarea:focus{outline:2px solid var(--lilac);outline-offset:3px}
+svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
-body:has(dialog[open]){overflow:hidden}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #387a61;outline-offset:3px}
-h1,h2,h3,p{margin:0}.muted{color:var(--muted)}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.17em}
-.top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.top-inner{max-width:1160px;margin:auto;min-height:66px;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.wordmark{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.065em;font-size:21px;white-space:nowrap}
-.mark{width:33px;height:33px;display:grid;place-items:center;background:var(--green);color:var(--lime);border-radius:9px;font-size:14px;font-weight:900;letter-spacing:-.07em}
-.header-bag{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:750;white-space:nowrap}
-.header-bag span{background:var(--mint);min-width:22px;padding:0 4px;border-radius:100px;text-align:center;font-variant-numeric:tabular-nums}
-.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.store{max-width:1160px;margin:auto;padding:24px 24px 56px}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:220px;padding:clamp(22px,5vw,54px);border-radius:25px;background:var(--green);color:#fff}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:clamp(180px,35vw,510px);aspect-ratio:1;border:1px solid #caecad6b;border-radius:28%;transform:rotate(33deg);right:-3%;top:-46%}
-.hero::after{right:-5%;top:2%;box-shadow:0 0 0 20px #bddeae16,0 0 0 41px #def5c91f,0 0 0 66px #d8f6cb10;background:linear-gradient(120deg,#34684f,#275642)}
-.hero .eyebrow{color:var(--lime);margin-bottom:9px}
-.hero h1{font-size:clamp(28px,5vw,59px);letter-spacing:-.03em;line-height:1.12;font-weight:850}
-.hero p:last-child{margin-top:9px;color:#edf5e9;font-size:14px}
-.catalog{margin-top:27px}
-.catalog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-bottom:11px}
-.catalog-head .eyebrow{color:#436650}
-.catalog-head h2{font-size:25px;line-height:1.22;margin-top:3px}
-#catalogLabel{color:var(--muted);font-size:13px;text-align:right}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:11px}
-.tab{min-height:45px;position:relative;border:0;border-bottom:3px solid transparent;background:transparent;padding:7px clamp(5px,2vw,17px);font-size:14px;font-weight:750;color:var(--muted);white-space:nowrap}
-.tab.active{border-bottom-color:var(--green);color:var(--green)}
-.hot-badge{background:var(--mint);font-size:9px;padding:1px 3px;border-radius:3px;margin-left:3px;color:var(--green)}
-#products{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
-#products>p{padding:14px;background:var(--white);border:1px solid var(--line);border-radius:12px}
-.product{min-width:0;display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.product.is-selected{background:#e9f5e5;border-color:#b3d2b2}
-.product-image{flex:none;width:44px;height:44px;object-fit:cover;border-radius:7px;background:var(--mint)}
-.product-info{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px}
-.product-name{flex:0 0 100%;max-width:100%;overflow-wrap:anywhere;font-size:15px;font-weight:800;line-height:1.3}
-.price{font-size:14px;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
-.release-tag,.countdown-tag{font-size:11px;line-height:1.25;border-radius:4px;padding:1px 4px;color:#285642;background:#e6f2de}
-.countdown-tag{color:#73401e;background:#f6e8d4}
-.quantity{display:flex;align-items:center;flex:none}
-.quantity span{min-width:17px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
-.quantity button{width:44px;height:44px;position:relative;isolation:isolate;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:transparent;color:var(--green);font-size:20px;line-height:1}
-.quantity button::before{content:"";position:absolute;inset:5px;z-index:-1;border:1px solid #d1dfd2;border-radius:8px;background:#f5f8f4}
-.quantity button:last-child::before{border-color:#b8d4a6;background:var(--lime)}
-.quantity button:active::before{filter:brightness(.90)}
-.help{margin:14px 0 0;color:var(--muted);font-size:13px}
-.footer{max-width:1160px;margin:auto;border-top:1px solid var(--line);padding:20px 24px;color:var(--muted);font-size:12px}
-.store-dock{display:none}
-.primary,.secondary{min-height:44px;padding:9px 14px;border:1px solid transparent;border-radius:10px;font-size:15px;font-weight:800;line-height:1.3}
-.primary{background:var(--green);color:white}
-.primary:not(:disabled):active{background:#245c46}
-.primary:disabled{background:#e3eae2;color:#566559}
-.secondary{background:#fff;border-color:var(--line);color:var(--green)}
-.bag{position:fixed;inset:0 0 0 auto;width:min(100%,490px);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);box-shadow:-14px 0 55px #11251c44;overflow:hidden}
-.bag::backdrop{background:#1429219c}
-.bag-frame{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.bag-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(13px + env(safe-area-inset-top,0px)) 18px 12px;border-bottom:1px solid var(--line)}
-.bag-head .eyebrow{color:#43715a;margin-bottom:2px}
-.bag-head h2{font-size:25px;line-height:1.2}
-.close-bag{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:100px;background:#f3f7f2;font-size:22px;line-height:1}
-.bag-content{overflow:auto;overscroll-behavior:contain;padding:16px 18px}
-.bag-content section:focus{outline:none}
-.bag-intro{font-size:14px;color:var(--muted);margin-bottom:13px}
-.empty-bag{text-align:center;border:1px dashed #bfd2bf;background:#f5f9f3;padding:24px 10px;border-radius:12px;color:var(--muted)}
-.summary-line{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 0;border-bottom:1px solid var(--line);min-height:50px;color:var(--ink)}
-.summary-name{font-size:14px;font-weight:750;overflow-wrap:anywhere;min-width:0}
-.summary-right{display:flex;align-items:center;gap:6px;flex:none;font-variant-numeric:tabular-nums;font-size:14px}
-.remove-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ebdfdc;border-radius:9px;background:#fff8f7;color:var(--danger)}
-.field{margin-bottom:13px}.field label{display:block;margin-bottom:5px;font-size:14px;font-weight:750}.required{color:var(--danger)}
-.field input,.field textarea,#orderResult{width:100%;display:block;padding:10px 12px;border:1px solid #bfcfc1;border-radius:9px;background:white;scroll-margin:10px}
-.field input{min-height:46px}.field textarea,#orderResult{resize:vertical}
-.remember{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
-.remember input{accent-color:var(--green);margin-top:4px}
-.message{font-size:13px;color:var(--muted);margin-top:6px}
-.notice{margin:12px 0 0;border-radius:9px;background:#eef6e9;color:#2a513c;padding:10px 12px;font-size:13px}
-.bag-actions{padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:white}
-.bag-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px;font-size:13px;font-weight:750}
-.bag-total strong{font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
-#selectedCountLabel{color:var(--muted);margin-left:5px;font-size:12px;font-weight:500}
-.action-row{display:flex;gap:8px}
-.action-row .primary{flex:1;min-width:0}
-#orderResult{min-height:196px;margin:12px 0;font-size:14px}
-.success-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:23px;margin-bottom:10px}
-@media(min-width:845px){#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){
- .top-inner{min-height:58px;padding:6px max(13px,env(safe-area-inset-right,0px)) 6px max(13px,env(safe-area-inset-left,0px))}
- .store{padding:12px 13px calc(100px + env(safe-area-inset-bottom,0px))}
- .hero{min-height:148px;padding:19px 15px;border-radius:16px}.hero p:last-child{font-size:13px}
- .hero::before{top:-34%;right:-16%}.hero::after{right:-20%;top:17%;opacity:.65}
- .catalog{margin-top:16px}.catalog-head h2{font-size:22px}
- .product{padding:7px 5px}.product-name{font-size:14px}
- .store-dock{display:block;position:fixed;z-index:5;left:max(9px,env(safe-area-inset-left,0px));right:max(9px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto}
- .store-dock button{width:100%;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;background:var(--green);border:1px solid #265845;border-radius:14px;box-shadow:0 7px 25px #193b3148;color:white;text-align:left}
- .dock-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800}
- .dock-total{display:grid;text-align:right;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
- .dock-total small{font-size:10px;color:#e1efd9;font-weight:600}
- .footer{display:none}
- .bag[data-view="cart"]{
-   inset:auto 0 0;
-   height:min(80dvh, max(312px, calc(246px + var(--bag-lines, 1) * 60px)));
-   border-radius:20px 20px 0 0;
- }
- .bag[data-view="cart"] .bag-head{padding-top:13px}
+.wrap{width:min(1140px,91%);margin:auto}
+header{border-bottom:1px solid #242428}
+header .wrap,.brand,.toolbar,.row,.tools,.tabs,.title,.stepper,.head,.counter,.between,.bill,.summary,.item,.mobilebar,.totals,.cost,.back{display:flex;align-items:center}
+header .wrap,.between,.head,.totals,.bill,.mobilebar{justify-content:space-between}
+header .wrap{height:76px}
+.brand{gap:11px;font:bold 1.38rem/1 Arial,sans-serif;letter-spacing:.085em}
+.brand svg{width:43px;height:37px;stroke:none}
+.toolbar{gap:22px;color:#c4c4cd;font-size:.9rem}
+.toolbar button{min-height:44px}
+.toolbar button:hover,.textbtn:hover,.back:hover{color:var(--lilac)}
+.divider{height:16px;width:1px;background:#38383e}
+.stepper{padding:0;list-style:none;justify-content:center;margin:42px auto 48px;width:min(670px,80%)}
+.stepper li{display:flex;align-items:center;flex:1}
+.stepper li:last-child{flex:0}
+.stepper li:not(:last-child)::after{content:"";height:1px;flex:1;background:#36363f;margin:0 clamp(16px,2vw,34px)}
+.stepper li.passed::after{background:#8f7dbd}
+.stepper button{white-space:nowrap;gap:12px;font-size:1rem;font-weight:500;color:#92929f;letter-spacing:.035em}
+.stepper span{font:600 .94rem/1 Arial;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#17171c;border:1px solid #383840;color:#aaaab4}
+.stepper .current button{color:#f6f5fc;font-weight:650}
+.current span,.passed span{color:#15111d;background:var(--lilac);border-color:transparent}
+.current span{box-shadow:0 0 0 5px #be9dff10}
+.passed button{color:var(--lilac)}
+.passed svg{width:18px;stroke-width:2.5}
+main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(315px,1fr);gap:clamp(22px,2.65vw,38px);align-items:start;padding-bottom:56px}
+.head{min-height:46px;margin-bottom:24px;gap:12px}
+h1{font-size:1.88rem;line-height:1.3;letter-spacing:.035em;font-weight:700;outline:none}
+h2{font-size:1.22rem;letter-spacing:.035em;font-weight:650}
+.tabs{background:#17171c;padding:4px;border-radius:12px;border:1px solid #29292f;gap:3px}
+.tabs button{border-radius:8px;height:36px;padding:0 22px;color:#a4a4b0;font-size:.94rem;font-weight:550}
+.tabs svg{width:18px}
+.tabs [aria-pressed=true]{background:#393444;color:#d7c9ff;box-shadow:inset 0 0 0 1px #a68aea47}
+.tabs button:hover{color:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(100% 73% at 50% 27%,#292637 0%,#1c1b23 49%,#16161b 95%);border:1px solid #303038;border-radius:18px;transition:border-color .18s,background-color .18s;min-width:0}
+.card.selected{border-color:#c2abff;box-shadow:inset 0 0 0 1px #b298fa47;background:radial-gradient(100% 90% at 50% 25%,#38304e,#221e2d 70%)}
+.add{position:static;display:flex;flex-direction:column;gap:0;width:100%;align-items:stretch;text-align:left}
+.add:after{content:"";position:absolute;inset:0;border-radius:inherit}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1.55;margin-top:5px;pointer-events:none}
+.art:before{content:"";position:absolute;inset:70% 18% 9%;background:radial-gradient(ellipse,#07050fd6 0%,transparent 68%);filter:blur(3px)}
+.art img{position:absolute;display:block;width:98%;height:auto;filter:drop-shadow(0 5px 7px #0c071e55);transition:transform .25s}
+.shine{position:absolute;left:20%;top:24%;width:9px;height:9px;opacity:.86;background:#dacfff;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.shine.sm{left:79%;top:63%;width:6px;height:6px}
+.card:nth-child(even) .shine{left:77%;top:22%}
+.card:nth-child(even) .sm{left:15%;top:58%}
+.card:nth-child(n+4) .sm{top:36%;left:12%}
+.card:nth-child(3n) .shine:not(.sm){top:12%;left:67%}
+.name{font-size:1.18rem;line-height:1.4;letter-spacing:.01em;font-weight:650;margin:2px 18px 0}
+.bill{margin:3px 16px 16px 18px;min-height:34px;gap:2px}
+.price{font:600 1rem/1.4 Arial,sans-serif;color:var(--lilac)}
+.plus,.counter button,.square{width:34px;height:34px;border-radius:50%;background:#2b2b33;border:1px solid #3a3a43;color:white}
+.plus{margin-top:-12px}
+.plus svg{width:19px}
+.counter,.plus{position:relative;z-index:1}
+.counter{background:#282630;gap:0;border-radius:22px;border:1px solid #443d53}
+.counter button{width:30px;height:32px;background:transparent;border:0;color:var(--lilac)}
+.counter button svg{width:16px}
+.counter b{font-size:.92rem;text-align:center;min-width:21px;font-weight:550}
+@media(hover:hover){
+ .card:hover{border-color:#796894}.card:hover .art img{transform:translateY(-3px) scale(1.045)}
+ .card:hover .plus,.plus:hover,.counter button:hover,.square:hover{background:var(--lilac);color:#131217}
 }
-@media(max-width:360px){.tab{font-size:13px}.product{gap:5px}.product-image{width:33px;height:33px}.product-name{font-size:13px}}
+.panel,dialog{background:var(--surface);border:1px solid var(--edge);border-radius:20px}
+aside{position:sticky;top:22px;padding:26px 26px 25px}
+.title{gap:11px}
+.title svg{width:23px;height:23px;color:var(--lilac)}
+.badge{display:inline-grid;place-items:center;min-width:25px;height:24px;padding:0 7px;background:#2c2937;color:#d2c0ff;border-radius:8px;font:600 .875rem/1 Arial}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--dim);font-size:.95rem;min-height:clamp(222px,19vw,266px);padding:0 0 18px}
+.empty svg{width:139px;height:115px;stroke-width:1.5}
+.summary{flex-direction:column;align-items:stretch;min-height:clamp(222px,19vw,266px);padding:18px 0 20px;gap:4px}
+.item{gap:10px;padding:11px 0}
+.item+.item{border-top:1px solid #292930}
+.thumb{display:grid;place-items:center;flex-shrink:0;background:#24232c;width:54px;height:54px;border-radius:10px;overflow:hidden}
+.thumb img{width:117%;max-width:unset;justify-self:center}
+.item div:nth-child(2){flex:1;font-weight:550;font-size:.96rem}
+.item small{display:block;font-size:.875rem;font-weight:400;color:var(--dim);margin-top:3px}
+.item .counter{display:inline-flex;margin-top:6px}
+.item .counter button{height:27px;width:29px}
+.item strong{font:600 .975rem/1.5 Arial;white-space:nowrap}
+.totals{border-top:1px solid #303038;padding:24px 0;gap:12px;font-size:1rem}
+.cost{font:600 1.65rem/1.2 Arial;align-items:baseline;gap:6px}
+.cost small{font-size:1.06rem}
+.primary,.secondary{width:100%;height:52px;display:flex;border-radius:12px;font-weight:650;font-size:1.02rem;gap:10px}
+.primary{color:#1c152c;background:var(--lilac)}
+.primary:hover{background:#d5c4ff}
+.primary:active{background:#ad91f7}
+.secondary{background:#26262d;border:1px solid #35353e}
+.secondary:hover{background:#303038}
+.back{color:#b4b3be;gap:7px;margin:16px auto 0;font-size:.95rem;padding:5px 10px}
+.textbtn{font-size:.9rem;color:#c9bcf4;font-weight:500;min-height:30px}
+.mobilebar{display:none}
+.form,.review{padding:28px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.97rem;color:#efeff5;font-weight:500}
+label small{color:var(--dim);font-weight:400;font-size:.875rem}
+input,textarea{margin-top:10px;display:block;background:#0f0f13;border:1px solid #35353e;width:100%;padding:13px 14px;border-radius:10px;font-size:1rem;font-weight:400}
+textarea{resize:vertical;min-height:98px}
+input::placeholder,textarea::placeholder{color:#858591}
+.hint{font-size:.9rem;color:var(--dim);line-height:1.75}
+.review+.review{margin-top:18px}
+.review h2{font-size:1.1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:16px 22px;margin-top:20px}
+dt{color:var(--dim)}
+dd{justify-self:end;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.review .item:first-of-type{margin-top:8px}
+.review .totals{padding:18px 0 0;margin-top:8px}
+.review .cost{font-size:1.3rem}
+.review .hint{margin-top:20px;border-top:1px solid var(--edge);padding-top:18px}
+dialog{color:var(--text);padding:24px;width:min(440px,92vw);max-height:85dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#050508c2;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+dialog .between{margin-bottom:20px}
+dialog h3{font-size:1rem;margin:20px 0 5px}
+dialog .primary,dialog .secondary{margin-top:14px}
+dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0}
+.record{width:100%;padding:16px 0;text-align:left;justify-content:space-between;border-bottom:1px solid var(--edge)}
+.record:hover{color:var(--lilac)}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:10;background:#f3f0fb;color:#131218;padding:12px 20px;border-radius:12px;font-weight:550;white-space:nowrap;font-size:.94rem;box-shadow:0 6px 20px #0004}
+@media(max-width:1120px){
+ .wrap{width:93%}main{gap:22px;grid-template-columns:minmax(0,1fr) 310px}
+ .grid{gap:12px}.bill{margin:3px 12px 13px}.name{margin-left:12px;margin-right:12px;font-size:1.1rem}
+ aside{padding:22px}.art{aspect-ratio:1.4}.price{font-size:.95rem}
+ .selected .counter button{width:27px}
+}
+@media(max-width:950px){
+ .wrap{width:min(92%,740px)}main{display:block;padding-bottom:125px}
+ aside{display:none}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;padding:14px 4% calc(14px + env(safe-area-inset-bottom));background:#151519fa;box-shadow:0 -5px 28px #0003;border-top:1px solid #303038;gap:10px;z-index:4}
+ .mobilebar .primary{width:42%;max-width:275px;height:50px}
+ .stepper{width:92%;margin:34px auto 38px}.cost{font-size:1.35rem}.cost small{font-size:1rem}
+ .bag{position:relative;color:var(--lilac);width:40px;height:42px;display:grid;place-items:center;margin-right:7px}
+ .bag svg{width:26px;height:26px}
+ .bag sup{position:absolute;top:0;right:-3px;font:600 .75rem/18px Arial;min-width:18px;padding:0 3px;background:var(--lilac);color:#161322;border-radius:12px}
+ .mobilebar .back{margin:0;padding:0 5px 0 0;height:42px}
+ #toast{bottom:107px}.head{margin-bottom:20px}
+ .selected .counter{position:relative;right:auto;top:auto}
+}
+@media(max-width:700px){
+ header .wrap{height:62px}.brand{font-size:1.1rem;gap:7px}.brand svg{width:34px}
+ .toolbar{gap:13px;font-size:.875rem}.toolbar button{gap:5px}.toolbar svg{width:18px}
+ .stepper{width:100%;margin:26px 0 28px}
+ .stepper button{font-size:.88rem;gap:6px;letter-spacing:0}
+ .stepper span{width:26px;height:26px;font-size:.83rem}.current span{box-shadow:0 0 0 3px #be9dff0e}
+ .stepper li:not(:last-child)::after{margin:0 9px}
+ .head{min-height:38px;margin-bottom:16px}h1{font-size:1.45rem}
+ .tabs{padding:3px;border-radius:10px}.tabs button{font-size:.88rem;height:32px;gap:6px;padding:0 13px}.tabs svg{width:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{border-radius:15px}.art{aspect-ratio:1.6;margin-top:4px}
+ .name{font-size:1.02rem;margin-top:0}.bill{margin:0 10px 10px 12px}.plus{width:32px;height:32px}
+ .counter button{height:30px;width:27px}.counter b{min-width:16px;font-size:.88rem}
+ .form,.review{padding:18px;border-radius:14px}.form{grid-template-columns:1fr;gap:20px}
+ .hint{font-size:.875rem}.mobilebar .primary{font-size:.97rem}
+ dialog{padding:20px}.empty{min-height:180px}.summary{min-height:0}
+ .mobilebar .cost{gap:4px;font-size:1.22rem}.mobilebar .cost small{font-size:.9rem}
+ .mobilebar .row{gap:4px}
+}
+@media(max-width:430px){
+ .selected .counter button{width:26px} .selected .price{font-size:.875rem;letter-spacing:-.02em}.selected .bill{margin-right:6px;margin-left:8px}
+ .bill{min-height:32px}.price{white-space:nowrap}
+ .toolbar{gap:12px}.toolbar .divider{display:none}
+ .toolbar button:first-child span{display:none}
+ .stepper li:not(:last-child)::after{margin:0 7px}
+}
+@media(max-width:365px){
+ .stepper button{font-size:.82rem;gap:4px}.stepper span{width:23px;height:23px}.stepper li:not(:last-child)::after{margin:0 4px}
+ .tabs button{padding:0 9px}.mobilebar .primary{width:38%}.mobilebar .back{font-size:.875rem}
+ .price{font-size:.88rem}.name{font-size:.96rem}.bill{margin-left:10px}
+}
+@media(max-width:380px){
+ .selected .price .prefix{display:none}.selected .bill{margin:0 5px 10px 8px}.selected .counter button{width:25px}
+ .mobilebar .row{gap:0}.mobilebar .bag{width:30px;margin-right:4px}.mobilebar .cost{font-size:1rem}.mobilebar .cost small{font-size:.875rem}
+ .mobilebar .primary{flex:1;white-space:nowrap;font-size:.93rem}
+}
+@media(min-width:951px) and (max-width:1000px){
+ .selected .bill{margin-left:10px;margin-right:7px}.selected .price{font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs button{padding:0 16px}
+.head .tabs button:last-child[aria-pressed=true]{background:#40344f}
+.grid .name{overflow-wrap:anywhere}
+.grid .featured .name{font-size:1.04rem;margin-top:14px}
+.grid .price{white-space:nowrap}
+.art.photo{overflow:hidden;border-radius:17px 17px 0 0;margin-top:0;aspect-ratio:1.4;background:#111116}
+.art.photo img,.thumb img.sheet{width:100%;height:100%;object-fit:contain}
+.art.photo i{display:none}
+.thumb{position:relative}.thumb img.sheet{position:absolute;inset:0}
+.thumb img{max-height:100%}
+.item div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.item .delete{width:28px;height:36px;color:var(--dim);margin-left:2px}
+.item .delete svg{width:17px}
+.item .delete:hover{color:white}
+.item .editrow{display:flex;align-items:end}
+.flag{display:block;color:var(--lilac);font-size:.88rem;margin:6px 17px 2px}
+.hint .flag{margin:0}
+.remember{display:flex;align-items:center;gap:10px;color:#d3d2df;cursor:pointer;font-size:.93rem}
+.remember input{accent-color:var(--lilac);width:18px;height:18px;margin:0;flex:none}
+.notice,.loading{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--dim);padding:28px 10px;flex-wrap:wrap}
+.loading{padding:0 0 18px}
+.skeleton{aspect-ratio:1;border:1px solid var(--edge);border-radius:18px;background:linear-gradient(105deg,#141419 25%,#21202b 50%,#141419 75%);background-size:200% 100%;animation:shimmer 1.7s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+.primary:disabled{background:#9385b7;color:#191621}
+aside .summary{max-height:max(250px,calc(100dvh - 335px));overflow:auto;scrollbar-width:thin}
+body.pending :is([data-act="edit"],[data-act="details"],[data-act="back"]){display:none}
+dialog li{margin:10px 0}
+@media(max-width:1120px){.flag{margin-left:12px}.tabs button{padding:0 12px}}
+@media(max-width:700px){
+ .head:has(.tabs){align-items:start;flex-direction:column;gap:16px}.head .tabs{width:100%}
+ .tabs button{padding:0 3px;flex:1.2;height:36px;white-space:nowrap}
+ .tabs button:first-child{flex:.87}
+ .grid .featured .name{font-size:1rem;margin-top:10px}
+ .flag{margin-right:6px;font-size:.86rem}
+ .item{gap:8px}.item strong{font-size:.9rem}.thumb{width:44px;height:44px}
+ .form{gap:18px}
+ .mobilebar .primary{white-space:nowrap}
+}
+@media(max-width:365px){.tabs button svg{display:none}.review .thumb{display:none}.item .delete{width:24px}.mobilebar .row .bag{width:25px}.mobilebar .row .cost small{display:none}.mobilebar .row .cost:before{content:"$";font-size:.9rem}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-inner">
-  <div class="wordmark"><span class="mark" aria-hidden="true">BX</span> Bai Xi</div>
-  <button class="header-bag" type="button" data-open-bag aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> 購物袋 <span id="headerBagCount">0</span></button>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><path fill="#c5afff" d="M0 34 13 4h13c6 0 8 4 6 9-1 3-4 5-7 6 4 1 5 4 3 8-2 5-6 7-12 7H0Zm12-6h5c3 0 5-5 2-5h-5Zm4-11h5c3 0 5-6 2-6h-4Z" fill-rule="evenodd"/><path fill="#fff" d="m25 34 9-11-3-6 4-8 2 6 5-6h4l-7 11 5 14h-8l-1.8-6L30 34Z"/></svg>BAI XI</div>
+<nav class="toolbar"><button data-act="history" aria-label="訂單紀錄"><i data-i="history"></i><span>訂單紀錄</span></button><span class="divider"></span><button data-act="help"><i data-i="help"></i>下單說明</button></nav>
 </div></header>
-<main class="store">
-  <section class="hero" aria-labelledby="storeTitle">
-    <div><p class="eyebrow">BAI XI SHOP &nbsp; / &nbsp; IDENTITY V</p><h1 id="storeTitle">第五人格代儲・代送</h1><p>選好商品後，到購物袋一起結帳。</p></div>
-  </section>
-  <section class="catalog" aria-labelledby="catalogTitle">
-    <div class="catalog-head"><div><p class="eyebrow">CATALOG</p><h2 id="catalogTitle">商品目錄</h2></div><p id="catalogLabel">代儲</p></div>
-    <div class="tabs service-tabs">
-          <button type="button" class="tab active" data-service="topup">代儲</button>
-          <button type="button" class="tab" data-service="permanent">常駐代送</button>
-     
-<button type="button" class="tab hot-tab" data-service="limited">
-  限時代送
-  <span class="hot-badge">熱</span>
-</button>
-
-        </div>
-    <div id="products"></div>
-    <p class="help">代儲和代送需分開下單，切換兩種服務時會清空購物袋。</p>
-  </section>
+<div class="wrap">
+<nav aria-label="下單進度"><ol class="stepper" id="steps"></ol></nav>
+<main>
+<section id="page"></section>
+<aside class="panel" id="side"></aside>
 </main>
-<footer class="footer">© 2026 Bai Xi 代儲代送</footer>
-<div class="store-dock"><button type="button" data-open-bag aria-haspopup="dialog">
-  <span class="dock-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> 查看購物袋</span>
-  <span class="dock-total"><span id="mobileTotalPrice">NT$ 0</span><small id="mobileSelectedCount">已選 0 件</small></span>
-</button></div>
-<dialog class="bag" id="bagDialog" aria-labelledby="bagHeading">
-  <div class="bag-frame">
-    <header class="bag-head">
-      <div><p class="eyebrow" id="bagKicker">SHOPPING BAG</p><h2 id="bagHeading">購物袋</h2></div>
-      <button class="close-bag" type="button" id="bagDismiss" aria-label="關閉購物袋">×</button>
-    </header>
-    <div class="bag-content" id="bagContent">
-      <section id="bagReview" tabindex="-1" aria-label="商品明細">
-        <p class="bag-intro">先核對商品和數量，再填寫下單資料。</p>
-        <p class="empty-bag" id="bagEmpty">購物袋還是空的，先選個商品吧。</p>
-        <div id="summaryItems" hidden></div>
-      </section>
-      <section id="bagDetails" tabindex="-1" aria-label="下單資料表單" hidden>
-        <p class="bag-intro">填寫用來核對訂單的資料。</p>
-        <form id="orderForm">
-
-          <div class="field">
-
-            <label for="fbName">Facebook 名稱 <span class="required">*</span></label>
-
-            <input id="fbName" type="text" required maxlength="80"
-
-                   placeholder="請輸入 Facebook 名稱">
-
-          </div>
-
-          <div class="field">
-
-            <label for="gameNickname">遊戲暱稱 <span class="required">*</span></label>
-
-            <input id="gameNickname" type="text" required maxlength="80"
-
-                   placeholder="請輸入第五人格遊戲內暱稱">
-
-          </div>
-
-          <div class="field">
-
-            <label for="gameId">遊戲 ID <span class="required">*</span></label>
-
-            <input id="gameId" type="text" required maxlength="80"
-
-                   placeholder="請輸入遊戲 ID">
-
-          </div>
-
-          <div class="field">
-
-            <label for="note">訂單備註（選填）</label>
-
-            <textarea id="note" rows="3" maxlength="500"
-
-                      placeholder="可填寫其他需求"></textarea>
-
-          </div>
-
-          <label class="remember">
-
-            <input type="checkbox" id="remember" checked>
-
-            <span>在這台裝置記住我的資料，方便下次購買</span>
-
-          </label>
-
-          <div id="rememberMessage" class="message" aria-live="polite"></div>
-        </form>
-        <p class="notice">送出後，請複製訂單內容貼到聊天室，等店家確認。</p>
-      </section>
-      <section id="resultOverlay" tabindex="-1" aria-label="訂單送出結果" hidden>
-        <div class="modal">
-          <span class="success-mark" aria-hidden="true">✓</span>
-          <p class="bag-intro">請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。</p>
-          <textarea id="orderResult" readonly aria-label="可複製的訂單內容"></textarea>
-          <button class="primary" id="copyOrder" type="button">複製訂單內容</button>
-        </div>
-      </section>
-    </div>
-    <div class="bag-actions">
-      <div class="bag-total" id="bagTotal"><span>購物袋合計 <span id="selectedCountLabel">已選 0 件</span></span><strong id="totalPrice">NT$ 0</strong></div>
-      <div class="action-row">
-        <button class="secondary" type="button" id="bagReturn" hidden>回購物袋</button>
-        <button class="primary" type="button" id="bagContinue" disabled>填寫下單資料</button>
-        <button class="primary" type="submit" form="orderForm" id="submitButton" disabled hidden>送出訂單</button>
-        <button class="secondary" type="button" id="closeModal" hidden>關閉並繼續逛</button>
-      </div>
-    </div>
-  </div>
-</dialog>
+</div>
+<div id="bar" class="mobilebar"></div>
+<div id="toast" hidden role="status"></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
 <script>
-
-  // ==================================================
-
-  // 商品設定：之後可以改為讀取 Google 試算表
-
-  // ==================================================
-
+const $=s=>document.querySelector(s)
+const paths={
+ history:'<path d="M3 4v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.75 2.75 0 1 1 4.3 2.3Q12 12.3 12 14M12 17h.01"/>',
+ coins:'<circle cx="9" cy="9" r="6.5"/><path d="M9 6v6M16.8 9a6.5 6.5 0 1 1-8 8M15 15v3"/>',
+ gift:'<path d="M4 11h16v10H4zM2 7h20v4H2zM12 21V7M12 7C1 8 5-3 10 4l2 3c11 1 7-10 2-3Z"/>',
+ bag:'<path d="M4 7.5h16L21 20a1.4 1.4 0 0 1-1.5 1.5h-15A1.4 1.4 0 0 1 3 20ZM8 9V6a4 4 0 0 1 8 0v3"/>',
+ receipt:'<path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6M9 12h6"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ x:'<path d="m6 6 12 12M18 6 6 18"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>'
+}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[k]+'</svg>'
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+const empty=`<div class="empty"><svg aria-hidden="true" viewBox="0 0 150 120">
+<defs><radialGradient id="glow"><stop stop-color="#ac8fff" stop-opacity=".17"/><stop offset="1" stop-color="#a188ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#454052"/><stop offset="1" stop-color="#1e1d26"/></linearGradient></defs>
+<ellipse cx="75" cy="64" rx="73" ry="56" fill="url(#glow)" stroke="none"/>
+<g transform="rotate(-8 75 60)" stroke="#9c90b6"><path d="M56 46v-7a12 12 0 0 1 24 0v10" stroke="#70677e"/><path fill="#26242f" d="m37 90 8-47 19 4-8 53Z" stroke="#736989"/><path d="m38 90 10-5 8 15m-8-15 3-15" stroke="#625972"/>
+<path fill="url(#paper)" d="m58 47 50-3 3 50-55 6Z"/><path d="m45 43 47-2 16 3-50 3Z" fill="#322f3d"/>
+<path d="M69 54V39a12 12 0 0 1 24 0v13" stroke="#c2b8d6" stroke-width="2"/>
+<path d="M84 61q1 11 11 12-10 2-11 12-2-10-12-12 10-1 12-12" fill="#b7a5e4" stroke="none"/></g>
+<path d="m29 43 2.5 6.5L38 52l-6.5 2.5L29 61l-2.5-6.5L20 52l6.5-2.5ZM115 20l1.8 5.2L122 27l-5.2 1.8L115 34l-1.8-5.2L108 27l5.2-1.8Z" fill="#a491d6" stroke="none"/><path d="M126 66v8m-4-4h8" stroke="#82759f"/></svg>尚未選擇品項</div>`
 const API_URL = "https://script.google.com/macros/s/AKfycbxgeXd0BF2BvfNAMGMDc8uOoxFxPr48CRuzKZngOFoonrVc_IFpa8_aei9ejd2UFwveTA/exec";
 
-let PRODUCTS = [];
-
-async function loadProducts() {
-
-  const container = document.getElementById("products");
-
-  container.textContent = "正在載入商品資料...";
-
-  try {
-
-    const data = await loadProductsJSONP();
-
-    if (!data.success || !Array.isArray(data.products)) {
-
-      throw new Error(data.message || "商品資料格式錯誤");
-
-    }
-
-
-PRODUCTS = data.products.map(p => ({
-  id: p.id,
-  type: p.type,
-  category: p.category || (
-    p.type === "gift" ? "limited" : "topup"
-  ),
-  name: p.name,
-  price: Number(p.price),
-  startDate: p.startDate || "",
-  endDate: p.endDate || "",
-  status: p.status,
-  imageUrl: p.imageUrl || ""
-}));
-
-
-    renderProducts();
-
-    renderSummary();
-
-  } catch (error) {
-
-    console.error("商品載入失敗：", error);
-
-    container.textContent =
-
-      "商品載入失敗，請稍後重新整理網頁。";
-
+// 商品與收據沿用 form2 的 Apps Script。所有金額都取自商品回應或收據。
+let products=[], loading=true, loadFailed=false, busy=false, pendingOrder=null
+let lastDay=taiwanToday()
+const categories=['topup','permanent','limited']
+const orderType=()=>kind===0?'topup':'gift'
+const orderLabel=()=>kind===0?'代儲':'代送'
+const activeProduct=p=>p.status!=='已下架' && (!p.endDate||taiwanToday()<p.endDate)
+const preorder=p=>p.startDate?taiwanToday()<p.startDate:p.status==='預購中'
+const dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+function taiwanToday(){
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date())
+}
+function productDate(p){
+ if(p.category!=='limited')return ''
+ const days=d=>Math.round((Date.parse(d)-Date.parse(taiwanToday()))/86400000)
+ if(preorder(p)){
+   if(!p.startDate)return '預購中'
+   const d=days(p.startDate)
+   return d<=60?'預購 · '+d+' 天後上架':'預購 · '+p.startDate.slice(5).replace('-','/')+' 上架'
+ }
+ const d=days(p.endDate)
+ return d>0&&d<=7?'剩餘 '+d+' 天':''
+}
+function readAPI(action,params={}){
+ return new Promise((resolve,reject)=>{
+  const callback='baixiCallback'+Date.now()+'_'+Math.floor(Math.random()*1e6)
+  const script=document.createElement('script')
+  const finish=(data)=>{
+   clearTimeout(timer)
+   script.remove()
+   delete window[callback]
+   if(data?.success)resolve(data)
+   else reject(new Error(action==='products'?'無法取得商品價格':'無法查詢訂單'))
   }
-
+  const timer=setTimeout(()=>finish(null),action==='products'?40000:20000)
+  window[callback]=finish
+  script.onerror=()=>finish(null)
+  script.src=API_URL+'?'+new URLSearchParams({action,...params,callback,t:Date.now()})
+  document.head.appendChild(script)
+ })
+}
+async function getCatalog(){
+ const {products:rows}=await readAPI('products')
+ if(!Array.isArray(rows))throw new Error('商品格式錯誤')
+ const seen=new Set()
+ const result=[]
+ for(const row of rows){
+  const type=row.type
+  if(!['topup','gift'].includes(type))continue
+  const category=type==='topup'?'topup':(row.category||'limited')
+  const price=Number(row.price)
+  if(!row.id||!String(row.name??'').trim()||!categories.includes(category)||!Number.isFinite(price)||price<=0||!activeProduct(row))continue
+  const key=type+':'+row.id
+  if(seen.has(key))throw new Error('商品編號重複')
+  seen.add(key)
+  let imageUrl=''
+  if(row.imageUrl){
+   try{
+    const url=new URL(String(row.imageUrl).trim(),document.baseURI)
+    if(url.protocol==='https:'||url.origin===location.origin)imageUrl=url.href
+   }catch{}
+  }
+  result.push({...row,key,category,price,imageUrl,name:String(row.name).trim()})
+ }
+ const coins=[1,2,3,4,5,6,10,11,12]
+ for(const category of categories){
+  const group=result.filter(p=>p.category===category).sort((a,b)=>a.price-b.price)
+  group.forEach((p,i)=>p.img=category==='topup'?coins[Math.min(i,coins.length-1)]:7+Math.floor(3*i/group.length))
+ }
+ return result
+}
+async function loadProducts(){
+ loading=true
+ loadFailed=false
+ render(false)
+ try{products=await getCatalog()}catch{loadFailed=true}
+ loading=false
+ render(false)
+}
+function catalog(){
+ if(loading)return '<div class="loading" role="status">正在載入商品與價格…</div><div class="grid" aria-hidden="true">'+Array(6).fill('<div class="skeleton"></div>').join('')+'</div>'
+ if(loadFailed)return '<div class="panel notice" role="alert">暫時無法取得商品價格。<button class="textbtn" data-act="reload">重新載入</button></div>'
+ const cards=products.map((p,k)=>p.category===categories[kind]&&activeProduct(p)?card(k):'').join('')
+ return cards?'<div class="grid">'+cards+'</div>':'<div class="panel notice">目前沒有可購買的品項。<button class="textbtn" data-act="refresh">更新商品</button></div>'
+}
+// 同步新清單時按商品 ID 對應購物袋，試算表調整順序不影響已選品項。
+function reconcile(fresh){
+ const revised={}
+ const changed=[]
+ const newIndex=new Map(fresh.map((p,i)=>[p.key,i]))
+ for(const k of entries()){
+  const old=products[k],i=newIndex.get(old.key),p=fresh[i]
+  if(!p||!activeProduct(p)){changed.push(old.name+' 已下架');continue}
+  if(p.name!==old.name)changed.push(old.name+' 已更名為 '+p.name)
+  if(p.price!==old.price)changed.push(p.name+' 從 '+money(old.price)+' 調整為 '+money(p.price))
+  if(p.startDate!==old.startDate||p.endDate!==old.endDate)changed.push(p.name+' 販售日期已更新')
+  revised[i]=cart[k]
+ }
+ products=fresh
+ cart=revised
+ return changed
+}
+function checkDay(){
+ if(busy||pendingOrder||loading||lastDay===taiwanToday())return
+ lastDay=taiwanToday()
+ const changes=reconcile(products.filter(activeProduct))
+ if(changes.length){
+  modal.close();go(0);notifyChanges(changes)
+ }else if(step===0)render(false)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()})
+setInterval(checkDay,30000)
+function notifyChanges(changes){
+ openBox('changes','請重新核對商品','<p class="hint">商品資料已更新，尚未送出訂單。</p><ul>'+changes.map(c=>'<li>'+escapeText(c)+'</li>').join('')+'</ul><button class="primary" data-act="dismiss">重新確認</button>')
+}
+const MEMORY_KEY='baixi_customer_v2'
+let remember=true
+function readCustomer(){
+ try{
+  const c=JSON.parse(localStorage.getItem(MEMORY_KEY))
+  if(c)return {fb:c.fbName,nick:c.gameNickname,uid:c.gameId}
+ }catch{}
+ return {}
+}
+function saveCustomer(order){
+ try{
+  const {fbName,gameNickname,gameId}=order
+  if(remember)localStorage.setItem(MEMORY_KEY,JSON.stringify({fbName,gameNickname,gameId}))
+  else localStorage.removeItem(MEMORY_KEY)
+ }catch{}
 }
 
-function loadProductsJSONP() {
-
-  return new Promise((resolve, reject) => {
-
-    const callbackName = "baixiCallback" + Date.now();
-
-    const script = document.createElement("script");
-
-    let settled = false;
-
-    const timeout = setTimeout(() => {
-
-      cleanup();
-
-      reject(new Error("讀取商品逾時"));
-
-    }, 15000);
-
-    function cleanup() {
-
-      clearTimeout(timeout);
-
-      script.remove();
-
-      delete window[callbackName];
-
-    }
-
-    window[callbackName] = data => {
-
-      if (settled) return;
-
-      settled = true;
-
-      cleanup();
-
-      resolve(data);
-
-    };
-
-    script.onerror = () => {
-
-      if (settled) return;
-
-      settled = true;
-
-      cleanup();
-
-      reject(new Error("無法連接商品 API"));
-
-    };
-
-    script.src = API_URL
-
-      + "?action=products&callback="
-
-      + encodeURIComponent(callbackName)
-
-      + "&t=" + Date.now();
-
-    document.head.appendChild(script);
-
-  });
-
+const labels=['選擇品項','填寫資料','明細確認'],types=['代儲','常駐代送','限時代送']
+const fields=[['fb','Facebook 名稱','請輸入聯絡用的 FB 名稱'],['nick','遊戲暱稱','請輸入遊戲內顯示的名稱'],['uid','遊戲 ID','請輸入遊戲 ID'],['note','訂單備註','有其他需求可以寫在這裡']]
+let step=0,kind=0,cart={},info=readCustomer(),past=[],toastTimer,modalType=''
+const modal=$('#modal')
+const fmt=n=>n.toLocaleString('zh-TW')
+const money=n=>'NT$ '+fmt(n)
+const entries=()=>Object.keys(cart).map(Number)
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0)
+const total=()=>entries().reduce((a,k)=>a+cart[k]*products[k].price,0)
+const cost=()=>'<span class="cost"><small>NT$</small>'+fmt(total())+'</span>'
+const totals=()=>'<div class="totals"><span>合計金額</span>'+cost()+'</div>'
+const escapeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+function toast(msg){
+ const t=$('#toast');t.textContent=msg;t.hidden=false
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2300)
 }
-
-  let currentType = "topup";
-
-let currentService = "topup";
-
-const cart = {};
-
-  const $ = id => document.getElementById(id);
-
-  const money = n => "NT$ " + n.toLocaleString("zh-TW");
-
-  function taiwanToday() {
-
-    const parts = new Intl.DateTimeFormat("en-CA", {
-
-      timeZone: "Asia/Taipei",
-
-      year: "numeric",
-
-      month: "2-digit",
-
-      day: "2-digit"
-
-    }).formatToParts(new Date());
-
-    const p = Object.fromEntries(
-
-      parts.map(item => [item.type, item.value])
-
-    );
-
-    return `${p.year}-${p.month}-${p.day}`;
-
-  }
-
-  function isAvailable(product) {
-
-    // 同一天到 00:00 就停止販售
-
-    return !product.endDate || taiwanToday() < product.endDate;
-
-  }
-
-  function isPreorder(product) {
-
-    return Boolean(product.startDate &&
-
-      taiwanToday() < product.startDate);
-
-  }
-
-
-function getRemainingDays(product) {
-  // 只適用於限時代送
-  if (product.category !== "limited") return null;
-
-  // 沒有下架日期，或仍在預購中，就不顯示
-  if (!product.endDate || isPreorder(product)) {
-    return null;
-  }
-
-  // 使用台灣日期計算，避免不同時區造成誤差
-  const today = taiwanToday();
-
-  const toUTC = dateString => {
-    const [year, month, day] = dateString.split("-").map(Number);
-    return Date.UTC(year, month - 1, day);
-  };
-
-  const remaining = Math.round(
-    (toUTC(product.endDate) - toUTC(today)) / 86400000
-  );
-
-  // 只顯示距離下架 1～7 天的商品
-  if (remaining < 1 || remaining > 7) {
-    return null;
-  }
-
-  return remaining;
+function counter(k){
+ const n=escapeText(products[k].name)
+ return `<span class="counter"><button data-act="minus" data-id="${k}" aria-label="減少 ${n}">${icon('minus')}</button><b>${cart[k]}</b><button data-act="plus" data-id="${k}" ${cart[k]>=99?'disabled':''} aria-label="增加 ${n}">${icon('plus')}</button></span>`
 }
-
-
-function getDaysUntilRelease(product) {
-  // 僅限限時代送商品
-  if (product.category !== "limited") return null;
-
-  // 沒有上架日期，或已經上架
-  if (!product.startDate || !isPreorder(product)) {
-    return null;
-  }
-
-  const today = taiwanToday();
-
-  const toUTC = dateString => {
-    const [year, month, day] =
-      dateString.split("-").map(Number);
-
-    return Date.UTC(year, month - 1, day);
-  };
-
-  const days = Math.round(
-    (toUTC(product.startDate) - toUTC(today)) / 86400000
-  );
-
-  // 只顯示 1～60 天內的上架倒數
-  if (days < 1 || days > 60) {
-    return null;
-  }
-
-  return days;
+function imageFor(p){
+ const fallback='item'+p.img+'.webp'
+ return `<img src="${escapeText(p.imageUrl||fallback)}" class="${p.imageUrl?'sheet':''}" data-fallback="${fallback}" alt="" draggable="false" loading="lazy">`
 }
-
-
-  function createText(tag, className, text) {
-
-    const el = document.createElement(tag);
-
-    if (className) el.className = className;
-
-    el.textContent = text;
-
-    return el;
-
-  }
-
-  function renderProducts() {
-
-
-    const container = $("products");
-
-    container.replaceChildren();
-
-const list = PRODUCTS.filter(p => {
-      if (!isAvailable(p)) return false;
-      if (currentService === "topup") return p.type === "topup";
-      return p.type === "gift" && p.category === currentService;
-    });
-
-    if (!list.length) {
-
-      container.append(
-
-        createText("p", "muted", "目前沒有可購買的商品。")
-
-      );
-
-      return;
-
-    }
-
-    list.forEach(p => {
-
-
-
-
-
-      const quantitySelected = cart[p.id] || 0;
-      const row = createText("div", quantitySelected > 0 ? "product is-selected" : "product", "");
-
-      const info = createText("div", "product-info", "");
-
-
-
-if (p.category === "limited" && p.imageUrl) {
-  const image = document.createElement("img");
-
-  image.src = String(p.imageUrl).trim();
-  image.alt = p.name;
-  image.className = "product-image";
-  image.loading = "lazy";
-
-  image.onerror = () => {
-    console.error("圖片載入失敗：", image.src);
-    image.remove();
-  };
-
-  row.appendChild(image);
+document.addEventListener('error',e=>{
+ const img=e.target
+ if(img.tagName==='IMG'&&img.classList.contains('sheet')){
+  img.classList.remove('sheet')
+  img.closest('.art')?.classList.remove('photo')
+  img.src=img.dataset.fallback
+ }
+},true)
+function card(k){
+ const p=products[k]
+ return `<article class="card ${p.category==='limited'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
+ <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
+ <span class="art${p.imageUrl?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
+ <span class="name">${escapeText(p.name)}</span>
+ ${productDate(p)?'<span class="flag">'+escapeText(productDate(p))+'</span>':''}</button>
+ <div class="bill"><span class="price"><span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
-
-
-      info.append(
-
-        createText("div", "product-name", p.name),
-
-        createText("div", "price", money(p.price))
-
-      );
-
-    
-
-if (isPreorder(p)) {
-  const daysUntilRelease = getDaysUntilRelease(p);
-
-  if (daysUntilRelease !== null) {
-    info.append(
-      createText(
-        "span",
-        "release-tag",
-        `於 ${daysUntilRelease} 天後上架`
-      )
-    );
-  }
+function lines(edit=false){
+ return entries().map(k=>{
+ const p=products[k]
+ return `<div class="item"><div class="thumb">${imageFor(p)}</div><div>${escapeText(p.name)}${preorder(p)?'<small>預購中</small>':''}${edit?`<span class="editrow">${counter(k)}<button class="delete" data-act="remove" data-id="${k}" aria-label="移除 ${escapeText(p.name)}">${icon('x')}</button></span>`:`<small>${money(p.price)} × ${cart[k]}</small>`}</div><strong>${money(cart[k]*p.price)}</strong></div>`
+ }).join('')
 }
-
-
-
-
-const remainingDays = getRemainingDays(p);
-
-if (remainingDays !== null) {
-  const countdownTag = createText(
-    "span",
-    "countdown-tag",
-    `剩餘 ${remainingDays} 天`
-  );
-
-  info.append(countdownTag);
+function summary(edit){return count()?'<div class="summary">'+lines(edit)+'</div>':empty}
+const nextLabel=()=>pendingOrder?'查詢送單結果':['下一步','確認明細','送出訂單'][step]
+const action=()=>`<button class="primary" data-act="next" ${loading||loadFailed?'disabled':''}>${nextLabel()}</button>`
+const back=()=>step?'<button class="back" data-act="back">上一步</button>':''
+function sidebar(){
+ $('#side').innerHTML=`<div class="between"><div class="title">${icon('bag')}<h2>訂單摘要</h2><span class="badge">${count()}</span></div>${step?'<button class="textbtn" data-act="edit">修改品項</button>':''}</div>
+ ${step===2?`<div class="hint" style="margin:22px 0">第五人格・${orderLabel()}，共 ${count()} 件商品</div>`:summary(step===0)}${totals()}${action()}${back()}`
+ $('#bar').innerHTML=`<div class="row">${back()}<button data-act="bag" aria-label="查看訂單摘要，共 ${count()} 件，${money(total())}"><span class="bag">${icon('bag')}<sup>${count()}</sup></span>${cost()}</button></div>${action()}`
 }
-
-
-      const quantity = createText("div", "quantity", "");
-
-      const minus = createText("button", "", "−");
-
-      minus.type = "button";
-
-      minus.setAttribute("aria-label", `減少${p.name}數量`);
-
-      const amount = createText("span", "", String(quantitySelected));
-
-      const plus = createText("button", "", "+");
-
-      plus.type = "button";
-
-      plus.setAttribute("aria-label", `增加${p.name}數量`);
-
-      minus.addEventListener("click", () => changeQuantity(p.id, -1));
-
-      plus.addEventListener("click", () => changeQuantity(p.id, 1));
-
-      quantity.append(minus, amount, plus);
-
-      row.append(info, quantity);
-
-      container.append(row);
-
-    });
-
-  }
-
-  function changeQuantity(id, delta) {
-
-    const p = PRODUCTS.find(item => item.id === id);
-
-    if (!p || !isAvailable(p)) return;
-
-    cart[id] = Math.max(0, Math.min(99, (cart[id] || 0) + delta));
-
-    renderProducts();
-
-    renderSummary();
-
-  }
-
-  function selectedProducts() {
-
-    return PRODUCTS.filter(p =>
-
-      p.type === currentType &&
-
-      isAvailable(p) &&
-
-      (cart[p.id] || 0) > 0
-
-    );
-
-  }
-
-function renderSummary() {
-
-  const items = selectedProducts();
-
-  const target = $("summaryItems");
-
-  target.replaceChildren();
-
-  if (items.length === 0) {
-
-    target.append(
-
-      createText("p", "muted", "尚未選擇商品")
-
-    );
-
-  } else {
-
-    items.forEach(p => {
-
-      const line = createText("div", "summary-line", "");
-
-      const name = createText(
-
-        "span",
-
-        "summary-name",
-
-        `${p.name} × ${cart[p.id]}`
-
-      );
-
-      const right = createText("div", "summary-right", "");
-
-      const price = createText(
-
-        "strong",
-
-        "",
-
-        money(p.price * cart[p.id])
-
-      );
-
-      // 刪除商品按鈕
-
-      const removeButton = document.createElement("button");
-
-      removeButton.type = "button";
-
-      removeButton.className = "remove-button";
-
-      removeButton.title = "移除商品";
-
-      removeButton.setAttribute(
-
-        "aria-label",
-
-        `移除 ${p.name}`
-
-      );
-
-      // 垃圾桶 SVG 圖示
-
-      removeButton.innerHTML = `
-
-        <svg xmlns="http://www.w3.org/2000/svg"
-
-             width="17" height="17"
-
-             viewBox="0 0 24 24"
-
-             fill="none"
-
-             stroke="currentColor"
-
-             stroke-width="1.8"
-
-             stroke-linecap="round"
-
-             stroke-linejoin="round"
-
-             aria-hidden="true">
-
-          <path d="M3 6h18"/>
-
-          <path d="M8 6V4h8v2"/>
-
-          <path d="M19 6l-1 14H6L5 6"/>
-
-          <path d="M10 10v6"/>
-
-          <path d="M14 10v6"/>
-
-        </svg>
-
-      `;
-
-      removeButton.addEventListener("click", () => {
-
-        cart[p.id] = 0;
-
-        renderProducts();
-
-        renderSummary();
-        $("bagReview").focus({preventScroll:true});
-
-      });
-
-      right.append(price, removeButton);
-
-      line.append(name, right);
-
-      target.append(line);
-
-    });
-
-  }
-
-const total = items.reduce(
-  (sum, p) => sum + p.price * cart[p.id],
-  0
-);
-
-const selectedCount = items.reduce(
-  (sum, p) => sum + (cart[p.id] || 0),
-  0
-);
-
-
-const isSending =
-  $("submitButton").dataset.sending === "true";
-
-// 電腦版
-$("totalPrice").textContent = money(total);
-$("selectedCountLabel").textContent =
-  `已選 ${selectedCount} 件`;
-
-$("submitButton").disabled =
-  items.length === 0 || isSending;
-
-// 手機版
-$("mobileSelectedCount").textContent =
-  `已選 ${selectedCount} 件`;
-
-$("mobileTotalPrice").textContent = money(total);
-$("headerBagCount").textContent = selectedCount;
-syncBag();
-
+function form(){
+ return `<form id="data" class="panel form" autocomplete="off">${fields.map(([id,label,ph],idx)=>`<label class="${idx===0||idx===3?'full':''}">${label}${idx===3?'<small>（選填）</small>':''}
+ ${idx===3?`<textarea name="note" maxlength="500" placeholder="${ph}">${escapeText(info.note)}</textarea>`:`<input name="${id}" placeholder="${ph}" value="${escapeText(info[id])}" required maxlength="80">`}</label>`).join('')}
+ <label class="full remember"><input name="remember" type="checkbox" ${remember?'checked':''}>在這台裝置記住我的資料，方便下次購買</label>
+ <p class="hint full">${kind?'請填寫收禮角色的暱稱及 ID。':'請確認遊戲 ID 與儲值角色相符。'}不需要提供帳號密碼或驗證碼。</p>
+ <button hidden type="submit">確認明細</button></form>`
 }
-
-function changeType(service) {
-  const nextType = service === "topup" ? "topup" : "gift";
-
-  // 代儲 ↔ 代送：清空所有已選商品
-  if (nextType !== currentType) {
-    Object.keys(cart).forEach(id => {
-      delete cart[id];
-    });
-  }
-
-  // 更新目前的服務與訂單類型
-  currentService = service;
-  currentType = nextType;
-
-  // 更新分頁按鈕樣式
-  document.querySelectorAll(".service-tabs .tab").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.service === service
-    );
-  });
-
-  // 重新顯示商品數量、訂單明細與總金額
-  renderProducts();
-  renderSummary();
+function review(){
+ return `<div class="panel review"><div class="between"><h2>第五人格・${orderLabel()}</h2><button class="textbtn" data-act="edit">修改品項</button></div>${lines()}${totals()}</div>
+ <div class="panel review"><div class="between"><h2>訂單資料</h2><button class="textbtn" data-act="details">修改資料</button></div>
+ <dl>${fields.map(([id,label])=>`<dt>${label}</dt><dd>${escapeText(info[id]||'無')}</dd>`).join('')}</dl>
+ <p class="hint">送出後請複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p></div>`
 }
-
-document.querySelectorAll(".service-tabs .tab").forEach(btn => {
-  btn.addEventListener("click", () => changeType(btn.dataset.service));
-});
-
-  // ==================================================
-
-  // 回購資料：僅儲存在客人自己的瀏覽器
-
-  // ==================================================
-
-  
-const MEMORY_KEY = "baixi_customer_v2";
-
-// 讀取瀏覽器儲存的顧客資料
-function readMemory() {
-  try {
-    return JSON.parse(localStorage.getItem(MEMORY_KEY) || "null");
-  } catch {
-    return null;
-  }
+function render(focus=true){
+ document.body.classList.toggle('pending',Boolean(pendingOrder))
+ $('#steps').innerHTML=labels.map((label,i)=>`<li class="${i===step?'current':i<step?'passed':''}"><button data-act="goto" data-id="${i}" ${i===step?'aria-current="step"':''} ${pendingOrder||i>=step?'disabled':''}><span>${i<step?icon('check'):i+1}</span>${label}</button></li>`).join('')
+ const tabs=types.map((name,k)=>`<button data-act="tab" data-id="${k}" aria-pressed="${kind===k}">${icon(k?'gift':'coins')}${name}</button>`).join('')
+ $('#page').innerHTML=`<div class="head"><h1 tabindex="-1">${labels[step]}</h1>${step===0?`<div class="tabs" role="group" aria-label="服務類別">${tabs}</div>`:''}</div>`+(step===0?catalog():step===1?form():review())
+ sidebar()
+ if(focus){window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
 }
-
-// 開啟網頁時，自動填入上次儲存的資料
-function fillSavedCustomer() {
-  const saved = readMemory();
-
-  if (!saved || typeof saved !== "object") return;
-
-  $("fbName").value = saved.fbName || "";
-  $("gameNickname").value = saved.gameNickname || "";
-  $("gameId").value = saved.gameId || "";
-
-  $("rememberMessage").textContent =
-    "已自動填入上次儲存的資料。";
+function go(i){step=i;render()}
+function change(k,delta,source){
+ $('#toast').hidden=true
+ const val=(cart[k]||0)+delta
+ if(val>99){if(!modal.open)toast('同一品項最多可選 99 件');return}
+ if(val>0)cart[k]=val;else delete cart[k]
+ let wasKeyboard=source.matches(':focus-visible')
+ let section=source.closest('dialog')?'dialog':source.closest('aside')?'aside':'#card'+k
+ const target=$('#card'+k)
+ if(target)target.outerHTML=card(k)
+ sidebar()
+ if(modal.open)showBag()
+ const focusEl=$(section+' [data-id="'+k+'"][data-act="'+source.dataset.act+'"]')||$(section+' button')||$('#card'+k+' .add')
+ if(wasKeyboard)focusEl?.focus({preventScroll:true})
 }
-
-// 成功下單後儲存資料
-function saveCustomer() {
-  try {
-    if (!$("remember").checked) {
-      localStorage.removeItem(MEMORY_KEY);
-      return;
-    }
-
-    const data = {
-      fbName: $("fbName").value.trim(),
-      gameNickname: $("gameNickname").value.trim(),
-      gameId: $("gameId").value.trim()
-    };
-
-    localStorage.setItem(
-      MEMORY_KEY,
-      JSON.stringify(data)
-    );
-  } catch (error) {
-    console.warn("無法儲存顧客資料", error);
-  }
+function openBox(type,title,content){
+ modalType=type
+ modal.innerHTML=`<div class="between"><h2 id="modal-title">${title}</h2><button data-act="dismiss" class="square" aria-label="關閉">${icon('x')}</button></div>`+content
+ if(!modal.open)modal.showModal()
 }
-
-// 頁面開啟時執行自動填入
-fillSavedCustomer();
-
-
-  // ==========================================
-
-  // Bai Xi 訂單傳送系統
-
-  // ==========================================
-
-  let pendingOrder = null;
-
-  // 查詢訂單是否成功寫入 Google 試算表
-
-  function checkOrderReceipt(requestId) {
-
-    return new Promise((resolve, reject) => {
-
-      const callbackName =
-
-        "baixiReceipt_" +
-
-        Date.now() + "_" +
-
-        Math.floor(Math.random() * 100000);
-
-      const script = document.createElement("script");
-
-      let finished = false;
-
-      const timer = setTimeout(() => {
-
-        finish(new Error("查詢逾時"));
-
-      }, 10000);
-
-      function finish(error, data) {
-
-        if (finished) return;
-
-        finished = true;
-
-        clearTimeout(timer);
-
-        script.remove();
-
-        delete window[callbackName];
-
-        if (error) reject(error);
-
-        else resolve(data);
-
-      }
-
-      window[callbackName] = data => finish(null, data);
-
-      script.onerror = () => {
-
-        finish(new Error("訂單查詢失敗"));
-
-      };
-
-      const url = new URL(API_URL);
-
-      url.searchParams.set("action", "receipt");
-
-      url.searchParams.set("requestId", requestId);
-
-      url.searchParams.set("callback", callbackName);
-
-      url.searchParams.set("t", Date.now());
-
-      script.src = url.toString();
-
-      document.head.appendChild(script);
-
-    });
-
-  }
-
-  // 傳送訂單至 Google Apps Script
-
-  async function submitOrderToSheet(order) {
-
-    const body = new URLSearchParams();
-
-    body.set("order", JSON.stringify(order));
-
-    try {
-
-      await fetch(API_URL, {
-
-        method: "POST",
-
-        mode: "no-cors",
-
-        body: body
-
-      });
-
-    } catch (error) {
-
-      console.warn("無法確認傳送結果：", error);
-
-    }
-
-    // 因為 no-cors 無法讀取 POST 回應，
-
-    // 必須另行查詢訂單是否真的儲存。
-
-    for (let i = 0; i < 12; i++) {
-
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      try {
-
-        const receipt = await checkOrderReceipt(order.requestId);
-
-        if (receipt.success && receipt.confirmed) {
-
-          return receipt;
-
-        }
-
-        if (receipt.success === false) {
-
-          throw new Error(receipt.message || "訂單查詢失敗");
-
-        }
-
-      } catch (error) {
-
-        console.warn("訂單確認查詢：", error);
-
-      }
-
-    }
-
-    throw new Error(
-
-      "無法確認訂單是否成功。請先聯繫店家確認，避免重複下單。"
-
-    );
-
-  }
-
-  // 取得目前的訂單資料
-
-  function buildCurrentOrder() {
-
-    const items = selectedProducts();
-
-    if (!items.length) {
-
-      throw new Error("請先選擇商品");
-
-    }
-
-    const fbName = $("fbName").value.trim();
-
-    const gameNickname = $("gameNickname").value.trim();
-
-    const gameId = $("gameId").value.trim();
-
-    const note = $("note").value.trim();
-
-    if (!fbName || !gameNickname || !gameId) {
-
-      throw new Error("請填寫完整的訂購資料");
-
-    }
-
-    return {
-
-      type: currentType,
-
-      fbName,
-
-      gameNickname,
-
-      gameId,
-
-      note,
-
-      items: items.map(p => ({
-
-        id: p.id,
-
-        quantity: cart[p.id]
-
-      }))
-
-    };
-
-  }
-
-  // 按下確認訂單
-
-  $("orderForm").addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    if (!bag.open || bagView !== "details") return;
-
-    const button = $("submitButton");
-
-    if (button.dataset.sending === "true") return;
-
-    try {
-
-      // 每次送單前確認商品是否過期
-
-      const expired = PRODUCTS.filter(p =>
-
-        p.type === currentType &&
-
-        (cart[p.id] || 0) > 0 &&
-
-        !isAvailable(p)
-
-      );
-
-      if (expired.length) {
-
-        expired.forEach(p => cart[p.id] = 0);
-
-        renderProducts();
-
-        renderSummary();
-
-        throw new Error("部分商品已下架，請重新確認訂單");
-
-      }
-
-      // 若前一筆送單結果未確認，先查詢，避免重複建立。
-
-      if (pendingOrder) {
-
-        const previous = await checkOrderReceipt(
-
-          pendingOrder.requestId
-
-        );
-
-        if (previous.success && previous.confirmed) {
-
-          showOrderSuccess(previous);
-
-          return;
-
-        }
-
-        const current = buildCurrentOrder();
-
-        const sameOrder = JSON.stringify(current) ===
-
-          JSON.stringify(pendingOrder.data);
-
-        if (!sameOrder) {
-
-          throw new Error(
-
-            "上一筆訂單尚未確認，請先聯繫店家確認，再修改訂單。"
-
-          );
-
-        }
-
-      } else {
-
-        const data = buildCurrentOrder();
-
-        pendingOrder = {
-
-          requestId: crypto.randomUUID(),
-
-          data
-
-        };
-
-      }
-
-      button.dataset.sending = "true";
-
-      button.disabled = true;
-
-      button.textContent = "訂單傳送中...";
-
-      syncBag();
-
-      const result = await submitOrderToSheet({
-
-        requestId: pendingOrder.requestId,
-
-        ...pendingOrder.data
-
-      });
-
-      showOrderSuccess(result);
-
-    } catch (error) {
-
-      console.error(error);
-
-      alert(error.message || "訂單處理失敗");
-
-    } finally {
-
-      button.dataset.sending = "false";
-
-      button.textContent = "送出訂單";
-
-      renderSummary();
-
-    }
-
-  });
-
-  // 訂單成功後顯示結果
-
-function showOrderSuccess(result) {
-
-  saveCustomer();
-
-  // 台灣時間
-
-  const createdAt = new Intl.DateTimeFormat("zh-TW", {
-
-    timeZone: "Asia/Taipei",
-
-    year: "numeric",
-
-    month: "2-digit",
-
-    day: "2-digit",
-
-    hour: "2-digit",
-
-    minute: "2-digit",
-
-    hour12: false
-
-  }).format(new Date());
-
-  // 取得訂單品項
-
-  const orderItems = pendingOrder.data.items.map(item => {
-
-    const product = PRODUCTS.find(p => p.id === item.id);
-
-    return product
-
-      ? `${product.name} × ${item.quantity}`
-
-      : `商品 × ${item.quantity}`;
-
-  }).join("\n");
-
-  // 顧客複製的訂單文字
-
-
-const text = [
+function showBag(){
+ openBox('bag','訂單摘要（'+count()+'）',summary(step===0)+totals()+(step?'<button class="secondary" data-act="edit">修改品項</button>':'')+'<button class="primary" data-act="dismiss">返回'+labels[step]+'</button>')
+}
+function receipt(result) {
+ const createdAt = dateFormat.format(new Date())
+ const orderItems=pendingOrder.data.items.map(item=>{
+  const product=products.find(p=>p.type===pendingOrder.data.type&&p.id===item.id)
+  return product.name+' × '+item.quantity
+ }).join('\n')
+ const text = [
   "【BAI XI代儲代送】",
   "",
   "⬦建立時間：" + createdAt,
@@ -1251,150 +528,157 @@ const text = [
     Number(result.total).toLocaleString("zh-TW"),
   "    ┈┈┈┈┈┈┈┈┈┈┈"
 ].join("\n");
-
-
-  $("orderResult").value = text;
-
-  document.querySelector(
-
-    "#resultOverlay .modal p"
-
-  ).textContent =
-
-    "請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。";
-
-  openBag("success");
-
-  $("copyOrder").textContent = "複製訂單內容";
-
-  // 成功後清空購物車
-
-  pendingOrder.data.items.forEach(item => {
-
-    cart[item.id] = 0;
-
-  });
-
-  pendingOrder = null;
-
-  renderProducts();
-
-  renderSummary();
-
+ return text
 }
-
-  $("copyOrder").addEventListener("click", async () => {
-
-    const text = $("orderResult").value;
-
-    try {
-
-      await navigator.clipboard.writeText(text);
-
-    } catch {
-
-      $("orderResult").select();
-
-      document.execCommand("copy");
-
-    }
-
-    $("copyOrder").textContent = "已複製，貼到聊天室就完成啦!";
-
-  });
-
-  $("closeModal").addEventListener("click", () => {
-
-    dismissBag();
-
-  });
-
-  // 跨越午夜時，重新檢查下架日期
-
-  document.addEventListener("visibilitychange", () => {
-
-    if (!document.hidden) {
-
-      renderProducts();
-
-      renderSummary();
-
-    }
-
-  });
-
-  setInterval(() => {
-
-    renderProducts();
-
-    renderSummary();
-
-  }, 30000);
-
-// Presentation and browsing only. Catalog, order writes and receipts use the existing Apps Script.
-const bag = $("bagDialog");
-let bagView = "cart";
-let bagOpener = null;
-const bagSending = () => $("submitButton").dataset.sending === "true";
-const serviceLabels = { topup: "代儲", permanent: "常駐代送", limited: "限時代送" };
-
-function syncBag() {
-  const hasItems = selectedProducts().length > 0;
-  const sending = bagSending();
-  bag.dataset.view = bagView;
-  bag.style.setProperty("--bag-lines", selectedProducts().length);
-  $("bagReview").hidden = bagView !== "cart";
-  $("bagDetails").hidden = bagView !== "details";
-  $("resultOverlay").hidden = bagView !== "success";
-  $("bagTotal").hidden = bagView === "success";
-  $("bagContinue").hidden = bagView !== "cart";
-  $("bagContinue").disabled = !hasItems || sending;
-  $("bagReturn").hidden = bagView !== "details";
-  $("bagReturn").disabled = sending;
-  $("submitButton").hidden = bagView !== "details";
-  $("bagDismiss").disabled = sending;
-  $("closeModal").hidden = bagView !== "success";
-  $("bagHeading").textContent = {cart:"購物袋",details:"下單資料",success:"訂單已送出"}[bagView];
-  $("bagKicker").textContent = {cart:"SHOPPING BAG",details:"CHECKOUT",success:"ORDER SUBMITTED"}[bagView];
-  $("bagEmpty").hidden = hasItems;
-  $("summaryItems").hidden = !hasItems;
-  $("catalogLabel").textContent = serviceLabels[currentService] || "";
+function finishOrder(result){
+ const text=receipt(result)
+ saveCustomer(pendingOrder.data)
+ past.unshift({text,kind:orderLabel(),price:money(Number(result.total)),when:dateFormat.format(new Date())})
+ pendingOrder=null
+ cart={}
+ info=remember?readCustomer():{}
+ go(0)
+ showOrder(0)
 }
-
-function openBag(view, opener = null) {
-  if (bagSending() && view !== "success") return;
-  if (view === "details" && selectedProducts().length === 0) view = "cart";
-  if (!bag.open) {
-    bagOpener = opener;
-    bag.showModal();
+function setBusy(message){
+ busy=Boolean(message)
+ for(const el of document.querySelectorAll('header,.stepper,#page,aside,.mobilebar'))el.inert=busy
+ for(const el of document.querySelectorAll('[data-act="next"]')){
+  el.textContent=message||nextLabel()
+  el.disabled=busy||loading||loadFailed
+ }
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+async function sendToSheet(){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),30000)
+ try{
+  const order={requestId:pendingOrder.requestId,...pendingOrder.data}
+  await fetch(API_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({order:JSON.stringify(order)}),signal:controller.signal})
+ }catch{
+  // POST 中斷也可能已寫入，仍以收據為準。
+ }finally{clearTimeout(timer)}
+}
+async function submitOrder(){
+ if(busy||step!==2||!count())return
+ try{
+  if(!pendingOrder){
+   setBusy('核對價格中…')
+   const fresh=await getCatalog()
+   const changes=reconcile(fresh)
+   if(changes.length){
+    go(count()?2:0)
+    notifyChanges(changes)
+    return
+   }
+   const data={
+    type:orderType(),fbName:info.fb,gameNickname:info.nick,gameId:info.uid,note:info.note||'',
+    items:entries().map(k=>({id:products[k].id,quantity:cart[k]}))
+   }
+   pendingOrder={requestId:crypto.randomUUID(),data}
+   setBusy('送出中…')
+   await sendToSheet()
   }
-  bagView = view;
-  syncBag();
-  $("bagContent").scrollTop = 0;
-  if (view === "success") $("copyOrder").focus();
-  else $(view === "details" ? "bagDetails" : "bagReview").focus({preventScroll:true});
-}
-
-function dismissBag() {
-  if (bag.open && !bagSending()) bag.close();
-}
-
-document.querySelectorAll("[data-open-bag]").forEach(button => {
-  button.addEventListener("click", () => openBag("cart", button));
-});
-$("bagDismiss").addEventListener("click", dismissBag);
-$("bagContinue").addEventListener("click", () => openBag("details"));
-$("bagReturn").addEventListener("click", () => openBag("cart"));
-bag.addEventListener("cancel", event => { if (bagSending()) event.preventDefault(); });
-bag.addEventListener("close", () => { if (bagOpener) bagOpener.focus(); });
-$("orderForm").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.isComposing && event.target.matches('input[type="text"]')) {
-    event.preventDefault();
+  setBusy('確認訂單中…')
+  // 未確認的訂單再次點擊時只查詢同一筆收據，避免重複寫入。
+  const deadline=Date.now()+50000
+  for(let i=0;i<12&&Date.now()<deadline;i++){
+   if(i)await wait(1500)
+   const result=await readAPI('receipt',{requestId:pendingOrder.requestId}).catch(()=>null)
+   if(result?.confirmed && Number.isFinite(Number(result.total)) && Number(result.total)>0){
+    finishOrder(result)
+    return
+   }
   }
-});
-changeType("topup");
-loadProducts();
+  throw new Error('尚未取得收據')
+ }catch(error){
+  if(pendingOrder){
+   render(false)
+   openBox('pending','正在等候訂單確認','<p class="hint">訂單可能已送達。請稍後點「查詢送單結果」，或聯繫店家確認，避免重複下單。</p><button class="primary" data-act="dismiss">知道了</button>')
+  }else{
+   openBox('failure','尚未送出訂單','<p class="hint">目前無法核對最新商品價格，已保留你的訂單內容，請稍後再試。</p><button class="primary" data-act="dismiss">返回明細</button>')
+  }
+ }finally{setBusy('')}
+}
 
+function showOrder(i){
+ openBox('order',i===0?'訂單已送出':'訂單文案',`<p class="hint">請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。</p><textarea readonly aria-label="訂單文案">${escapeText(past[i].text)}</textarea>
+ <button class="primary" data-act="copy">${icon('copy')}複製訂單文案</button><p id="copy-status" role="status" class="hint"></p><button class="secondary" data-act="dismiss">關閉</button>`)
+}
+function next(){
+ if(busy||loading||loadFailed)return
+ checkDay()
+ if(step===0){
+  if(!count()){toast('請先選擇至少一個品項');return}
+  go(1)
+ }else if(step===1){
+  const f=$('#data')
+  remember=f.elements.remember.checked
+  for(let input of f.querySelectorAll('input:not([type=checkbox])')){input.value=input.value.trim();info[input.name]=input.value}
+  if(!f.reportValidity())return
+  info.note=(info.note||'').trim();go(2)
+ }else{
+  submitOrder()
+ }
+}
+document.addEventListener('input',e=>{
+ if(e.target.form?.id!=='data')return
+ if(e.target.name==='remember')remember=e.target.checked
+ else info[e.target.name]=e.target.value
+})
+document.addEventListener('submit',e=>{e.preventDefault();next()})
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b||busy)return
+ if(pendingOrder&&['edit','details','goto','back'].includes(b.dataset.act))return
+ const k=Number(b.dataset.id)
+ switch(b.dataset.act){
+ case 'reload':loadProducts();break
+ case 'refresh':
+  if(count()){
+   setBusy('更新中…')
+   try{
+    const changes=reconcile(await getCatalog())
+    render(false)
+    if(changes.length)notifyChanges(changes)
+   }catch{toast('更新失敗，請稍後再試')}finally{setBusy('')}
+  }else loadProducts()
+  break
+ case 'remove':change(k,-cart[k],b);break
+ case 'plus':change(k,1,b);break
+ case 'minus':change(k,-1,b);break
+ case 'goto':go(k);break
+ case 'next':next();break
+ case 'back':go(step-1);break
+ case 'edit':modal.close();go(0);break
+ case 'details':go(1);break
+ case 'dismiss':modal.close();break
+ case 'tab':
+  if(kind===k)break
+  if(count()&&Boolean(kind)!==Boolean(k)){
+   openBox('switch','切換為'+types[k]+'？',`<p class="hint">切換服務會清空目前選擇的 ${count()} 件品項，已填寫的角色資料會保留。</p><button class="primary" data-act="switch" data-id="${k}">清空並切換</button><button class="secondary" data-act="dismiss">取消</button>`)
+   break
+  }
+  kind=k;render(false);break
+ case 'switch':cart={};kind=k;modal.close();render(false);break
+ case 'bag':showBag();break
+ case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，常駐代送和限時代送可以合併購買。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
+ case 'history':openBox('history','訂單紀錄','<p class="hint">紀錄只保留在目前頁面，重新整理或關閉後會清除。</p>'+(past.length?past.map((o,i)=>`<button class="record" data-act="order" data-id="${i}"><span>${o.kind}　${o.price}</span><span class="hint">${o.when}</span></button>`).join(''):'<div class="empty" style="min-height:120px">目前沒有訂單紀錄</div>'));break
+ case 'order':showOrder(k);break
+ case 'copy':{
+  const area=$('dialog textarea'),status=$('#copy-status')
+  let ok=false
+  try{await navigator.clipboard.writeText(area.value);ok=true}catch{
+   area.focus();area.select();area.setSelectionRange(0,area.value.length)
+   try{ok=document.execCommand('copy')}catch{}
+  }
+  if(ok)b.innerHTML=icon('check')+'已複製文案'
+  else status.textContent='請長按已選取的文案，點選「複製」。'
+  break
+ }
+ }
+})
+loadProducts()
 </script>
 </body>
 </html>
