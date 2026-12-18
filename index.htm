@@ -3,167 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#162731">
-<title>Bai Xi 代儲代送｜下單區</title>
+<meta name="theme-color" content="#153e30">
+<title>Bai Xi｜第五人格代儲・代送</title>
 <style>
-:root{color-scheme:light;--ink:#172630;--muted:#5d6469;--paper:#f6f4ef;--white:#fffdfa;--line:#dedbd2;--gold:#8a6533;--gold-soft:#f3ecde;--navy:#172b38;--red:#a33b40;--radius:16px}
+:root{color-scheme:light;--ink:#17231e;--muted:#4f6257;--ground:#f2f5ef;--line:#d9e4d9;--green:#153e30;--mint:#dff0d6;--lime:#d2f4a0;--white:#fff;--danger:#973d3d}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed}
-:focus-visible{outline:2px solid #805b2c;outline-offset:3px}
-h1,h2,h3,p,dl,dd{margin:0}
-h1{font-size:clamp(27px,5vw,42px);line-height:1.18;letter-spacing:.035em}
-h2{font-size:clamp(23px,4vw,30px);line-height:1.25}
-h3{font-size:16px}
-.muted{color:var(--muted)}
-.kicker{font-size:11px;letter-spacing:.19em;font-weight:750;color:var(--gold)}
-.header{background:#162731;color:#fffdf8;border-bottom:3px solid #ae8952}
-.masthead{max-width:1104px;margin:auto;padding:20px 24px;display:flex;align-items:center;gap:13px}
-.mark{display:grid;place-items:center;border:1px solid #a78555;width:43px;height:43px;border-radius:9px;color:#efd6aa;font:600 17px/1 Georgia,serif}
-.wordmark{font:600 22px/1.1 Georgia,serif;letter-spacing:.13em}
-.masthead small{display:block;margin-top:5px;font-size:10px;color:#e5d9c5;letter-spacing:.14em}
-.header-label{margin-left:auto;color:#e5d9c5;font-size:12px}
-.container{max-width:1104px;margin:auto;padding:clamp(22px,4vw,46px) 24px 36px}
-.intro{margin-bottom:20px}
-.intro .kicker{margin-bottom:5px}
-.intro p:last-child{margin-top:6px;font-size:14px;color:var(--muted)}
-.steps{margin:0 0 24px;padding:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none;background:#ebe8e0;border:1px solid #e5e0d5;border-radius:14px}
-.steps button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;background:transparent;font-size:14px;font-weight:750;line-height:1.25}
-.steps button:disabled:not([aria-current]){color:#605f5b}
-.steps button[aria-current]{background:var(--white);border-color:#ddd6c8;box-shadow:0 2px 5px #1d20150a;cursor:default}
-.step-num{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid #cac5b8;border-radius:50%;font-size:12px}
-[aria-current] .step-num{background:var(--navy);border-color:var(--navy);color:#fff}
-.is-complete .step-num{background:var(--gold-soft);border-color:#c9b292;color:#654a2a}
-.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,290px);gap:20px;align-items:start}
-.card,.order-rail{min-width:0;border:1px solid var(--line);background:var(--white);border-radius:var(--radius);box-shadow:0 8px 24px #231d1008}
-.card{padding:clamp(16px,3vw,32px);scroll-margin-top:14px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
-.panel-head p:last-child{color:var(--muted);font-size:14px;margin-top:6px}
-.panel-index{font:500 clamp(27px,5vw,48px)/1 Georgia,serif;color:#9c7641;border-left:1px solid var(--line);padding-left:13px}
-.order-rail{padding:18px;position:sticky;top:16px}
-.rail-desc{margin-top:6px;color:var(--muted);font-size:13px}
-.rail-info{padding:13px 0;margin:13px 0;border-block:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:7px}
-.rail-info strong,.total strong{font-variant-numeric:tabular-nums;font-size:21px;overflow-wrap:anywhere;text-align:right}
-#mobileSelectedCount,.selected-count{color:var(--muted);font-size:12px}
-.rail-actions{display:flex;gap:7px}
-.rail-actions button{flex:1}
-.rail-actions .secondary{flex:0 1 auto}
-.primary,.secondary,.quiet{min-height:44px;border-radius:9px;padding:8px 13px;border:1px solid transparent;font-size:14px;font-weight:750;line-height:1.3}
-.primary{background:var(--navy);color:#fff}
-.primary:not(:disabled):active{background:#284653}
-.primary:disabled{background:#edeae3;color:#67645e;border-color:#ddd8ce}
-.secondary{background:var(--white);border-color:#d8d1c3}
-.quiet{background:transparent;border-color:#ded7ca;color:#62482c}
-.secondary:disabled,.quiet:disabled{opacity:.65}
-.rail-hint{margin-top:8px;font-size:12px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);background:#eeece5;border-radius:10px;margin-bottom:11px}
-.tab{min-height:44px;position:relative;border:1px solid transparent;border-radius:7px;padding:5px 3px;background:transparent;font-size:14px;font-weight:750;line-height:1.3}
-.tab.active{border-color:#ddd7ca;background:var(--white);color:#212f36;box-shadow:0 1px 4px #231d100a}
-.hot-badge{font-size:9px;color:#704819;background:#f5e5cb;border-radius:4px;padding:1px 3px;vertical-align:middle}
-#products>p{padding:10px 0}
-.product{display:flex;align-items:center;gap:9px;padding:8px 6px;border-bottom:1px solid #eae5db;min-width:0}
-.product:last-child{border-bottom:0}
-.product.is-selected{background:#f5efe3;border-radius:9px;border-bottom-color:transparent}
-.product-image{flex:none;width:42px;height:42px;border-radius:7px;object-fit:cover;background:#eee9dd;border:1px solid var(--line)}
-.product-info{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
-.product-name{flex:0 0 100%;max-width:100%;font-size:15px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
-.price,.summary-right strong{font-variant-numeric:tabular-nums;font-size:14px;font-weight:750}
-.release-tag,.countdown-tag{font-size:10px;padding:1px 5px;border-radius:4px;color:#694824;background:#f4ead7;line-height:1.3}
-.countdown-tag{color:#7d4028;background:#f7e9de}
-.quantity{flex:none;display:flex;align-items:center}
-.quantity span{min-width:17px;text-align:center;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
-.quantity button{position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;font-size:19px;line-height:1}
-.quantity button::before{content:"";position:absolute;inset:6px;z-index:-1;border-radius:7px;border:1px solid #d8d2c6;background:#f4f0e7}
-.quantity button:last-child{color:white}
-.quantity button:last-child::before{background:var(--navy);border-color:var(--navy)}
-.quantity button:active::before{filter:brightness(.85)}
-.field{margin-bottom:15px}
-.field label{display:block;margin-bottom:5px;font-size:14px;font-weight:700}
-.required{color:var(--red)}
-.field input,.field textarea,#orderResult{display:block;width:100%;padding:10px 12px;border-radius:9px;border:1px solid #cfc9bc;background:#fff;scroll-margin:16px}
-.field input{min-height:46px}
-.field textarea,#orderResult{resize:vertical}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #387a61;outline-offset:3px}
+h1,h2,h3,p{margin:0}.muted{color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.17em}
+.top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-inner{max-width:1160px;margin:auto;min-height:66px;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wordmark{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.065em;font-size:21px;white-space:nowrap}
+.mark{width:33px;height:33px;display:grid;place-items:center;background:var(--green);color:var(--lime);border-radius:9px;font-size:14px;font-weight:900;letter-spacing:-.07em}
+.header-bag{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:750;white-space:nowrap}
+.header-bag span{background:var(--mint);min-width:22px;padding:0 4px;border-radius:100px;text-align:center;font-variant-numeric:tabular-nums}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.store{max-width:1160px;margin:auto;padding:24px 24px 56px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:220px;padding:clamp(22px,5vw,54px);border-radius:25px;background:var(--green);color:#fff}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;width:clamp(180px,35vw,510px);aspect-ratio:1;border:1px solid #caecad6b;border-radius:28%;transform:rotate(33deg);right:-3%;top:-46%}
+.hero::after{right:-5%;top:2%;box-shadow:0 0 0 20px #bddeae16,0 0 0 41px #def5c91f,0 0 0 66px #d8f6cb10;background:linear-gradient(120deg,#34684f,#275642)}
+.hero .eyebrow{color:var(--lime);margin-bottom:9px}
+.hero h1{font-size:clamp(28px,5vw,59px);letter-spacing:-.03em;line-height:1.12;font-weight:850}
+.hero p:last-child{margin-top:9px;color:#edf5e9;font-size:14px}
+.catalog{margin-top:27px}
+.catalog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-bottom:11px}
+.catalog-head .eyebrow{color:#436650}
+.catalog-head h2{font-size:25px;line-height:1.22;margin-top:3px}
+#catalogLabel{color:var(--muted);font-size:13px;text-align:right}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:11px}
+.tab{min-height:45px;position:relative;border:0;border-bottom:3px solid transparent;background:transparent;padding:7px clamp(5px,2vw,17px);font-size:14px;font-weight:750;color:var(--muted);white-space:nowrap}
+.tab.active{border-bottom-color:var(--green);color:var(--green)}
+.hot-badge{background:var(--mint);font-size:9px;padding:1px 3px;border-radius:3px;margin-left:3px;color:var(--green)}
+#products{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#products>p{padding:14px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.product{min-width:0;display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.product.is-selected{background:#e9f5e5;border-color:#b3d2b2}
+.product-image{flex:none;width:44px;height:44px;object-fit:cover;border-radius:7px;background:var(--mint)}
+.product-info{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px}
+.product-name{flex:0 0 100%;max-width:100%;overflow-wrap:anywhere;font-size:15px;font-weight:800;line-height:1.3}
+.price{font-size:14px;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
+.release-tag,.countdown-tag{font-size:11px;line-height:1.25;border-radius:4px;padding:1px 4px;color:#285642;background:#e6f2de}
+.countdown-tag{color:#73401e;background:#f6e8d4}
+.quantity{display:flex;align-items:center;flex:none}
+.quantity span{min-width:17px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.quantity button{width:44px;height:44px;position:relative;isolation:isolate;display:grid;place-items:center;padding:0;border:0;border-radius:10px;background:transparent;color:var(--green);font-size:20px;line-height:1}
+.quantity button::before{content:"";position:absolute;inset:5px;z-index:-1;border:1px solid #d1dfd2;border-radius:8px;background:#f5f8f4}
+.quantity button:last-child::before{border-color:#b8d4a6;background:var(--lime)}
+.quantity button:active::before{filter:brightness(.90)}
+.help{margin:14px 0 0;color:var(--muted);font-size:13px}
+.footer{max-width:1160px;margin:auto;border-top:1px solid var(--line);padding:20px 24px;color:var(--muted);font-size:12px}
+.store-dock{display:none}
+.primary,.secondary{min-height:44px;padding:9px 14px;border:1px solid transparent;border-radius:10px;font-size:15px;font-weight:800;line-height:1.3}
+.primary{background:var(--green);color:white}
+.primary:not(:disabled):active{background:#245c46}
+.primary:disabled{background:#e3eae2;color:#566559}
+.secondary{background:#fff;border-color:var(--line);color:var(--green)}
+.bag{position:fixed;inset:0 0 0 auto;width:min(100%,490px);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink);box-shadow:-14px 0 55px #11251c44;overflow:hidden}
+.bag::backdrop{background:#1429219c}
+.bag-frame{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bag-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(13px + env(safe-area-inset-top,0px)) 18px 12px;border-bottom:1px solid var(--line)}
+.bag-head .eyebrow{color:#43715a;margin-bottom:2px}
+.bag-head h2{font-size:25px;line-height:1.2}
+.close-bag{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:100px;background:#f3f7f2;font-size:22px;line-height:1}
+.bag-content{overflow:auto;overscroll-behavior:contain;padding:16px 18px}
+.bag-content section:focus{outline:none}
+.bag-intro{font-size:14px;color:var(--muted);margin-bottom:13px}
+.empty-bag{text-align:center;border:1px dashed #bfd2bf;background:#f5f9f3;padding:24px 10px;border-radius:12px;color:var(--muted)}
+.summary-line{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 0;border-bottom:1px solid var(--line);min-height:50px;color:var(--ink)}
+.summary-name{font-size:14px;font-weight:750;overflow-wrap:anywhere;min-width:0}
+.summary-right{display:flex;align-items:center;gap:6px;flex:none;font-variant-numeric:tabular-nums;font-size:14px}
+.remove-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ebdfdc;border-radius:9px;background:#fff8f7;color:var(--danger)}
+.field{margin-bottom:13px}.field label{display:block;margin-bottom:5px;font-size:14px;font-weight:750}.required{color:var(--danger)}
+.field input,.field textarea,#orderResult{width:100%;display:block;padding:10px 12px;border:1px solid #bfcfc1;border-radius:9px;background:white;scroll-margin:10px}
+.field input{min-height:46px}.field textarea,#orderResult{resize:vertical}
 .remember{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
-.remember input{margin-top:4px;accent-color:var(--navy)}
-.message,.form-error{font-size:13px}
-.message:not(:empty),.form-error:not(:empty){margin-top:8px}
-.form-error{color:var(--red)}
-.review-block{padding:13px 0;border-top:1px solid var(--line)}
-.review-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.review-heading .quiet{padding:6px 9px}
-.customer-readout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 13px;margin-top:6px;font-size:14px}
-.customer-readout dt{color:var(--muted)}
-.customer-readout dd{overflow-wrap:anywhere;white-space:pre-wrap}
-.summary-line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #efeae0;padding:5px 0;min-height:44px}
-.summary-name{min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:650}
-.summary-right{display:flex;align-items:center;gap:5px;flex:none}
-.remove-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:#f4efe7;color:#79504a}
-.total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px}
-.total-info{display:grid;font-size:14px;font-weight:750}
-.notice{padding:10px 12px;border-left:3px solid #a28150;border-radius:4px;background:var(--gold-soft);font-size:13px;margin-bottom:12px}
-#copyOrder{width:100%}
-.footer{padding:15px 16px 28px;text-align:center;color:var(--muted);font-size:11px}
-.overlay{position:fixed;inset:0;z-index:20;background:#12202bcc;display:grid;place-items:center;padding:14px}
-.modal{width:100%;max-width:520px;max-height:90dvh;overflow:auto;padding:clamp(16px,4vw,30px);background:var(--white);border:1px solid #e9ddc5;border-radius:18px;box-shadow:0 18px 70px #0c131d55}
-.modal p{margin:8px 0 12px}
-#orderResult{min-height:190px;margin-bottom:12px;font-size:14px}
-#closeModal{width:100%;margin-top:7px}
-@media(max-width:760px){
- html{scroll-padding-bottom:calc(145px + env(safe-area-inset-bottom,0px))}
- .masthead{padding:12px 16px}
- .mark{width:38px;height:38px}
- .container{padding:18px 14px 145px}
- .intro{margin-bottom:14px}
- .intro p:last-child{font-size:13px}
- .steps{margin-bottom:13px}
- .checkout-layout{display:block}
- .card{padding:14px}
- .panel-head{margin-bottom:13px}
- .panel-head p:last-child{font-size:13px}
- .order-rail{padding:9px 10px;position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:max(9px,env(safe-area-inset-left,0px));right:max(9px,env(safe-area-inset-right,0px));margin:auto;max-width:480px;z-index:5;box-shadow:0 9px 32px #1726302c}
- .order-rail h2,.rail-desc,.rail-hint{display:none}
- .order-rail.is-review .rail-hint{display:block;margin:5px 3px 0;font-size:11px}
- .rail-info{padding:0 3px 6px;margin:0 0 7px;border-top:0}
- .rail-info strong{font-size:19px}
+.remember input{accent-color:var(--green);margin-top:4px}
+.message{font-size:13px;color:var(--muted);margin-top:6px}
+.notice{margin:12px 0 0;border-radius:9px;background:#eef6e9;color:#2a513c;padding:10px 12px;font-size:13px}
+.bag-actions{padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:white}
+.bag-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px;font-size:13px;font-weight:750}
+.bag-total strong{font-size:23px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+#selectedCountLabel{color:var(--muted);margin-left:5px;font-size:12px;font-weight:500}
+.action-row{display:flex;gap:8px}
+.action-row .primary{flex:1;min-width:0}
+#orderResult{min-height:196px;margin:12px 0;font-size:14px}
+.success-mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:23px;margin-bottom:10px}
+@media(min-width:845px){#products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .top-inner{min-height:58px;padding:6px max(13px,env(safe-area-inset-right,0px)) 6px max(13px,env(safe-area-inset-left,0px))}
+ .store{padding:12px 13px calc(100px + env(safe-area-inset-bottom,0px))}
+ .hero{min-height:148px;padding:19px 15px;border-radius:16px}.hero p:last-child{font-size:13px}
+ .hero::before{top:-34%;right:-16%}.hero::after{right:-20%;top:17%;opacity:.65}
+ .catalog{margin-top:16px}.catalog-head h2{font-size:22px}
+ .product{padding:7px 5px}.product-name{font-size:14px}
+ .store-dock{display:block;position:fixed;z-index:5;left:max(9px,env(safe-area-inset-left,0px));right:max(9px,env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto}
+ .store-dock button{width:100%;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;background:var(--green);border:1px solid #265845;border-radius:14px;box-shadow:0 7px 25px #193b3148;color:white;text-align:left}
+ .dock-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800}
+ .dock-total{display:grid;text-align:right;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+ .dock-total small{font-size:10px;color:#e1efd9;font-weight:600}
  .footer{display:none}
+ .bag[data-view="cart"]{
+   inset:auto 0 0;
+   height:min(80dvh, max(312px, calc(246px + var(--bag-lines, 1) * 60px)));
+   border-radius:20px 20px 0 0;
+ }
+ .bag[data-view="cart"] .bag-head{padding-top:13px}
 }
-@media(max-width:380px){
- .steps button{font-size:12px;gap:4px}
- .step-num{width:21px;height:21px}
- .product{gap:5px;padding-inline:3px}
- .product-image{width:34px;height:34px}
- .product-name{font-size:13px}
- .price{font-size:13px}
- .tab{font-size:13px}
-}
+@media(max-width:360px){.tab{font-size:13px}.product{gap:5px}.product-image{width:33px;height:33px}.product-name{font-size:13px}}
 </style>
 </head>
 <body>
-<header class="header">
-  <div class="masthead">
-    <span class="mark" aria-hidden="true">BX</span>
-    <div><div class="wordmark">BAI XI</div><small>IDENTITY V · ORDER DESK</small></div>
-    <div class="header-label">第五人格代儲・代送</div>
-  </div>
-</header>
-<main class="container">
-  <div class="intro"><p class="kicker">BAI XI / ORDER</p><h1>代儲代送下單</h1><p>三個步驟完成填單，送出後由店家確認。</p></div>
-  <nav aria-label="下單進度" id="checkoutProgress">
-    <ol class="steps">
-      <li><button type="button" data-checkout-step="1" aria-controls="chooseProducts" aria-current="step" disabled><span class="step-num" aria-hidden="true">1</span>選商品</button></li>
-      <li><button type="button" data-checkout-step="2" aria-controls="customerDetails" disabled><span class="step-num" aria-hidden="true">2</span>填資料</button></li>
-      <li><button type="button" data-checkout-step="3" aria-controls="orderSummary" disabled><span class="step-num" aria-hidden="true">3</span>確認訂單</button></li>
-    </ol>
-  </nav>
-  <noscript><p class="notice">請開啟 JavaScript 才能載入商品與下單。</p></noscript>
-  <div class="checkout-layout">
-    <div>
-      <section class="card" id="chooseProducts" tabindex="-1" aria-labelledby="chooseProductsTitle">
-        <header class="panel-head"><div><p class="kicker">SELECT PRODUCTS</p><h2 id="chooseProductsTitle">選擇商品</h2><p>切換服務分類，再選擇商品與數量。</p></div><span class="panel-index" aria-hidden="true">01</span></header>
-        <div class="tabs service-tabs">
+<header class="top"><div class="top-inner">
+  <div class="wordmark"><span class="mark" aria-hidden="true">BX</span> Bai Xi</div>
+  <button class="header-bag" type="button" data-open-bag aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> 購物袋 <span id="headerBagCount">0</span></button>
+</div></header>
+<main class="store">
+  <section class="hero" aria-labelledby="storeTitle">
+    <div><p class="eyebrow">BAI XI SHOP &nbsp; / &nbsp; IDENTITY V</p><h1 id="storeTitle">第五人格代儲・代送</h1><p>選好商品後，到購物袋一起結帳。</p></div>
+  </section>
+  <section class="catalog" aria-labelledby="catalogTitle">
+    <div class="catalog-head"><div><p class="eyebrow">CATALOG</p><h2 id="catalogTitle">商品目錄</h2></div><p id="catalogLabel">代儲</p></div>
+    <div class="tabs service-tabs">
           <button type="button" class="tab active" data-service="topup">代儲</button>
           <button type="button" class="tab" data-service="permanent">常駐代送</button>
      
@@ -173,10 +140,29 @@ h3{font-size:16px}
 </button>
 
         </div>
-        <div id="products"></div>
+    <div id="products"></div>
+    <p class="help">代儲和代送需分開下單，切換兩種服務時會清空購物袋。</p>
+  </section>
+</main>
+<footer class="footer">© 2026 Bai Xi 代儲代送</footer>
+<div class="store-dock"><button type="button" data-open-bag aria-haspopup="dialog">
+  <span class="dock-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> 查看購物袋</span>
+  <span class="dock-total"><span id="mobileTotalPrice">NT$ 0</span><small id="mobileSelectedCount">已選 0 件</small></span>
+</button></div>
+<dialog class="bag" id="bagDialog" aria-labelledby="bagHeading">
+  <div class="bag-frame">
+    <header class="bag-head">
+      <div><p class="eyebrow" id="bagKicker">SHOPPING BAG</p><h2 id="bagHeading">購物袋</h2></div>
+      <button class="close-bag" type="button" id="bagDismiss" aria-label="關閉購物袋">×</button>
+    </header>
+    <div class="bag-content" id="bagContent">
+      <section id="bagReview" tabindex="-1" aria-label="商品明細">
+        <p class="bag-intro">先核對商品和數量，再填寫下單資料。</p>
+        <p class="empty-bag" id="bagEmpty">購物袋還是空的，先選個商品吧。</p>
+        <div id="summaryItems" hidden></div>
       </section>
-      <section class="card" id="customerDetails" tabindex="-1" aria-labelledby="customerDetailsTitle" hidden>
-        <header class="panel-head"><div><p class="kicker">CUSTOMER DETAILS</p><h2 id="customerDetailsTitle">填寫資料</h2><p>請確認遊戲暱稱與 ID，方便店家核對。</p></div><span class="panel-index" aria-hidden="true">02</span></header>
+      <section id="bagDetails" tabindex="-1" aria-label="下單資料表單" hidden>
+        <p class="bag-intro">填寫用來核對訂單的資料。</p>
         <form id="orderForm">
 
           <div class="field">
@@ -228,48 +214,29 @@ h3{font-size:16px}
           </label>
 
           <div id="rememberMessage" class="message" aria-live="polite"></div>
-
-          <p class="form-error" id="customerError" role="status"></p>
         </form>
+        <p class="notice">送出後，請複製訂單內容貼到聊天室，等店家確認。</p>
       </section>
-      <section class="card" id="orderSummary" tabindex="-1" aria-labelledby="orderSummaryTitle" hidden>
-        <header class="panel-head"><div><p class="kicker">ORDER REVIEW</p><h2 id="orderSummaryTitle">確認訂單</h2><p>確認品項與資料後，再送出。</p></div><span class="panel-index" aria-hidden="true">03</span></header>
-        <div class="review-block">
-          <div class="review-heading"><h3>選購品項</h3><button id="editItems" class="quiet" type="button">修改商品</button></div>
-          <div id="summaryItems" class="muted">尚未選擇商品</div>
+      <section id="resultOverlay" tabindex="-1" aria-label="訂單送出結果" hidden>
+        <div class="modal">
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <p class="bag-intro">請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。</p>
+          <textarea id="orderResult" readonly aria-label="可複製的訂單內容"></textarea>
+          <button class="primary" id="copyOrder" type="button">複製訂單內容</button>
         </div>
-        <div class="review-block">
-          <div class="review-heading"><h3>下單資料</h3><button id="editCustomer" class="quiet" type="button">修改資料</button></div>
-          <dl class="customer-readout">
-            <dt>Facebook 名稱</dt><dd id="review-fbName"></dd>
-            <dt>遊戲暱稱</dt><dd id="review-gameNickname"></dd>
-            <dt>遊戲 ID</dt><dd id="review-gameId"></dd>
-            <dt>備註</dt><dd id="review-note"></dd>
-          </dl>
-        </div>
-        <div class="total"><div class="total-info">訂單總金額<span id="selectedCountLabel" class="selected-count">已選 0 件</span></div><strong id="totalPrice">NT$ 0</strong></div>
-        <p class="notice">送出後，請複製訂單內容貼到聊天室。店家確認後才算下單完成。</p>
       </section>
     </div>
-    <aside class="order-rail" aria-label="購物車與下單操作">
-      <h2 class="kicker">ORDER TOTAL</h2><p class="rail-desc">購物車合計</p>
-      <div class="rail-info" aria-live="polite"><span id="mobileSelectedCount">已選 0 件</span><strong id="mobileTotalPrice">NT$ 0</strong></div>
-      <div class="rail-actions"><button class="secondary" type="button" id="checkoutBack" hidden>上一步</button><button class="primary" type="button" id="checkoutNext" disabled>下一步：填寫資料</button><button class="primary" type="submit" form="orderForm" id="submitButton" disabled hidden>送出訂單</button></div>
-      <p class="rail-hint" id="checkoutHint">請先選擇商品。</p>
-    </aside>
+    <div class="bag-actions">
+      <div class="bag-total" id="bagTotal"><span>購物袋合計 <span id="selectedCountLabel">已選 0 件</span></span><strong id="totalPrice">NT$ 0</strong></div>
+      <div class="action-row">
+        <button class="secondary" type="button" id="bagReturn" hidden>回購物袋</button>
+        <button class="primary" type="button" id="bagContinue" disabled>填寫下單資料</button>
+        <button class="primary" type="submit" form="orderForm" id="submitButton" disabled hidden>送出訂單</button>
+        <button class="secondary" type="button" id="closeModal" hidden>關閉並繼續逛</button>
+      </div>
+    </div>
   </div>
-</main>
-<footer class="footer">© 2026 Bai Xi 代儲代送</footer>
-<div class="overlay" id="resultOverlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-    <span class="kicker">ORDER SUBMITTED</span>
-    <h2 id="resultTitle">訂單已送出</h2>
-    <p class="muted">請複製訂單內容貼到聊天室，等店家確認。</p>
-    <textarea id="orderResult" readonly aria-label="可複製的訂單內容"></textarea>
-    <button class="primary" id="copyOrder" type="button">複製訂單內容</button>
-    <button class="secondary" id="closeModal" type="button">關閉</button>
-  </div>
-</div>
+</dialog>
 <script>
 
   // ==================================================
@@ -778,6 +745,7 @@ function renderSummary() {
         renderProducts();
 
         renderSummary();
+        $("bagReview").focus({preventScroll:true});
 
       });
 
@@ -817,10 +785,9 @@ $("submitButton").disabled =
 $("mobileSelectedCount").textContent =
   `已選 ${selectedCount} 件`;
 
-$("mobileTotalPrice").textContent =
-  money(total);
-
-syncCheckout();
+$("mobileTotalPrice").textContent = money(total);
+$("headerBagCount").textContent = selectedCount;
+syncBag();
 
 }
 
@@ -1112,11 +1079,7 @@ fillSavedCustomer();
 
     event.preventDefault();
 
-    if (checkoutStep !== 3) {
-      if (checkoutStep === 2) moveCheckout(3);
-      return;
-    }
-    if (!validateCustomerStep()) return;
+    if (!bag.open || bagView !== "details") return;
 
     const button = $("submitButton");
 
@@ -1202,7 +1165,7 @@ fillSavedCustomer();
 
       button.textContent = "訂單傳送中...";
 
-      syncCheckout();
+      syncBag();
 
       const result = await submitOrderToSheet({
 
@@ -1300,9 +1263,7 @@ const text = [
 
     "請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。";
 
-  $("resultOverlay").hidden = false;
-  document.querySelector("main").inert = true;
-  $("orderResult").focus();
+  openBag("success");
 
   $("copyOrder").textContent = "複製訂單內容";
 
@@ -1344,9 +1305,7 @@ const text = [
 
   $("closeModal").addEventListener("click", () => {
 
-    $("resultOverlay").hidden = true;
-    document.querySelector("main").inert = false;
-    showCheckout(1);
+    dismissBag();
 
   });
 
@@ -1372,101 +1331,67 @@ const text = [
 
   }, 30000);
 
-// Checkout navigation is UI only. The existing submit handler owns order writes.
-let checkoutStep = 1;
-const checkoutPanels = ["chooseProducts", "customerDetails", "orderSummary"];
-const checkoutSteps = [...document.querySelectorAll("[data-checkout-step]")];
-const customerFields = ["fbName", "gameNickname", "gameId", "note"];
-const checkoutSending = () => $("submitButton").dataset.sending === "true";
+// Presentation and browsing only. Catalog, order writes and receipts use the existing Apps Script.
+const bag = $("bagDialog");
+let bagView = "cart";
+let bagOpener = null;
+const bagSending = () => $("submitButton").dataset.sending === "true";
+const serviceLabels = { topup: "代儲", permanent: "常駐代送", limited: "限時代送" };
 
-function syncCheckout() {
+function syncBag() {
   const hasItems = selectedProducts().length > 0;
-  const sending = checkoutSending();
-  checkoutSteps.forEach((button, index) => {
-    const step = index + 1;
-    if (step === checkoutStep) button.setAttribute("aria-current", "step");
-    else button.removeAttribute("aria-current");
-    button.classList.toggle("is-complete", step < checkoutStep);
-    button.disabled = step >= checkoutStep || sending;
-  });
-  $("checkoutBack").hidden = checkoutStep === 1;
-  $("checkoutBack").disabled = sending;
-  $("checkoutNext").hidden = checkoutStep === 3;
-  $("submitButton").hidden = checkoutStep !== 3;
-  $("checkoutNext").disabled = !hasItems || sending;
-  $("checkoutNext").textContent = checkoutStep === 1 ? "下一步：填寫資料" : "下一步：確認訂單";
-  $("checkoutHint").textContent = !hasItems ? "請先選擇商品。" :
-    checkoutStep === 3 ? "送出後，請把訂單內容貼到聊天室。" : "返回上一步不會清除已填資料。";
-  document.querySelector(".order-rail").classList.toggle("is-review", checkoutStep === 3);
-  $("editItems").disabled = sending;
-  $("editCustomer").disabled = sending;
+  const sending = bagSending();
+  bag.dataset.view = bagView;
+  bag.style.setProperty("--bag-lines", selectedProducts().length);
+  $("bagReview").hidden = bagView !== "cart";
+  $("bagDetails").hidden = bagView !== "details";
+  $("resultOverlay").hidden = bagView !== "success";
+  $("bagTotal").hidden = bagView === "success";
+  $("bagContinue").hidden = bagView !== "cart";
+  $("bagContinue").disabled = !hasItems || sending;
+  $("bagReturn").hidden = bagView !== "details";
+  $("bagReturn").disabled = sending;
+  $("submitButton").hidden = bagView !== "details";
+  $("bagDismiss").disabled = sending;
+  $("closeModal").hidden = bagView !== "success";
+  $("bagHeading").textContent = {cart:"購物袋",details:"下單資料",success:"訂單已送出"}[bagView];
+  $("bagKicker").textContent = {cart:"SHOPPING BAG",details:"CHECKOUT",success:"ORDER SUBMITTED"}[bagView];
+  $("bagEmpty").hidden = hasItems;
+  $("summaryItems").hidden = !hasItems;
+  $("catalogLabel").textContent = serviceLabels[currentService] || "";
 }
 
-function showCheckout(step, moveFocus = true) {
-  checkoutStep = step;
-  checkoutPanels.forEach((id, index) => { $(id).hidden = index !== step - 1; });
-  $("customerError").textContent = "";
-  if (step === 3) {
-    for (const id of customerFields) {
-      $("review-" + id).textContent = $(id).value.trim() || "未填寫";
-    }
+function openBag(view, opener = null) {
+  if (bagSending() && view !== "success") return;
+  if (view === "details" && selectedProducts().length === 0) view = "cart";
+  if (!bag.open) {
+    bagOpener = opener;
+    bag.showModal();
   }
-  syncCheckout();
-  if (moveFocus) {
-    $(checkoutPanels[step - 1]).focus({ preventScroll: true });
-    $("checkoutProgress").scrollIntoView({ block: "start", behavior: "auto" });
-  }
+  bagView = view;
+  syncBag();
+  $("bagContent").scrollTop = 0;
+  if (view === "success") $("copyOrder").focus();
+  else $(view === "details" ? "bagDetails" : "bagReview").focus({preventScroll:true});
 }
 
-function validateCustomerStep() {
-  const form = $("orderForm");
-  const empty = customerFields.slice(0, 3).find(id => !$(id).value.trim());
-  if (empty || !form.checkValidity()) {
-    if (checkoutStep !== 2) showCheckout(2);
-    $("customerError").textContent = "請填妥必填欄位，再確認訂單。";
-    if (empty) $(empty).focus();
-    form.reportValidity();
-    return false;
-  }
-  $("customerError").textContent = "";
-  return true;
+function dismissBag() {
+  if (bag.open && !bagSending()) bag.close();
 }
 
-function moveCheckout(step) {
-  if (checkoutSending() || step < 1 || step > 3) return;
-  if (step > checkoutStep && selectedProducts().length === 0) {
-    showCheckout(1);
-    return;
-  }
-  if (step === 3 && !validateCustomerStep()) return;
-  showCheckout(step);
-}
-
-checkoutSteps.forEach(button => button.addEventListener("click", () => {
-  moveCheckout(Number(button.dataset.checkoutStep));
-}));
-$("checkoutBack").addEventListener("click", () => moveCheckout(checkoutStep - 1));
-$("checkoutNext").addEventListener("click", () => moveCheckout(checkoutStep + 1));
-$("editItems").addEventListener("click", () => moveCheckout(1));
-$("editCustomer").addEventListener("click", () => moveCheckout(2));
+document.querySelectorAll("[data-open-bag]").forEach(button => {
+  button.addEventListener("click", () => openBag("cart", button));
+});
+$("bagDismiss").addEventListener("click", dismissBag);
+$("bagContinue").addEventListener("click", () => openBag("details"));
+$("bagReturn").addEventListener("click", () => openBag("cart"));
+bag.addEventListener("cancel", event => { if (bagSending()) event.preventDefault(); });
+bag.addEventListener("close", () => { if (bagOpener) bagOpener.focus(); });
 $("orderForm").addEventListener("keydown", event => {
   if (event.key === "Enter" && !event.isComposing && event.target.matches('input[type="text"]')) {
     event.preventDefault();
-    if (checkoutStep === 2) moveCheckout(3);
   }
 });
-$("submitButton").addEventListener("click", event => {
-  if (!validateCustomerStep()) event.preventDefault();
-});
-$("orderForm").addEventListener("input", () => { $("customerError").textContent = ""; });
-$("resultOverlay").addEventListener("keydown", event => {
-  if (event.key === "Escape") $("closeModal").click();
-  if (event.key !== "Tab") return;
-  const first = $("orderResult"), last = $("closeModal");
-  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-  if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-});
-showCheckout(1, false);
 changeType("topup");
 loadProducts();
 
