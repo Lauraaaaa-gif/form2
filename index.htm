@@ -1,1779 +1,168 @@
-
-
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="zh-Hant">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#10243d">
-
-  <title>Bai Xi 代儲代送｜下單區</title>
-
-  <style>
-
-    :root {
-
-      --navy: #10243d;
-
-      --blue: #245783;
-
-      --bg: #f5f7fa;
-
-      --white: #ffffff;
-
-      --line: #dfe5ec;
-
-      --muted: #66758a;
-
-      --text: #1b2a3c;
-
-      --green: #13785d;
-
-      --red: #af3345;
-
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-
-      margin: 0;
-
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-
-      color: var(--text);
-
-      background: var(--bg);
-
-      line-height: 1.6;
-
-    }
-
-    button, input, textarea { font: inherit; }
-
-    button { cursor: pointer; }
-
-    .header {
-
-      background: var(--navy);
-
-      color: white;
-
-      padding: 19px max(20px, calc((100vw - 1120px) / 2));
-
-    }
-
-    .brand {
-
-      font-size: 20px;
-
-      font-weight: 750;
-
-      letter-spacing: .4px;
-
-    }
-
-    .brand small {
-
-      display: block;
-
-      font-size: 11px;
-
-      letter-spacing: 2px;
-
-      font-weight: 400;
-
-      color: #c3ceda;
-
-    }
-
-    .container {
-
-      max-width: 1120px;
-
-      margin: 36px auto;
-
-      padding: 0 20px;
-
-    }
-
-    .intro { margin-bottom: 24px; }
-
-    h1 {
-
-      margin: 0 0 6px;
-
-      font-size: clamp(24px, 4vw, 32px);
-
-      color: var(--navy);
-
-    }
-
-    .intro p, .muted { color: var(--muted); }
-
-    .layout {
-
-      display: grid;
-
-      grid-template-columns: minmax(0, 1fr) 320px;
-
-      gap: 22px;
-
-      align-items: start;
-
-    }
-
-    .card {
-
-      background: white;
-
-      border: 1px solid var(--line);
-
-      border-radius: 13px;
-
-      padding: 25px;
-
-      margin-bottom: 20px;
-
-      box-shadow: 0 3px 15px rgba(19, 39, 61, .035);
-
-    }
-
-    .card h2 {
-
-      margin: 0 0 17px;
-
-      font-size: 19px;
-
-      color: var(--navy);
-
-    }
-
-    .tabs {
-
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 10px;
-
-      margin-bottom: 20px;
-
-    }
-
-    .tab {
-
-      padding: 13px;
-
-      background: #f4f6f9;
-
-      border: 1px solid var(--line);
-
-      border-radius: 8px;
-
-      font-weight: 650;
-
-      color: var(--muted);
-
-    }
-
-    .tab.active {
-
-      background: var(--navy);
-
-      color: white;
-
-      border-color: var(--navy);
-
-    }
-
-    .product {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-      gap: 15px;
-
-      padding: 17px 0;
-
-      border-bottom: 1px solid var(--line);
-
-    }
-
-    .product:last-child { border-bottom: 0; }
-
-    .product-info { min-width: 0; }
-
-    .product-name { font-weight: 650; }
-
-    .price {
-
-      color: var(--blue);
-
-      font-weight: 700;
-
-      margin-top: 4px;
-
-    }
-
-    .tag {
-
-      display: inline-block;
-
-      font-size: 11px;
-
-      padding: 2px 8px;
-
-      border-radius: 5px;
-
-      background: #e5f0fc;
-
-      color: #245783;
-
-      margin-top: 6px;
-
-    }
-
-    .quantity {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 11px;
-
-      flex-shrink: 0;
-
-    }
-
-    .quantity button {
-
-      width: 32px;
-
-      height: 32px;
-
-      background: white;
-
-      border: 1px solid #c9d4e0;
-
-      border-radius: 7px;
-
-      color: var(--navy);
-
-      font-weight: bold;
-
-    }
-
-    .quantity span {
-
-      display: inline-block;
-
-      min-width: 20px;
-
-      text-align: center;
-
-      font-weight: 650;
-
-    }
-
-    .field { margin-bottom: 17px; }
-
-    label {
-
-      display: block;
-
-      font-weight: 650;
-
-      font-size: 14px;
-
-      margin-bottom: 7px;
-
-    }
-
-    .required { color: var(--red); }
-
-    input[type="text"], textarea {
-
-      display: block;
-
-      width: 100%;
-
-      border: 1px solid #cbd5df;
-
-      border-radius: 8px;
-
-      padding: 12px 13px;
-
-      background: white;
-
-      color: var(--text);
-
-      outline: none;
-
-    }
-
-    input:focus, textarea:focus {
-
-      border-color: var(--blue);
-
-      box-shadow: 0 0 0 3px #24578318;
-
-    }
-
-    textarea { resize: vertical; }
-
-    .hint {
-
-      color: var(--muted);
-
-      font-size: 12px;
-
-      margin-top: 5px;
-
-    }
-
-    .remember {
-
-      display: flex;
-
-      align-items: flex-start;
-
-      gap: 9px;
-
-      font-size: 13px;
-
-      margin: 12px 0;
-
-    }
-
-    .remember input { margin-top: 5px; }
-
-    .summary {
-
-      position: sticky;
-
-      top: 20px;
-
-    }
-
-    .summary-line {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      gap: 12px;
-
-      padding: 9px 0;
-
-      font-size: 13px;
-
-      border-bottom: 1px solid #edf0f3;
-
-    }
-
-/* 訂單摘要：商品與刪除按鈕 */
-
-.summary-name {
-
-  flex: 1;
-
-  min-width: 0;
-
-  overflow-wrap: anywhere;
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#162731">
+<title>Bai Xi 代儲代送｜下單區</title>
+<style>
+:root{color-scheme:light;--ink:#172630;--muted:#5d6469;--paper:#f6f4ef;--white:#fffdfa;--line:#dedbd2;--gold:#8a6533;--gold-soft:#f3ecde;--navy:#172b38;--red:#a33b40;--radius:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2px solid #805b2c;outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.18;letter-spacing:.035em}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.25}
+h3{font-size:16px}
+.muted{color:var(--muted)}
+.kicker{font-size:11px;letter-spacing:.19em;font-weight:750;color:var(--gold)}
+.header{background:#162731;color:#fffdf8;border-bottom:3px solid #ae8952}
+.masthead{max-width:1104px;margin:auto;padding:20px 24px;display:flex;align-items:center;gap:13px}
+.mark{display:grid;place-items:center;border:1px solid #a78555;width:43px;height:43px;border-radius:9px;color:#efd6aa;font:600 17px/1 Georgia,serif}
+.wordmark{font:600 22px/1.1 Georgia,serif;letter-spacing:.13em}
+.masthead small{display:block;margin-top:5px;font-size:10px;color:#e5d9c5;letter-spacing:.14em}
+.header-label{margin-left:auto;color:#e5d9c5;font-size:12px}
+.container{max-width:1104px;margin:auto;padding:clamp(22px,4vw,46px) 24px 36px}
+.intro{margin-bottom:20px}
+.intro .kicker{margin-bottom:5px}
+.intro p:last-child{margin-top:6px;font-size:14px;color:var(--muted)}
+.steps{margin:0 0 24px;padding:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;list-style:none;background:#ebe8e0;border:1px solid #e5e0d5;border-radius:14px}
+.steps button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;background:transparent;font-size:14px;font-weight:750;line-height:1.25}
+.steps button:disabled:not([aria-current]){color:#605f5b}
+.steps button[aria-current]{background:var(--white);border-color:#ddd6c8;box-shadow:0 2px 5px #1d20150a;cursor:default}
+.step-num{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid #cac5b8;border-radius:50%;font-size:12px}
+[aria-current] .step-num{background:var(--navy);border-color:var(--navy);color:#fff}
+.is-complete .step-num{background:var(--gold-soft);border-color:#c9b292;color:#654a2a}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,290px);gap:20px;align-items:start}
+.card,.order-rail{min-width:0;border:1px solid var(--line);background:var(--white);border-radius:var(--radius);box-shadow:0 8px 24px #231d1008}
+.card{padding:clamp(16px,3vw,32px);scroll-margin-top:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.panel-head p:last-child{color:var(--muted);font-size:14px;margin-top:6px}
+.panel-index{font:500 clamp(27px,5vw,48px)/1 Georgia,serif;color:#9c7641;border-left:1px solid var(--line);padding-left:13px}
+.order-rail{padding:18px;position:sticky;top:16px}
+.rail-desc{margin-top:6px;color:var(--muted);font-size:13px}
+.rail-info{padding:13px 0;margin:13px 0;border-block:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+.rail-info strong,.total strong{font-variant-numeric:tabular-nums;font-size:21px;overflow-wrap:anywhere;text-align:right}
+#mobileSelectedCount,.selected-count{color:var(--muted);font-size:12px}
+.rail-actions{display:flex;gap:7px}
+.rail-actions button{flex:1}
+.rail-actions .secondary{flex:0 1 auto}
+.primary,.secondary,.quiet{min-height:44px;border-radius:9px;padding:8px 13px;border:1px solid transparent;font-size:14px;font-weight:750;line-height:1.3}
+.primary{background:var(--navy);color:#fff}
+.primary:not(:disabled):active{background:#284653}
+.primary:disabled{background:#edeae3;color:#67645e;border-color:#ddd8ce}
+.secondary{background:var(--white);border-color:#d8d1c3}
+.quiet{background:transparent;border-color:#ded7ca;color:#62482c}
+.secondary:disabled,.quiet:disabled{opacity:.65}
+.rail-hint{margin-top:8px;font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);background:#eeece5;border-radius:10px;margin-bottom:11px}
+.tab{min-height:44px;position:relative;border:1px solid transparent;border-radius:7px;padding:5px 3px;background:transparent;font-size:14px;font-weight:750;line-height:1.3}
+.tab.active{border-color:#ddd7ca;background:var(--white);color:#212f36;box-shadow:0 1px 4px #231d100a}
+.hot-badge{font-size:9px;color:#704819;background:#f5e5cb;border-radius:4px;padding:1px 3px;vertical-align:middle}
+#products>p{padding:10px 0}
+.product{display:flex;align-items:center;gap:9px;padding:8px 6px;border-bottom:1px solid #eae5db;min-width:0}
+.product:last-child{border-bottom:0}
+.product.is-selected{background:#f5efe3;border-radius:9px;border-bottom-color:transparent}
+.product-image{flex:none;width:42px;height:42px;border-radius:7px;object-fit:cover;background:#eee9dd;border:1px solid var(--line)}
+.product-info{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
+.product-name{flex:0 0 100%;max-width:100%;font-size:15px;line-height:1.3;font-weight:750;overflow-wrap:anywhere}
+.price,.summary-right strong{font-variant-numeric:tabular-nums;font-size:14px;font-weight:750}
+.release-tag,.countdown-tag{font-size:10px;padding:1px 5px;border-radius:4px;color:#694824;background:#f4ead7;line-height:1.3}
+.countdown-tag{color:#7d4028;background:#f7e9de}
+.quantity{flex:none;display:flex;align-items:center}
+.quantity span{min-width:17px;text-align:center;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.quantity button{position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;font-size:19px;line-height:1}
+.quantity button::before{content:"";position:absolute;inset:6px;z-index:-1;border-radius:7px;border:1px solid #d8d2c6;background:#f4f0e7}
+.quantity button:last-child{color:white}
+.quantity button:last-child::before{background:var(--navy);border-color:var(--navy)}
+.quantity button:active::before{filter:brightness(.85)}
+.field{margin-bottom:15px}
+.field label{display:block;margin-bottom:5px;font-size:14px;font-weight:700}
+.required{color:var(--red)}
+.field input,.field textarea,#orderResult{display:block;width:100%;padding:10px 12px;border-radius:9px;border:1px solid #cfc9bc;background:#fff;scroll-margin:16px}
+.field input{min-height:46px}
+.field textarea,#orderResult{resize:vertical}
+.remember{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.remember input{margin-top:4px;accent-color:var(--navy)}
+.message,.form-error{font-size:13px}
+.message:not(:empty),.form-error:not(:empty){margin-top:8px}
+.form-error{color:var(--red)}
+.review-block{padding:13px 0;border-top:1px solid var(--line)}
+.review-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-heading .quiet{padding:6px 9px}
+.customer-readout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 13px;margin-top:6px;font-size:14px}
+.customer-readout dt{color:var(--muted)}
+.customer-readout dd{overflow-wrap:anywhere;white-space:pre-wrap}
+.summary-line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #efeae0;padding:5px 0;min-height:44px}
+.summary-name{min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:650}
+.summary-right{display:flex;align-items:center;gap:5px;flex:none}
+.remove-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:#f4efe7;color:#79504a}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px}
+.total-info{display:grid;font-size:14px;font-weight:750}
+.notice{padding:10px 12px;border-left:3px solid #a28150;border-radius:4px;background:var(--gold-soft);font-size:13px;margin-bottom:12px}
+#copyOrder{width:100%}
+.footer{padding:15px 16px 28px;text-align:center;color:var(--muted);font-size:11px}
+.overlay{position:fixed;inset:0;z-index:20;background:#12202bcc;display:grid;place-items:center;padding:14px}
+.modal{width:100%;max-width:520px;max-height:90dvh;overflow:auto;padding:clamp(16px,4vw,30px);background:var(--white);border:1px solid #e9ddc5;border-radius:18px;box-shadow:0 18px 70px #0c131d55}
+.modal p{margin:8px 0 12px}
+#orderResult{min-height:190px;margin-bottom:12px;font-size:14px}
+#closeModal{width:100%;margin-top:7px}
+@media(max-width:760px){
+ html{scroll-padding-bottom:calc(145px + env(safe-area-inset-bottom,0px))}
+ .masthead{padding:12px 16px}
+ .mark{width:38px;height:38px}
+ .container{padding:18px 14px 145px}
+ .intro{margin-bottom:14px}
+ .intro p:last-child{font-size:13px}
+ .steps{margin-bottom:13px}
+ .checkout-layout{display:block}
+ .card{padding:14px}
+ .panel-head{margin-bottom:13px}
+ .panel-head p:last-child{font-size:13px}
+ .order-rail{padding:9px 10px;position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:max(9px,env(safe-area-inset-left,0px));right:max(9px,env(safe-area-inset-right,0px));margin:auto;max-width:480px;z-index:5;box-shadow:0 9px 32px #1726302c}
+ .order-rail h2,.rail-desc,.rail-hint{display:none}
+ .order-rail.is-review .rail-hint{display:block;margin:5px 3px 0;font-size:11px}
+ .rail-info{padding:0 3px 6px;margin:0 0 7px;border-top:0}
+ .rail-info strong{font-size:19px}
+ .footer{display:none}
+}
+@media(max-width:380px){
+ .steps button{font-size:12px;gap:4px}
+ .step-num{width:21px;height:21px}
+ .product{gap:5px;padding-inline:3px}
+ .product-image{width:34px;height:34px}
+ .product-name{font-size:13px}
+ .price{font-size:13px}
+ .tab{font-size:13px}
 }
-
-.summary-right {
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 12px;
-
-  flex-shrink: 0;
-
-}
-
-.summary-right strong {
-
-  white-space: nowrap;
-
-}
-
-/* 垃圾桶按鈕 */
-
-.remove-button {
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  width: 30px;
-
-  height: 30px;
-
-  padding: 0;
-
-  background: transparent;
-
-  border: 1px solid transparent;
-
-  border-radius: 6px;
-
-  color: #8b97a6;
-
-  transition: all 0.2s ease;
-
-}
-
-.remove-button:hover {
-
-  background: #fff0f0;
-
-  border-color: #f1d0d0;
-
-  color: #c0392b;
-
-}
-
-.remove-button:focus-visible {
-
-  outline: 2px solid #245783;
-
-  outline-offset: 2px;
-
-}
-
-    .total {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: center;
-
-      padding: 20px 0;
-
-      border-top: 1px solid var(--line);
-
-      margin-top: 15px;
-
-    }
-
-    .total strong {
-
-      font-size: 25px;
-
-      color: var(--navy);
-
-    }
-
-    .primary {
-
-      width: 100%;
-
-      background: var(--navy);
-
-      color: white;
-
-      border: 0;
-
-      border-radius: 8px;
-
-      padding: 13px;
-
-      font-weight: 700;
-
-    }
-
-    .primary:hover { background: #1b3b5d; }
-
-    .primary:disabled {
-
-      opacity: .4;
-
-      cursor: not-allowed;
-
-    }
-
-    .notice {
-
-      background: #f0f5fa;
-
-      color: #475e78;
-
-      padding: 12px 14px;
-
-      border-radius: 8px;
-
-      font-size: 12px;
-
-      margin-top: 15px;
-
-    }
-
-    .message {
-
-      font-size: 13px;
-
-      margin: 12px 0;
-
-      color: var(--green);
-
-    }
-
-    .footer {
-
-      text-align: center;
-
-      color: var(--muted);
-
-      font-size: 12px;
-
-      padding: 20px 0 35px;
-
-    }
-
-    .overlay {
-
-      position: fixed;
-
-      inset: 0;
-
-      background: rgba(8, 20, 35, .65);
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      padding: 15px;
-
-      z-index: 10;
-
-    }
-
-    .overlay[hidden] { display: none; }
-
-    .modal {
-
-      background: white;
-
-      width: 100%;
-
-      max-width: 520px;
-
-      border-radius: 13px;
-
-      padding: 24px;
-
-      max-height: 90vh;
-
-      overflow: auto;
-
-    }
-
-    .modal h2 { margin-top: 0; }
-
-    .modal textarea {
-
-      min-height: 260px;
-
-      margin: 15px 0;
-
-      font-size: 13px;
-
-    }
-
-    .secondary {
-
-      background: white;
-
-      border: 1px solid var(--line);
-
-      border-radius: 8px;
-
-      padding: 12px;
-
-      width: 100%;
-
-      margin-top: 9px;
-
-    }
-
-    @media (max-width: 780px) {
-
-      .container { margin: 24px auto; }
-
-      .layout { grid-template-columns: 1fr; }
-
-      .card { padding: 19px; }
-
-      .summary { position: static; }
-
-    }
-
-    @media (max-width: 380px) {
-
-      .product { gap: 8px; }
-
-      .quantity { gap: 6px; }
-
-      .quantity button { width: 29px; height: 29px; }
-
-      .product-name { font-size: 13px; }
-
-    }
-
-/* 三分類按鈕 */
-.service-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.service-tabs .tab { min-width: 0; padding: 13px 5px; font-size: 14px; }
-@media (max-width: 380px) {
-  .service-tabs { gap: 6px; }
-  .service-tabs .tab { font-size: 12px; padding: 11px 3px; }
-}
-
-
-/* 限時代送商品縮圖 */
-
-.product-image {
-  width: 72px;
-  height: 72px;
-  flex-shrink: 0;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f5f7fa;
-}
-
-@media (max-width: 480px) {
-  .product-image {
-    width: 54px;
-    height: 54px;
-  }
-}
-
-
-/* 商品排列：圖片與文字靠左 */
-.product {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 14px;
-}
-
-/* 商品名稱與價格 */
-.product-info {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
-/* 數量按鈕固定在右側 */
-.quantity {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-/* 商品圖片 */
-.product-image {
-  width: 72px;
-  height: 72px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-@media (max-width: 480px) {
-  .product {
-    gap: 10px;
-  }
-
-  .product-image {
-    width: 54px;
-    height: 54px;
-  }
-}
-
-
-/* 限時商品下架倒數 */
-
-.countdown-tag {
-  display: table;
-  width: fit-content;
-  margin-top: 6px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: #fff0e5;
-  color: #a95016;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-
-/* 上架倒數標籤 */
-
-.release-tag {
-  display: table;
-  width: fit-content;
-  margin-top: 5px;
-  padding: 3px 8px;
-  border-radius: 5px;
-  background: #e8f1ff;
-  color: #245783;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-/* 限時代送按鈕內的熱門標誌 */
-
-/* 限時代送按鈕：做為貼紙定位基準 */
-.hot-tab {
-  position: relative;
-  overflow: visible;
-}
-
-/* 熱門貼紙 */
-.hot-badge {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 26px;
-  height: 26px;
-
-  background: #ed424c;
-  color: #fff;
-  border: 2px solid #fff;
-  border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-
-  transform: rotate(12deg);
-  box-shadow: 0 3px 8px rgba(180, 40, 50, 0.28);
-
-  pointer-events: none;
-}
-
-@media (max-width: 480px) {
-  .hot-badge {
-    top: -8px;
-    right: -8px;
-    width: 24px;
-    height: 24px;
-    font-size: 11px;
-    border-radius: 7px;
-  }
-}
-
-/* 滑鼠移過時的小動畫 */
-.tab:hover .hot-badge {
-  transform: rotate(0deg) scale(1.1);
-  transition: transform 0.2s ease;
-}
-
-
-.tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-
-
-/* 手機版熱門貼紙優化 */
-@media (max-width: 480px) {
-  .hot-tab {
-    white-space: nowrap;
-    position: relative;
-    overflow: visible;
-  }
-
-  .hot-tab .hot-badge {
-    top: -9px;
-    right: -7px;
-    width: 23px;
-    height: 23px;
-    font-size: 11px;
-    margin: 0;
-  }
-}
-
-/* 商品獨立外框，保留目前的排列 */
-#products > .product {
-  padding: 16px;
-  margin-bottom: 12px;
-
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #ffffff;
-
-  box-shadow: 0 2px 8px rgba(19, 39, 61, 0.04);
-}
-
-/* 最後一項也保留完整外框 */
-#products > .product:last-child {
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 0;
-}
-
-/* 名稱可正常換行，價格保持同一行 */
-#products > .product .product-name {
-  overflow-wrap: anywhere;
-}
-
-#products > .product .price {
-  white-space: nowrap;
-}
-
-/* 手機縮小內距，留空間給圖片、文字及數量按鈕 */
-@media (max-width: 480px) {
-  #products > .product {
-    padding: 12px 10px;
-    gap: 8px;
-  }
-
-  #products > .product .product-image {
-    width: 44px;
-    height: 44px;
-  }
-
-  #products > .product .quantity {
-    gap: 6px;
-  }
-}
-
-/* 手機版：商品文字等比例縮小至 90% */
-@media (max-width: 480px) {
-  #products .product-info {
-    --text-scale: 0.9;
-  }
-
-  #products .product-name,
-  #products .price {
-    font-size: calc(16px * var(--text-scale));
-  }
-
-  #products .release-tag,
-  #products .countdown-tag {
-    font-size: calc(11px * var(--text-scale));
-  }
-}
-
-/* 保留原本小螢幕商品名稱的比例 */
-@media (max-width: 380px) {
-  #products .product-name {
-    font-size: calc(13px * var(--text-scale));
-  }
-}
-
-/* 手機版：商品框等高、間距更緊湊 */
-@media (max-width: 480px) {
-  #products {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-
-    /* 依內容最多的商品統一高度，避免文字被裁切 */
-    grid-auto-rows: 1fr;
-    gap: 8px;
-  }
-
-  #products > .product {
-    height: auto;
-    min-height: 88px;
-    margin: 0;
-    padding: 10px;
-    gap: 8px;
-    align-items: center;
-
-    border: 1px solid var(--line);
-    border-radius: 12px;
-  }
-
-  #products > .product:last-child {
-    margin: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  /* 名稱、價格、日期之間保持小而一致的間距 */
-  #products .product-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  #products .product-name {
-    margin: 0;
-    line-height: 1.35;
-  }
-
-  #products .price {
-    margin: 0;
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-
-  #products .release-tag,
-  #products .countdown-tag {
-    margin: 0;
-    padding: 2px 6px;
-    line-height: 1.3;
-    max-width: 100%;
-  }
-
-  #products .product-image {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-
-  #products .quantity {
-    flex-shrink: 0;
-    margin-left: auto;
-    gap: 6px;
-  }
-}
-
-
-/* ===== Bai Xi 柔和膠囊式選單 ===== */
-
-.service-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  padding: 5px;
-  margin-bottom: 20px;
-  background: #f0f3f7;
-  border-radius: 13px;
-}
-
-/* 未選中的頁籤 */
-.service-tabs .tab {
-  position: relative;
-  min-width: 0;
-  padding: 12px 5px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  color: #66758a;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background .2s ease, color .2s ease;
-}
-
-/* 滑鼠移入 */
-.service-tabs .tab:hover {
-  background: #e3eaf2;
-  color: #245783;
-}
-
-/* 選中的頁籤 */
-.service-tabs .tab.active,
-.service-tabs .tab.active:hover {
-  background: #ffffff;
-  color: #10243d;
-  border: 1px solid #e1e7ee;
-  box-shadow: 0 2px 6px rgba(16, 36, 61, 0.08);
-}
-
-/* 鍵盤操作時的焦點 */
-.service-tabs .tab:focus-visible {
-  outline: 2px solid #245783;
-  outline-offset: 2px;
-}
-
-/* 熱門貼紙 */
-.service-tabs .hot-tab .hot-badge {
-  top: -8px;
-  right: -5px;
-  z-index: 3;
-}
-
-/* 手機版 */
-@media (max-width: 480px) {
-  .service-tabs {
-    gap: 3px;
-    padding: 4px;
-    border-radius: 11px;
-  }
-
-  .service-tabs .tab {
-    padding: 12px 2px;
-    font-size: 12px;
-    border-radius: 8px;
-  }
-
-  .service-tabs .hot-tab .hot-badge {
-    top: -8px;
-    right: -4px;
-  }
-}
-
-.service-tabs .tab.active,
-.service-tabs .tab.active:hover {
-  background: #ffffff;
-  color: #10243d;
-  border: 1px solid #e1e7ee;
-  box-shadow: 0 2px 6px rgba(16, 36, 61, 0.08);
-  font-weight: 800;
-}
-
-/* 修正章節標題排版 */
-.section-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  margin-bottom: 20px;
-
-  background: linear-gradient(110deg, #eaf1f9, #ffffff);
-  border: 1px solid #e7edf5;
-  border-radius: 12px;
-}
-
-/* 左側編號 */
-.section-heading .section-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  width: 42px;
-  height: 42px;
-  background: #173a60;
-  color: white;
-  border-radius: 9px;
-
-  font-size: 16px;
-  font-weight: 800;
-}
-
-/* 中間文字 */
-.section-heading .section-heading-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.section-heading .section-heading-text h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: #132e4d;
-}
-
-.section-heading .section-heading-text span {
-  display: block;
-  margin-top: 2px;
-  font-size: 10px;
-  color: #8495aa;
-  letter-spacing: 1px;
-}
-
-/* 重點：限制 SVG 圖示大小 */
-.section-heading svg.section-icon {
-  display: block;
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  flex: 0 0 22px;
-  color: #6380a2;
-}
-
-/* 手機版 */
-@media (max-width: 480px) {
-  .section-heading {
-    padding: 10px 12px;
-    gap: 10px;
-  }
-
-  .section-heading .section-number {
-    width: 38px;
-    height: 38px;
-    font-size: 15px;
-  }
-
-  .section-heading .section-heading-text h2 {
-    font-size: 16px;
-  }
-
-  .section-heading svg.section-icon {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    flex-basis: 20px;
-  }
-}\
-
-
-/* 01、02 章節標題：取消外框和漸層 */
-.section-heading {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 4px 0;
-  margin-bottom: 20px;
-}
-
-/* 商品列表：改用細線分隔 */
-#products > .product,
-#products > .product:last-child {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid #e9eef4;
-  border-radius: 0;
-  box-shadow: none;
-  margin-bottom: 0;
-  padding: 18px 10px;
-  min-height: auto;
-  height: auto;
-}
-
-/* 滑鼠移入時，使用淡藍色背景 */
-#products > .product:hover {
-  background: #f6f9fc;
-  border-radius: 8px;
-}
-
-/* 商品列表最後一項取消底線 */
-#products > .product:last-child {
-  border-bottom: none;
-}
-
-/* 手機商品列：縮短留白，保留完整觸控範圍 */
-@media (max-width: 480px) {
-  #products {
-    display: block;
-  }
-
-  #products > .product,
-  #products > .product:last-child {
-    padding: 8px 6px;
-    min-height: auto;
-    height: auto;
-    gap: 7px;
-  }
-
-  #products > .product:not(:last-child) {
-    border-bottom: 1px solid #e9eef4;
-  }
-
-  #products > .product.is-selected {
-    background: #eef5fc;
-    border-radius: 9px;
-  }
-
-  #products > .product .product-image {
-    width: 40px;
-    height: 40px;
-    border-radius: 7px;
-  }
-
-  #products .product-info {
-    flex-flow: row wrap;
-    justify-content: flex-start;
-    align-items: baseline;
-    gap: 3px 5px;
-  }
-
-  #products .product-name {
-    flex: 0 0 100%;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  #products .price {
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.25;
-  }
-
-  #products .release-tag,
-  #products .countdown-tag {
-    font-size: 10px;
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
-
-  #products .quantity {
-    gap: 0;
-  }
-
-  #products .quantity span {
-    min-width: 18px;
-    color: var(--navy);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  #products .quantity button {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--navy);
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  #products .quantity button::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    z-index: -1;
-    border: 1px solid #d8e3ee;
-    border-radius: 9px;
-    background: #f1f5fa;
-  }
-
-  #products .quantity button:last-child {
-    color: #fff;
-  }
-
-  #products .quantity button:last-child::before {
-    border-color: #24476b;
-    background: #24476b;
-  }
-
-  #products .quantity button:active::before {
-    filter: brightness(.88);
-  }
-
-  #products .quantity button:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
-  }
-}
-
-/* 留更多文字寬度給小手機，觸控按鈕仍維持 44px。 */
-@media (max-width: 360px) {
-  #products > .product,
-  #products > .product:last-child {
-    padding-inline: 4px;
-    gap: 5px;
-  }
-
-  #products > .product .product-image {
-    width: 34px;
-    height: 34px;
-  }
-
-  #products .product-name {
-    font-size: 13px;
-  }
-
-  #products .quantity span {
-    min-width: 15px;
-  }
-}
-
-.service-tabs .tab.active,
-.service-tabs .tab.active:hover {
-  background: #ffffff;
-  color: #10243d;
-  border: 1px solid #e1e7ee;
-  box-shadow: 0 2px 6px rgba(16, 36, 61, 0.08);
-  font-weight: 800;
-}
-
-
-/* ========================================
-   BAI XI｜章節標題與訂單摘要統一設計
-   ======================================== */
-
-/* 01、02 標題文字統一 */
-.card .section-heading .section-heading-text h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: #132e4d;
-}
-
-/* 01、02 英文副標題統一 */
-.card .section-heading .section-heading-text span {
-  display: block;
-  margin-top: 2px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 1px;
-  color: #8495aa;
-}
-
-
-/* 訂單摘要標題 */
-.summary .summary-heading-text h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: #132e4d;
-}
-
-/* 訂單摘要英文副標題 */
-.summary .summary-heading-text span {
-  display: block;
-  margin-top: 2px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 1px;
-  color: #8495aa;
-}
-
-/* 手機版統一字體與間距 */
-@media (max-width: 480px) {
-
-  .card .section-heading .section-heading-text h2,
-  .summary .summary-heading-text h2 {
-    font-size: 16px;
-    font-weight: 800;
-  }
-
-  .card .section-heading .section-heading-text span,
-  .summary .summary-heading-text span {
-    font-size: 9px;
-    letter-spacing: 0.8px;
-  }
-
-  .summary .summary-heading {
-    padding: 12px;
-    margin-bottom: 18px;
-    border-radius: 10px;
-  }
-}
-
-
-
-
-
-/* =====================================
-   Bai Xi｜手機版卡片寬度優化
-   僅影響 480px 以下的螢幕
-   ===================================== */
-
-@media (max-width: 480px) {
-
-  /* 整體頁面：增加左右留白 */
-  .container {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  /* 三個主要卡片統一縮小內距 */
-  .card {
-    padding: 16px;
-    border-radius: 14px;
-  }
-
-  /* 01、02 章節標題 */
-  .section-heading {
-    padding: 10px 12px;
-    margin-bottom: 18px;
-  }
-
-  /* 表單輸入框 */
-  #orderForm input[type="text"],
-  #orderForm textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 14px;
-  }
-
-  /* 縮小欄位之間的距離 */
-  #orderForm .field {
-    margin-bottom: 14px;
-  }
-
-  /* 訂單摘要卡片 */
-  .card.summary {
-    padding: 16px;
-  }
-
-  /* 確認訂單按鈕 */
-  .summary .primary {
-    width: 100%;
-    padding: 12px;
-    font-size: 15px;
-    border-radius: 10px;
-  }
-
-  /* 訂單摘要提醒框 */
-  .summary .notice {
-    padding: 11px 12px;
-    font-size: 12px;
-  }
-}
-
-
-/* ===== 訂單摘要：虛線小提醒 ===== */
-
-.summary .notice {
-  background: transparent;
-  background-image: none;
-
-  border: 1px dashed #a9bfd7;
-  border-radius: 10px;
-
-  padding: 12px 14px;
-  margin-top: 16px;
-
-  color: #5c7189;
-  font-size: 12px;
-  line-height: 1.8;
-
-  box-shadow: none;
-}
-
-/* 手機版 */
-@media (max-width: 480px) {
-  .summary .notice {
-    padding: 11px 12px;
-    font-size: 12px;
-  }
-}
-
-
-/* ===================================
-   BAI XI｜01、02 滿版章節標題
-   =================================== */
-
-/* 只調整包含章節標題的卡片 */
-.card:has(> .section-heading) {
-  overflow: hidden;
-}
-
-/* 標題背景延伸到卡片左右邊緣 */
-.card > .section-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  /* 抵銷卡片原本的 25px 內距 */
-  margin: -25px -25px 22px;
-  padding: 17px 25px;
-
-  background: linear-gradient(
-    110deg,
-    #eaf1f9 0%,
-    #f5f8fc 65%,
-    #ffffff 100%
-  );
-
-  border: none;
-  border-bottom: 1px solid #e7edf5;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* 手機及平板 */
-@media (max-width: 780px) {
-  .card > .section-heading {
-    margin: -19px -19px 20px;
-    padding: 14px 19px;
-  }
-}
-
-/* 手機版：配合先前調整的 16px 卡片內距 */
-@media (max-width: 480px) {
-  .card > .section-heading {
-    margin: -16px -16px 18px;
-    padding: 13px 16px;
-    gap: 10px;
-  }
-}
-
-
-/* ===== Bai Xi 手機版固定結帳列 ===== */
-
-.mobile-checkout-bar {
-  display: none;
-}
-
-@media (max-width: 780px) {
-  html {
-    scroll-padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .container {
-    padding-bottom: calc(134px + env(safe-area-inset-bottom, 0px));
-  }
-
-  #customerDetails {
-    scroll-margin-top: 20px;
-  }
-
-  .mobile-checkout-bar {
-    position: fixed;
-    inset: auto max(10px, env(safe-area-inset-right, 0px))
-      calc(8px + env(safe-area-inset-bottom, 0px))
-      max(10px, env(safe-area-inset-left, 0px));
-    /* Keep the order result overlay above the shortcuts. */
-    z-index: 9;
-    display: block;
-    width: auto;
-    max-width: 480px;
-    margin-inline: auto;
-  }
-
-  .mobile-checkout-inner {
-    display: grid;
-    gap: 9px;
-    padding: 9px 10px 10px;
-    border: 1px solid #d7e2ed;
-    border-radius: 19px;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(16, 36, 61, .10),
-      0 12px 30px rgba(16, 36, 61, .13);
-  }
-
-  .mobile-checkout-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 0 3px 7px;
-    border-bottom: 1px solid #e8eef4;
-  }
-
-  .mobile-selected-count {
-    flex: none;
-    padding: 2px 9px;
-    border-radius: 99px;
-    background: #edf3f9;
-    color: #304c68;
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .mobile-checkout-total {
-    display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
-    min-width: 0;
-    gap: 6px;
-  }
-
-  .mobile-total-label {
-    flex: none;
-    color: #52667e;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .mobile-total-price {
-    min-width: 0;
-    color: var(--navy);
-    font-size: clamp(18px, 5.5vw, 23px);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-    text-align: end;
-    overflow-wrap: anywhere;
-  }
-
-  .mobile-checkout-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .mobile-checkout-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 46px;
-    margin: 0;
-    padding: 6px;
-    border: 1px solid #143854;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #244d75, #142f4e);
-    color: #fff;
-    box-shadow: 0 2px 5px rgba(20, 47, 78, .15);
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.25;
-    --dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%2212%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%209h6M9%2013h6M9%2017h4%22%2F%3E%3C%2Fsvg%3E");
-  }
-
-  .mobile-checkout-button::before {
-    content: "";
-    flex: 0 0 17px;
-    width: 17px;
-    height: 17px;
-    background-color: currentColor;
-    -webkit-mask: var(--dock-icon) center / contain no-repeat;
-    mask: var(--dock-icon) center / contain no-repeat;
-  }
-
-  .mobile-checkout-button--details {
-    border-color: #d3e0ed;
-    background: #eef4fa;
-    color: #183b5e;
-    box-shadow: none;
-    --dock-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M5%2020v-1.5a7%205%200%200%201%2014%200V20%22%2F%3E%3C%2Fsvg%3E");
-  }
-
-  .mobile-checkout-button:active:not(:disabled) {
-    filter: brightness(.9);
-  }
-
-  .mobile-checkout-button:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-  }
-
-  .mobile-checkout-button:disabled {
-    border-color: #e0e7ef;
-    background: #edf1f6;
-    color: #566980;
-    opacity: 1;
-    box-shadow: none;
-    cursor: not-allowed;
-  }
-}
-
-/* 手機版：顯示完整訂單明細 */
-@media (max-width: 780px) {
-  aside.card.summary {
-    display: block;
-    position: static;
-    min-width: 0;
-    scroll-margin-top: 20px;
-  }
-
-  .summary .summary-heading {
-    padding: 0;
-    margin-bottom: 18px;
-    background: transparent;
-  }
-
-  .summary .summary-line {
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 0;
-    font-size: 13px;
-  }
-
-  .summary .summary-name {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .summary .summary-right {
-    gap: 6px;
-  }
-
-  .summary .remove-button {
-    width: 36px;
-    height: 36px;
-  }
-
-  .summary .total {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .summary .total-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .summary .selected-count {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .summary #totalPrice {
-    white-space: nowrap;
-  }
-}
-
 </style>
-
 </head>
-
 <body>
-
 <header class="header">
-
-  <div class="brand">
-
-    Bai Xi 代儲代送下單區
-
-    <small>BAI XI · IDENTITY V</small>
-
+  <div class="masthead">
+    <span class="mark" aria-hidden="true">BX</span>
+    <div><div class="wordmark">BAI XI</div><small>IDENTITY V · ORDER DESK</small></div>
+    <div class="header-label">第五人格代儲・代送</div>
   </div>
-
 </header>
-
 <main class="container">
-
-  <div class="intro">
-
-  </div>
-
-  <div class="layout">
-
+  <div class="intro"><p class="kicker">BAI XI / ORDER</p><h1>代儲代送下單</h1><p>三個步驟完成填單，送出後由店家確認。</p></div>
+  <nav aria-label="下單進度" id="checkoutProgress">
+    <ol class="steps">
+      <li><button type="button" data-checkout-step="1" aria-controls="chooseProducts" aria-current="step" disabled><span class="step-num" aria-hidden="true">1</span>選商品</button></li>
+      <li><button type="button" data-checkout-step="2" aria-controls="customerDetails" disabled><span class="step-num" aria-hidden="true">2</span>填資料</button></li>
+      <li><button type="button" data-checkout-step="3" aria-controls="orderSummary" disabled><span class="step-num" aria-hidden="true">3</span>確認訂單</button></li>
+    </ol>
+  </nav>
+  <noscript><p class="notice">請開啟 JavaScript 才能載入商品與下單。</p></noscript>
+  <div class="checkout-layout">
     <div>
-
-      <section class="card">
-
-       <div class="section-heading">
-  <div class="section-number">01</div>
-
-  <div class="section-heading-text">
-    <h2>選擇商品</h2>
-    <span>SELECT PRODUCTS</span>
-  </div>
-
-  <svg class="section-icon" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="1.8" stroke-linecap="round"
-       stroke-linejoin="round" aria-hidden="true">
-    <path d="M6 7h12l2 13H4L6 7Z"/>
-    <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-  </svg>
-</div>
-
-<!-- 服務分類：三個按鈕 -->
+      <section class="card" id="chooseProducts" tabindex="-1" aria-labelledby="chooseProductsTitle">
+        <header class="panel-head"><div><p class="kicker">SELECT PRODUCTS</p><h2 id="chooseProductsTitle">選擇商品</h2><p>切換服務分類，再選擇商品與數量。</p></div><span class="panel-index" aria-hidden="true">01</span></header>
         <div class="tabs service-tabs">
           <button type="button" class="tab active" data-service="topup">代儲</button>
           <button type="button" class="tab" data-service="permanent">常駐代送</button>
@@ -1784,30 +173,10 @@
 </button>
 
         </div>
-
         <div id="products"></div>
-
       </section>
-
-      <section class="card" id="customerDetails" tabindex="-1" aria-labelledby="customerDetailsTitle">
-
-       <div class="section-heading">
-  <div class="section-number">02</div>
-
-  <div class="section-heading-text">
-    <h2 id="customerDetailsTitle">填寫資料</h2>
-    <span>CUSTOMER DETAILS</span>
-  </div>
-
-  <svg class="section-icon" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor"
-       stroke-width="1.8" stroke-linecap="round"
-       stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="8" r="4"/>
-    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
-  </svg>
-</div>
-
+      <section class="card" id="customerDetails" tabindex="-1" aria-labelledby="customerDetailsTitle" hidden>
+        <header class="panel-head"><div><p class="kicker">CUSTOMER DETAILS</p><h2 id="customerDetailsTitle">填寫資料</h2><p>請確認遊戲暱稱與 ID，方便店家核對。</p></div><span class="panel-index" aria-hidden="true">02</span></header>
         <form id="orderForm">
 
           <div class="field">
@@ -1860,96 +229,47 @@
 
           <div id="rememberMessage" class="message" aria-live="polite"></div>
 
+          <p class="form-error" id="customerError" role="status"></p>
         </form>
-
       </section>
-
+      <section class="card" id="orderSummary" tabindex="-1" aria-labelledby="orderSummaryTitle" hidden>
+        <header class="panel-head"><div><p class="kicker">ORDER REVIEW</p><h2 id="orderSummaryTitle">確認訂單</h2><p>確認品項與資料後，再送出。</p></div><span class="panel-index" aria-hidden="true">03</span></header>
+        <div class="review-block">
+          <div class="review-heading"><h3>選購品項</h3><button id="editItems" class="quiet" type="button">修改商品</button></div>
+          <div id="summaryItems" class="muted">尚未選擇商品</div>
+        </div>
+        <div class="review-block">
+          <div class="review-heading"><h3>下單資料</h3><button id="editCustomer" class="quiet" type="button">修改資料</button></div>
+          <dl class="customer-readout">
+            <dt>Facebook 名稱</dt><dd id="review-fbName"></dd>
+            <dt>遊戲暱稱</dt><dd id="review-gameNickname"></dd>
+            <dt>遊戲 ID</dt><dd id="review-gameId"></dd>
+            <dt>備註</dt><dd id="review-note"></dd>
+          </dl>
+        </div>
+        <div class="total"><div class="total-info">訂單總金額<span id="selectedCountLabel" class="selected-count">已選 0 件</span></div><strong id="totalPrice">NT$ 0</strong></div>
+        <p class="notice">送出後，請複製訂單內容貼到聊天室。店家確認後才算下單完成。</p>
+      </section>
     </div>
-
-  <aside class="card summary" id="orderSummary" tabindex="-1">
-
-<div class="summary-heading">
-  <div class="summary-heading-text">
-
-      <h2>訂單摘要</h2>
-      <span>ORDER SUMMARY</span>
-    </div>
+    <aside class="order-rail" aria-label="購物車與下單操作">
+      <h2 class="kicker">ORDER TOTAL</h2><p class="rail-desc">購物車合計</p>
+      <div class="rail-info" aria-live="polite"><span id="mobileSelectedCount">已選 0 件</span><strong id="mobileTotalPrice">NT$ 0</strong></div>
+      <div class="rail-actions"><button class="secondary" type="button" id="checkoutBack" hidden>上一步</button><button class="primary" type="button" id="checkoutNext" disabled>下一步：填寫資料</button><button class="primary" type="submit" form="orderForm" id="submitButton" disabled hidden>送出訂單</button></div>
+      <p class="rail-hint" id="checkoutHint">請先選擇商品。</p>
+    </aside>
   </div>
-
-  <div id="summaryItems" class="muted">尚未選擇商品</div>
-
-  <div class="total">
-    <div class="total-info">
-      <span class="total-label">訂單總金額</span>
-      <span id="selectedCountLabel" class="selected-count">已選 0 件</span>
-    </div>
-    <strong id="totalPrice">NT$ 0</strong>
-  </div>
-
-<button
-  class="primary"
-  type="submit"
-  form="orderForm"
-  id="submitButton"
-  disabled>
-  送出訂單
-</button>
-
-  <div class="notice">
-    1.訂單送出成功後，請複製訂單資訊至聊天室，與我確認完畢後才算下單成功。
-    2.
-  </div>
-</aside>
-
-<div class="mobile-checkout-bar">
-  <div class="mobile-checkout-inner">
-    <div class="mobile-checkout-info">
-      <span id="mobileSelectedCount" class="mobile-selected-count">已選 0 件</span>
-      <div class="mobile-checkout-total">
-        <span class="mobile-total-label">合計</span>
-        <strong id="mobileTotalPrice" class="mobile-total-price">NT$ 0</strong>
-      </div>
-    </div>
-    <div class="mobile-checkout-actions" role="group" aria-label="訂單快捷鍵">
-      <button type="button" id="mobileDetailsButton"
-              class="mobile-checkout-button mobile-checkout-button--details"
-              aria-controls="customerDetails">填寫資料</button>
-      <button type="button" id="mobileSubmitButton" class="mobile-checkout-button"
-              aria-controls="orderSummary" disabled>訂單摘要</button>
-    </div>
-  </div>
-</div>
-
-
-
-  </div>
-
 </main>
-
-<footer class="footer">
-
-  © 2026 Bai Xi 代儲代送 · All Rights Reserved.
-
-</footer>
-
+<footer class="footer">© 2026 Bai Xi 代儲代送</footer>
 <div class="overlay" id="resultOverlay" hidden>
-
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
-
-    <h2 id="resultTitle">訂單內容</h2>
-
-    <p class="muted">訂單已送出，請複製內容至聊天室。</p>
-
-    <textarea id="orderResult" readonly></textarea>
-
+    <span class="kicker">ORDER SUBMITTED</span>
+    <h2 id="resultTitle">訂單已送出</h2>
+    <p class="muted">請複製訂單內容貼到聊天室，等店家確認。</p>
+    <textarea id="orderResult" readonly aria-label="可複製的訂單內容"></textarea>
     <button class="primary" id="copyOrder" type="button">複製訂單內容</button>
-
     <button class="secondary" id="closeModal" type="button">關閉</button>
-
   </div>
-
 </div>
-
 <script>
 
   // ==================================================
@@ -2500,8 +820,7 @@ $("mobileSelectedCount").textContent =
 $("mobileTotalPrice").textContent =
   money(total);
 
-$("mobileSubmitButton").disabled =
-  items.length === 0 || isSending;
+syncCheckout();
 
 }
 
@@ -2793,6 +1112,12 @@ fillSavedCustomer();
 
     event.preventDefault();
 
+    if (checkoutStep !== 3) {
+      if (checkoutStep === 2) moveCheckout(3);
+      return;
+    }
+    if (!validateCustomerStep()) return;
+
     const button = $("submitButton");
 
     if (button.dataset.sending === "true") return;
@@ -2877,8 +1202,7 @@ fillSavedCustomer();
 
       button.textContent = "訂單傳送中...";
 
-      $("mobileSubmitButton").disabled = true;
-$("mobileSubmitButton").textContent = "傳送中...";
+      syncCheckout();
 
       const result = await submitOrderToSheet({
 
@@ -2901,8 +1225,6 @@ $("mobileSubmitButton").textContent = "傳送中...";
       button.dataset.sending = "false";
 
       button.textContent = "送出訂單";
-
-      $("mobileSubmitButton").textContent = "訂單摘要";
 
       renderSummary();
 
@@ -2976,9 +1298,11 @@ const text = [
 
   ).textContent =
 
-    "訂單已成功送出，請複製以下內容並傳送至聊天室。";
+    "請複製下方訂單內容並貼到聊天室。店家確認後才算下單完成。";
 
   $("resultOverlay").hidden = false;
+  document.querySelector("main").inert = true;
+  $("orderResult").focus();
 
   $("copyOrder").textContent = "複製訂單內容";
 
@@ -3021,6 +1345,8 @@ const text = [
   $("closeModal").addEventListener("click", () => {
 
     $("resultOverlay").hidden = true;
+    document.querySelector("main").inert = false;
+    showCheckout(1);
 
   });
 
@@ -3046,32 +1372,104 @@ const text = [
 
   }, 30000);
 
-changeType("topup");
+// Checkout navigation is UI only. The existing submit handler owns order writes.
+let checkoutStep = 1;
+const checkoutPanels = ["chooseProducts", "customerDetails", "orderSummary"];
+const checkoutSteps = [...document.querySelectorAll("[data-checkout-step]")];
+const customerFields = ["fbName", "gameNickname", "gameId", "note"];
+const checkoutSending = () => $("submitButton").dataset.sending === "true";
 
-loadProducts();
-
-// 手機底欄快捷鍵：前往指定區塊，不觸發表單送出。
-function goToOrderSection(id) {
-  const section = $(id);
-  section.focus({ preventScroll: true });
-  section.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth",
-    block: "start"
+function syncCheckout() {
+  const hasItems = selectedProducts().length > 0;
+  const sending = checkoutSending();
+  checkoutSteps.forEach((button, index) => {
+    const step = index + 1;
+    if (step === checkoutStep) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+    button.classList.toggle("is-complete", step < checkoutStep);
+    button.disabled = step >= checkoutStep || sending;
   });
+  $("checkoutBack").hidden = checkoutStep === 1;
+  $("checkoutBack").disabled = sending;
+  $("checkoutNext").hidden = checkoutStep === 3;
+  $("submitButton").hidden = checkoutStep !== 3;
+  $("checkoutNext").disabled = !hasItems || sending;
+  $("checkoutNext").textContent = checkoutStep === 1 ? "下一步：填寫資料" : "下一步：確認訂單";
+  $("checkoutHint").textContent = !hasItems ? "請先選擇商品。" :
+    checkoutStep === 3 ? "送出後，請把訂單內容貼到聊天室。" : "返回上一步不會清除已填資料。";
+  document.querySelector(".order-rail").classList.toggle("is-review", checkoutStep === 3);
+  $("editItems").disabled = sending;
+  $("editCustomer").disabled = sending;
 }
 
-$("mobileDetailsButton").addEventListener("click", () => {
-  goToOrderSection("customerDetails");
-});
+function showCheckout(step, moveFocus = true) {
+  checkoutStep = step;
+  checkoutPanels.forEach((id, index) => { $(id).hidden = index !== step - 1; });
+  $("customerError").textContent = "";
+  if (step === 3) {
+    for (const id of customerFields) {
+      $("review-" + id).textContent = $(id).value.trim() || "未填寫";
+    }
+  }
+  syncCheckout();
+  if (moveFocus) {
+    $(checkoutPanels[step - 1]).focus({ preventScroll: true });
+    $("checkoutProgress").scrollIntoView({ block: "start", behavior: "auto" });
+  }
+}
 
-$("mobileSubmitButton").addEventListener("click", () => {
-  goToOrderSection("orderSummary");
+function validateCustomerStep() {
+  const form = $("orderForm");
+  const empty = customerFields.slice(0, 3).find(id => !$(id).value.trim());
+  if (empty || !form.checkValidity()) {
+    if (checkoutStep !== 2) showCheckout(2);
+    $("customerError").textContent = "請填妥必填欄位，再確認訂單。";
+    if (empty) $(empty).focus();
+    form.reportValidity();
+    return false;
+  }
+  $("customerError").textContent = "";
+  return true;
+}
+
+function moveCheckout(step) {
+  if (checkoutSending() || step < 1 || step > 3) return;
+  if (step > checkoutStep && selectedProducts().length === 0) {
+    showCheckout(1);
+    return;
+  }
+  if (step === 3 && !validateCustomerStep()) return;
+  showCheckout(step);
+}
+
+checkoutSteps.forEach(button => button.addEventListener("click", () => {
+  moveCheckout(Number(button.dataset.checkoutStep));
+}));
+$("checkoutBack").addEventListener("click", () => moveCheckout(checkoutStep - 1));
+$("checkoutNext").addEventListener("click", () => moveCheckout(checkoutStep + 1));
+$("editItems").addEventListener("click", () => moveCheckout(1));
+$("editCustomer").addEventListener("click", () => moveCheckout(2));
+$("orderForm").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing && event.target.matches('input[type="text"]')) {
+    event.preventDefault();
+    if (checkoutStep === 2) moveCheckout(3);
+  }
 });
+$("submitButton").addEventListener("click", event => {
+  if (!validateCustomerStep()) event.preventDefault();
+});
+$("orderForm").addEventListener("input", () => { $("customerError").textContent = ""; });
+$("resultOverlay").addEventListener("keydown", event => {
+  if (event.key === "Escape") $("closeModal").click();
+  if (event.key !== "Tab") return;
+  const first = $("orderResult"), last = $("closeModal");
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+showCheckout(1, false);
+changeType("topup");
+loadProducts();
 
 </script>
-
 </body>
-
 </html>
