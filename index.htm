@@ -307,7 +307,19 @@ const dateFormat=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'n
 function taiwanToday(){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date())
 }
+// 雙價由試算表後端核算。開著網頁跨過台灣午夜時，也要更新現有商品與購物袋。
+function rollPrice(p,today){
+ if(p.category!=='limited'||!p.regularFrom||today<p.regularFrom||!(p.regularPrice>0))return p
+ return {...p,price:Number(p.regularPrice)}
+}
+function giftPriceLabel(p){
+ if(p.category!=='limited'||!p.regularFrom)return ''
+ return taiwanToday()<p.regularFrom?'首週價':'非首週價'
+}
 function productDate(p){
+ return [giftPriceLabel(p),saleDates(p)].filter(Boolean).join(' · ')
+}
+function saleDates(p){
  if(p.category!=='limited')return ''
  const days=d=>Math.round((Date.parse(d)-Date.parse(taiwanToday()))/86400000)
  if(preorder(p)){
@@ -364,7 +376,7 @@ async function getCatalog(){
   const group=result.filter(p=>p.category===category).sort((a,b)=>a.price-b.price)
   group.forEach((p,i)=>p.img=category==='topup'?coins[Math.min(i,coins.length-1)]:7+Math.floor(3*i/group.length))
  }
- return result
+ return result.map(p=>rollPrice(p,taiwanToday()))
 }
 async function loadProducts(){
  loading=true
@@ -400,12 +412,22 @@ function reconcile(fresh){
 function checkDay(){
  if(busy||pendingOrder||loading||lastDay===taiwanToday())return
  lastDay=taiwanToday()
- const changes=reconcile(products.filter(activeProduct))
+ const changes=reconcile(products.filter(activeProduct).map(p=>rollPrice(p,lastDay)))
  if(changes.length){
-  modal.close();go(0);notifyChanges(changes)
- }else if(step===0)render(false)
+  modal.close();go(count()?step:0);notifyChanges(changes)
+  return true
+ }
+ if(step===0||step===2)render(false)
+ else sidebar()
+ if(modal.open&&modalType==='bag')showBag()
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()})
+function watchMidnight(){
+ const now=new Date()
+ const delay=86400000-((now.getTime()+8*3600000)%86400000)
+ setTimeout(()=>{checkDay();watchMidnight()},delay+30)
+}
+watchMidnight()
 setInterval(checkDay,30000)
 function notifyChanges(changes){
  openBox('changes','請重新核對商品','<p class="hint">商品資料已更新，尚未送出訂單。</p><ul>'+changes.map(c=>'<li>'+escapeText(c)+'</li>').join('')+'</ul><button class="primary" data-act="dismiss">重新確認</button>')
@@ -639,7 +661,7 @@ function showOrder(i){
 }
 function next(){
  if(busy||loading||loadFailed)return
- checkDay()
+ if(checkDay())return
  if(step===0){
   if(!count()){toast('請先選擇至少一個品項');return}
   go(1)
