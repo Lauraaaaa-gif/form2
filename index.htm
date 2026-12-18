@@ -212,6 +212,24 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 .hint .flag{margin:0}
 .remember{display:flex;align-items:center;gap:10px;color:#d3d2df;cursor:pointer;font-size:.93rem}
 .remember input{accent-color:var(--lilac);width:18px;height:18px;margin:0;flex:none}
+.payment{min-width:0;border:0;padding:0;margin:0}
+.payment legend{padding:0;margin-bottom:10px;font-size:.97rem;font-weight:500}
+.payment legend small{color:var(--dim);font-size:.875rem;font-weight:400}
+.payment-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.payment-options label{display:flex;justify-content:center;align-items:center;gap:9px;min-height:50px;cursor:pointer;background:#0f0f13;border:1px solid #35353e;border-radius:10px}
+.payment-options input{accent-color:var(--lilac);width:17px;height:17px;margin:0;padding:0;flex:none}
+.payment-options label:hover{border-color:#796894}
+.payment-options label:has(:checked){background:#2c253d;border-color:var(--lilac);color:#e2d6ff}
+.payment-options label:has(:focus-visible){outline:2px solid var(--lilac);outline-offset:3px}
+@media(max-width:480px){
+ .payment-options{gap:6px}
+ .payment-options label{gap:5px;font-size:.875rem;min-height:46px}
+ .payment-options input{width:15px;height:15px}
+}
+@media(max-width:360px){
+ .payment-options{grid-template-columns:1fr}
+ .payment-options label{justify-content:start;padding:0 14px}
+}
 .notice,.loading{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--dim);padding:28px 10px;flex-wrap:wrap}
 .loading{padding:0 0 18px}
 .skeleton{aspect-ratio:1;border:1px solid var(--edge);border-radius:18px;background:linear-gradient(105deg,#141419 25%,#21202b 50%,#141419 75%);background-size:200% 100%;animation:shimmer 1.7s infinite}
@@ -410,7 +428,8 @@ function saveCustomer(order){
 }
 
 const labels=['選擇品項','填寫資料','明細確認'],types=['代儲','常駐代送','限時代送']
-const fields=[['fb','Facebook 名稱','請輸入聯絡用的 FB 名稱'],['nick','遊戲暱稱','請輸入遊戲內顯示的名稱'],['uid','遊戲 ID','請輸入遊戲 ID'],['note','訂單備註','有其他需求可以寫在這裡']]
+const paymentMethods=['網銀匯款','中信無卡','LINE Pay']
+const fields=[['fb','Facebook 名稱','請輸入聯絡用的 FB 名稱'],['nick','遊戲暱稱','請輸入遊戲內顯示的名稱'],['uid','遊戲 ID','請輸入遊戲 ID'],['paymentMethod','付款方式'],['note','訂單備註','有其他需求可以寫在這裡']]
 let step=0,kind=0,cart={},info=readCustomer(),past=[],toastTimer,modalType=''
 const modal=$('#modal')
 const fmt=n=>n.toLocaleString('zh-TW')
@@ -465,9 +484,20 @@ function sidebar(){
  ${step===2?`<div class="hint" style="margin:22px 0">第五人格・${orderLabel()}，共 ${count()} 件商品</div>`:summary(step===0)}${totals()}${action()}${back()}`
  $('#bar').innerHTML=`<div class="row">${back()}<button data-act="bag" aria-label="查看訂單摘要，共 ${count()} 件，${money(total())}"><span class="bag">${icon('bag')}<sup>${count()}</sup></span>${cost()}</button></div>${action()}`
 }
+function formField([id,label,ph]){
+ if(id==='paymentMethod'){
+  return `<fieldset class="full payment"><legend>付款方式<small>（必選）</small></legend>
+   <div class="payment-options">${paymentMethods.map(method=>
+    `<label><input type="radio" name="paymentMethod" value="${method}" required ${info.paymentMethod===method?'checked':''}>${method}</label>`
+   ).join('')}</div></fieldset>`
+ }
+ if(id==='note')return `<label class="full">${label}<small>（選填）</small>
+  <textarea name="note" maxlength="500" placeholder="${ph}">${escapeText(info.note)}</textarea></label>`
+ return `<label class="${id==='fb'?'full':''}">${label}
+  <input type="text" name="${id}" placeholder="${ph}" value="${escapeText(info[id])}" required maxlength="80"></label>`
+}
 function form(){
- return `<form id="data" class="panel form" autocomplete="off">${fields.map(([id,label,ph],idx)=>`<label class="${idx===0||idx===3?'full':''}">${label}${idx===3?'<small>（選填）</small>':''}
- ${idx===3?`<textarea name="note" maxlength="500" placeholder="${ph}">${escapeText(info.note)}</textarea>`:`<input name="${id}" placeholder="${ph}" value="${escapeText(info[id])}" required maxlength="80">`}</label>`).join('')}
+ return `<form id="data" class="panel form" autocomplete="off">${fields.map(formField).join('')}
  <label class="full remember"><input name="remember" type="checkbox" ${remember?'checked':''}>在這台裝置記住我的資料，方便下次購買</label>
  <p class="hint full">${kind?'請填寫收禮角色的暱稱及 ID。':'請確認遊戲 ID 與儲值角色相符。'}不需要提供帳號密碼或驗證碼。</p>
  <button hidden type="submit">確認明細</button></form>`
@@ -522,6 +552,7 @@ function receipt(result) {
   "⬦FB名稱：" + pendingOrder.data.fbName,
   "⬦遊戲暱稱：" + pendingOrder.data.gameNickname,
   "⬦遊戲ID：" + pendingOrder.data.gameId,
+  "⬦付款方式：" + pendingOrder.paymentMethod,
   "⬦訂單品項：",
   orderItems,
   "⬦訂單金額：NT$ " +
@@ -575,7 +606,8 @@ async function submitOrder(){
     type:orderType(),fbName:info.fb,gameNickname:info.nick,gameId:info.uid,note:info.note||'',
     items:entries().map(k=>({id:products[k].id,quantity:cart[k]}))
    }
-   pendingOrder={requestId:crypto.randomUUID(),data}
+   // 付款方式只供顯示與複製，與傳至試算表的 data 分開。
+   pendingOrder={requestId:crypto.randomUUID(),data,paymentMethod:info.paymentMethod}
    setBusy('送出中…')
    await sendToSheet()
   }
@@ -614,9 +646,10 @@ function next(){
  }else if(step===1){
   const f=$('#data')
   remember=f.elements.remember.checked
-  for(let input of f.querySelectorAll('input:not([type=checkbox])')){input.value=input.value.trim();info[input.name]=input.value}
+  for(const input of f.querySelectorAll('input[type=text]')){input.value=input.value.trim();info[input.name]=input.value}
   if(!f.reportValidity())return
-  info.note=(info.note||'').trim();go(2)
+  info.paymentMethod=f.elements.paymentMethod.value
+  info.note=f.elements.note.value.trim();go(2)
  }else{
   submitOrder()
  }
@@ -662,7 +695,7 @@ document.addEventListener('click',async e=>{
   kind=k;render(false);break
  case 'switch':cart={};kind=k;modal.close();render(false);break
  case 'bag':showBag();break
- case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，常駐代送和限時代送可以合併購買。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
+ case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，常駐代送和限時代送可以合併購買。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID，再選擇付款方式。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
  case 'history':openBox('history','訂單紀錄','<p class="hint">紀錄只保留在目前頁面，重新整理或關閉後會清除。</p>'+(past.length?past.map((o,i)=>`<button class="record" data-act="order" data-id="${i}"><span>${o.kind}　${o.price}</span><span class="hint">${o.when}</span></button>`).join(''):'<div class="empty" style="min-height:120px">目前沒有訂單紀錄</div>'));break
  case 'order':showOrder(k);break
  case 'copy':{
