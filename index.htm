@@ -311,10 +311,9 @@ dialog li{margin:10px 0}
 const $=s=>document.querySelector(s)
 const paths={
  flame:'<path d="M12 2c1 5-5 6-4 11-2-1-2-3-2-4-6 8 1 13 6 13 7 0 12-10 0-20Z"/><path d="M10 21c-3-3 1-5 2-8 4 4 4 6 2 8"/>',
- person:'<circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21a8.5 7 0 0 1 17 0Z"/>',
+ pendant:'<path d="m3 3 9 10 9-10M7 3l5 6 5-6M12 13l4 4-4 5-4-5Z"/>',
  outfit:'<path d="M9 3c0 4 6 4 6 0l6 3 1 5-5 1v9H7v-9l-5-1 1-5Z"/>',
- box:'<path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M8 4.5l9 5"/>',
- home:'<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
+ more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
  history:'<path d="M3 4v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/>',
  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.75 2.75 0 1 1 4.3 2.3Q12 12.3 12 14M12 17h.01"/>',
  coins:'<circle cx="9" cy="9" r="6.5"/><path d="M9 6v6M16.8 9a6.5 6.5 0 1 1-8 8M15 15v3"/>',
@@ -436,12 +435,29 @@ async function loadProducts(){
  loading=false
  render(false)
 }
-const giftSections=['熱賣','時裝','角色','雜貨','歸宿']
-const giftIcons=['flame','outfit','person','box','home']
+const giftSections=['熱賣','禮包','時裝','掛件','其他']
+const giftIcons=['flame','gift','outfit','pendant','more']
 let giftTab=null
+
+// 舊版 Apps Script 會把不認得的 I 欄值改成「雜貨」，此時沿用品名前綴。
+function giftTypes(p){
+ const assigned=giftSections.slice(1).filter(label=>p.sections?.includes(label))
+ if(assigned.length)return assigned
+ const name=p.name.replace(/^(?:[\[【](?:限時|有折扣)[\]】]\s*)+/,'')
+ if(/^[\[【]禮包[\]】]/.test(name))return ['禮包']
+ if(/^[\[【](?:掛件|隨身物品|[金紫藍綠]掛件?)[\]】]/.test(name))return ['掛件']
+ if(/^[\[【](?:時裝|造型|[金紫藍綠]皮)[\]】]/.test(name))return ['時裝']
+ return ['其他']
+}
+function isHotGift(p){
+ // 有下架日才屬於限時；雙價商品依台灣日期判定折扣，預購沿用首週價。
+ if(p.endDate||p.sections?.includes('限時')||/[\[【]限時[\]】]/.test(p.name))return true
+ if(p.regularFrom)return taiwanToday()<p.regularFrom&&p.price<Number(p.regularPrice)
+ return p.sections?.includes('有折扣')||/[\[【]有折扣[\]】]/.test(p.name)
+}
 function inSection(p,label){
  if(p.type!=='gift'||!activeProduct(p))return false
- return Array.isArray(p.sections)?p.sections.includes(label):label==='雜貨'
+ return label==='熱賣'?isHotGift(p):giftTypes(p).includes(label)
 }
 function giftCatalog(){
  const counts=giftSections.map(label=>products.filter(p=>inSection(p,label)).length)
@@ -805,7 +821,7 @@ document.addEventListener('click',async e=>{
   kind=k;giftTab=null;render(false);break
  case 'switch':cart={};kind=k;giftTab=null;modal.close();render(false);break
  case 'bag':showBag();break
- case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，代送可切換熱賣、時裝、角色、雜貨和歸宿，跨分類一起結帳。同一商品在不同頁籤共用數量。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID，再選擇付款方式。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
+ case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，代送可依禮包、時裝、掛件或其他分類挑選，跨分類一起結帳。熱賣收錄限時或有折扣的商品。同一商品在不同頁籤共用數量。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID，再選擇付款方式。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
  case 'history':openBox('history','訂單紀錄','<p class="hint">紀錄只保留在目前頁面，重新整理或關閉後會清除。</p>'+(past.length?past.map((o,i)=>`<button class="record" data-act="order" data-id="${i}"><span>${o.kind}　${o.price}</span><span class="hint">${o.when}</span></button>`).join(''):'<div class="empty" style="min-height:120px">目前沒有訂單紀錄</div>'));break
  case 'order':showOrder(k);break
  case 'copy':{
