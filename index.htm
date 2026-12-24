@@ -272,12 +272,14 @@ dialog li{margin:10px 0}
 .gift-tabs button:hover{background:#1b1a21;color:#fff}
 .gift-tabs [aria-selected=true],.gift-tabs [aria-selected=true]:hover{background:linear-gradient(100deg,#352c4b,#211f2b);border-color:#57496d;color:#e4d8ff}
 .gift-tabs [aria-selected=true]:after{content:"";position:absolute;left:0;width:3px;height:19px;border-radius:3px;background:var(--lilac)}
-.gift-shop .bill{flex-wrap:wrap;row-gap:6px}
-.gift-shop .counter{margin-left:auto}
-.gift-shop .price{font-size:.97rem}
-.gift-shop .name{margin-inline:12px}
-.gift-shop .flag{margin-inline:12px;font-size:.85rem}
-.gift-shop .bill{margin-inline:12px}
+/* 代送卡固定保留兩行品名、一行日期和雙價區，切換數量時保持同高。 */
+.gift-shop .grid{grid-auto-rows:1fr}
+.gift-shop .card{container-type:inline-size}
+.gift-shop .name{margin-inline:12px;height:2.8em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.gift-shop .flag{margin-inline:12px;font-size:clamp(.75rem,9cqi,.85rem);height:1.5em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift-shop .bill{margin-inline:12px;min-height:2.4rem}
+.gift-shop .plus{margin-top:0}
+.gift-shop .price{align-self:flex-end;font-size:.97rem}
 @container (max-width:720px){.gift-shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  .gift-shop{display:block;container-type:normal}
@@ -294,9 +296,11 @@ dialog li{margin:10px 0}
  .gift-shop .selected .price{font-size:.875rem}
  .gift-shop .selected .prefix{display:none}
 }
-@media(max-width:360px){
- .gift-shop .selected .bill{flex-direction:column;align-items:start}
- .gift-shop .counter{margin-left:0}
+@container (max-width:150px){
+ .gift-shop .flag{margin-inline:7px}
+ .gift-shop .selected .bill{margin-inline:6px}
+ .gift-shop .selected .price del{font-size:.72rem}
+ .gift-shop .selected .counter button{width:24px}
 }
 </style>
 </head>
@@ -701,8 +705,8 @@ function card(k){
  return `<article class="card ${p.type==='gift'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
  <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
  <span class="art${p.imageUrl||needsCellImage(p)?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
- <span class="name">${escapeText(p.name)}</span>
- ${productDateMarkup(p)}</button>
+ <span class="name"${p.type==='gift'?' title="'+escapeText(p.name)+'"':''}>${escapeText(p.name)}</span>
+ ${productDateMarkup(p)||(p.type==='gift'?'<span class="flag" aria-hidden="true"></span>':'')}</button>
  <div class="bill"><span class="price">${originalPrice?'<del>'+money(Number(originalPrice))+'</del>':''}<span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
 function lines(edit=false){
