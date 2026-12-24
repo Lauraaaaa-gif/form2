@@ -397,7 +397,7 @@ function firstWeekDiscount(p){
 function productDateMarkup(p){
  if(onOffer(p)){
   const days=daysUntil(p.offerEnd)+1
-  return '<span class="flag"><span class="expiry">限時特價倒數'+days+'天</span></span>'
+  return '<span class="flag"><span class="expiry">限時特價剩'+days+'天</span></span>'
  }
  if(p.category!=='limited')return ''
  const parts=[giftPriceLabel(p),launchText(p)].filter(Boolean).map(escapeText)
