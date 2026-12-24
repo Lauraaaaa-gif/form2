@@ -26,6 +26,16 @@ header .wrap{height:76px}
 .brand svg{width:43px;height:37px;stroke:none}
 .toolbar{gap:22px;color:#c4c4cd;font-size:.9rem}
 .toolbar button{min-height:44px}
+.contact{display:inline-flex;align-items:center;gap:6px;padding:0 12px;min-height:38px;color:#ddcfff;background:#24202f;border:1px solid #514565;border-radius:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.contact:hover,.contact:focus-visible{background:#362c49;color:#fff;border-color:var(--lilac)}
+.contact svg{width:18px}
+@media(max-width:520px){
+ header .toolbar{gap:8px}
+ .toolbar .divider,.toolbar button:first-child span{display:none}
+ .toolbar button{min-width:34px}
+ .contact{padding:0 9px;gap:4px}
+}
+@media(max-width:380px){.toolbar button span{display:none}}
 .toolbar button:hover,.textbtn:hover,.back:hover{color:var(--lilac)}
 .divider{height:16px;width:1px;background:#38383e}
 .stepper{padding:0;list-style:none;justify-content:center;margin:42px auto 48px;width:min(670px,80%)}
@@ -176,8 +186,6 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 @media(max-width:430px){
  .selected .counter button{width:26px} .selected .price{font-size:.875rem;letter-spacing:-.02em}.selected .bill{margin-right:6px;margin-left:8px}
  .bill{min-height:32px}.price{white-space:nowrap}
- .toolbar{gap:12px}.toolbar .divider{display:none}
- .toolbar button:first-child span{display:none}
  .stepper li:not(:last-child)::after{margin:0 7px}
 }
 @media(max-width:365px){
@@ -214,6 +222,7 @@ img[data-waiting]{background:linear-gradient(120deg,#262432,#383349,#24212f)}
 .item .editrow{display:flex;align-items:end}
 .flag{display:block;color:var(--lilac);font-size:.88rem;margin:6px 17px 2px}
 .flag .expiry{color:#ffab62}
+.price del{display:block;font-size:.8rem;color:#b6b1c1;font-weight:400;line-height:1.25}
 .hint .flag{margin:0}
 .remember{display:flex;align-items:center;gap:10px;color:#d3d2df;cursor:pointer;font-size:.93rem}
 .remember input{accent-color:var(--lilac);width:18px;height:18px;margin:0;flex:none}
@@ -294,7 +303,8 @@ dialog li{margin:10px 0}
 <body>
 <header><div class="wrap">
 <div class="brand"><svg viewBox="0 0 46 38" aria-hidden="true"><path fill="#c5afff" d="M0 34 13 4h13c6 0 8 4 6 9-1 3-4 5-7 6 4 1 5 4 3 8-2 5-6 7-12 7H0Zm12-6h5c3 0 5-5 2-5h-5Zm4-11h5c3 0 5-6 2-6h-4Z" fill-rule="evenodd"/><path fill="#fff" d="m25 34 9-11-3-6 4-8 2 6 5-6h4l-7 11 5 14h-8l-1.8-6L30 34Z"/></svg>BAI XI</div>
-<nav class="toolbar"><button data-act="history" aria-label="訂單紀錄"><i data-i="history"></i><span>訂單紀錄</span></button><span class="divider"></span><button data-act="help"><i data-i="help"></i>下單說明</button></nav>
+<nav class="toolbar"><button data-act="history" aria-label="訂單紀錄"><i data-i="history"></i><span>訂單紀錄</span></button><span class="divider"></span><button data-act="help" aria-label="下單說明"><i data-i="help"></i><span>下單說明</span></button>
+<a class="contact" href="https://www.facebook.com/share/1A13RFdFGU/" target="_blank" rel="noopener noreferrer" aria-label="聯絡我（另開 Facebook）"><i data-i="contact"></i>聯絡我</a></nav>
 </div></header>
 <div class="wrap">
 <nav aria-label="下單進度"><ol class="stepper" id="steps"></ol></nav>
@@ -309,6 +319,7 @@ dialog li{margin:10px 0}
 <script>
 const $=s=>document.querySelector(s)
 const paths={
+ contact:'<path d="M21.5 11.3a9.4 9.4 0 0 1-9.5 9.1 10 10 0 0 1-4.1-.9L3 21l1.3-4.5a8.8 8.8 0 0 1-1.8-5.2 9.5 9.1 0 0 1 19 0Z"/><path d="m6.7 14 4.5-4.8 2.3 2 3.8-2.5-4.4 4.9-2.4-2Z" fill="currentColor" stroke-width=".8"/>',
  flame:'<path d="M12 2c1 5-5 6-4 11-2-1-2-3-2-4-6 8 1 13 6 13 7 0 12-10 0-20Z"/><path d="M10 21c-3-3 1-5 2-8 4 4 4 6 2 8"/>',
  pendant:'<path d="m3 3 9 10 9-10M7 3l5 6 5-6M12 13l4 4-4 5-4-5Z"/>',
  outfit:'<path d="M9 3c0 4 6 4 6 0l6 3 1 5-5 1v9H7v-9l-5-1 1-5Z"/>',
@@ -351,6 +362,10 @@ function taiwanToday(){
 }
 // 雙價由試算表後端核算。開著網頁跨過台灣午夜時，也要更新現有商品與購物袋。
 function rollPrice(p,today){
+ if(p.offerEnd&&today>p.offerEnd&&p.originalPrice>0){
+  const {offerEnd,originalPrice,...rest}=p
+  return {...rest,price:Number(originalPrice)}
+ }
  if(p.category!=='limited'||!p.regularFrom||today<p.regularFrom||!(p.regularPrice>0))return p
  return {...p,price:Number(p.regularPrice)}
 }
@@ -369,7 +384,14 @@ function launchText(p){
  const [,month,day]=p.startDate.split('-').map(Number)
  return month+'/'+day+'上架'
 }
+function onOffer(p){
+ return p.category==='permanent'&&p.originalPrice>p.price&&p.offerEnd>=taiwanToday()
+}
 function productDateMarkup(p){
+ if(onOffer(p)){
+  const days=daysUntil(p.offerEnd)+1
+  return '<span class="flag"><span class="expiry">'+days+'天後恢復原價</span></span>'
+ }
  if(p.category!=='limited')return ''
  const parts=[giftPriceLabel(p),launchText(p)].filter(Boolean).map(escapeText)
  if(!preorder(p)&&p.endDate){
@@ -449,6 +471,7 @@ function giftTypes(p){
  return ['其他']
 }
 function isHotGift(p){
+ if(onOffer(p))return true
  // 有下架日才屬於限時；雙價商品依台灣日期判定折扣，預購沿用首週價。
  if(p.endDate||p.sections?.includes('限時')||/[\[【]限時[\]】]/.test(p.name))return true
  if(p.regularFrom)return taiwanToday()<p.regularFrom&&p.price<Number(p.regularPrice)
@@ -676,7 +699,7 @@ function card(k){
  <span class="art${p.imageUrl||needsCellImage(p)?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name">${escapeText(p.name)}</span>
  ${productDateMarkup(p)}</button>
- <div class="bill"><span class="price"><span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
+ <div class="bill"><span class="price">${onOffer(p)?'<del>'+money(Number(p.originalPrice))+'</del>':''}<span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
 function lines(edit=false){
  return entries().map(k=>{
