@@ -276,10 +276,12 @@ dialog li{margin:10px 0}
 .gift-shop .grid{grid-auto-rows:1fr}
 .gift-shop .card{container-type:inline-size}
 .gift-shop .name{margin-inline:12px;height:2.8em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.gift-shop .flag{margin-inline:12px;font-size:clamp(.75rem,9cqi,.85rem);height:1.5em;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift-shop .flag{margin-inline:12px;font-size:.75rem;font-weight:400;color:#a7a3b5;height:1.25rem;line-height:1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gift-shop .bill{margin-inline:12px;min-height:2.4rem}
 .gift-shop .plus{margin-top:0}
-.gift-shop .price{align-self:flex-end;font-size:.97rem}
+.gift-shop .flag .expiry{color:#e3a675}
+.gift-shop .price{align-self:flex-end;font-size:.9375rem;font-weight:500;color:#bdaee6}
+.gift-shop .price del{font-size:.72rem;color:#9995a5;line-height:1.4;text-decoration-thickness:1px}
 @container (max-width:720px){.gift-shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  .gift-shop{display:block;container-type:normal}
@@ -288,18 +290,17 @@ dialog li{margin:10px 0}
  .gift-tabs [aria-selected=true]:after{width:22px;height:3px;left:calc(50% - 11px);bottom:0}
  .gift-shop .name,.gift-shop .bill,.gift-shop .flag{margin-inline:10px}
  .gift-shop .bill{margin-top:5px}
+ .gift-shop .price{font-size:.875rem}
 }
 @media(max-width:460px){
  .gift-tabs svg{display:none}
  .gift-tabs button{font-size:.9rem;gap:4px}
  .gift-shop .selected .bill{margin-inline:8px}
- .gift-shop .selected .price{font-size:.875rem}
  .gift-shop .selected .prefix{display:none}
 }
 @container (max-width:150px){
  .gift-shop .flag{margin-inline:7px}
  .gift-shop .selected .bill{margin-inline:6px}
- .gift-shop .selected .price del{font-size:.72rem}
  .gift-shop .selected .counter button{width:24px}
 }
 </style>
