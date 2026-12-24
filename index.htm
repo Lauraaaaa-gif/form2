@@ -243,8 +243,7 @@ dialog li{margin:10px 0}
 @media(max-width:1120px){.flag{margin-left:12px}.tabs button{padding:0 12px}}
 @media(max-width:700px){
  .head:has(.tabs){align-items:start;flex-direction:column;gap:16px}.head .tabs{width:100%}
- .tabs button{padding:0 3px;flex:1.2;height:36px;white-space:nowrap}
- .tabs button:first-child{flex:.87}
+ .tabs button{padding:0 3px;flex:1;height:36px;white-space:nowrap}
  .grid .featured .name{font-size:1rem;margin-top:10px}
  .flag{margin-right:6px;font-size:.86rem}
  .item{gap:8px}.item strong{font-size:.9rem}.thumb{width:44px;height:44px}
@@ -252,6 +251,45 @@ dialog li{margin:10px 0}
  .mobilebar .primary{white-space:nowrap}
 }
 @media(max-width:365px){.tabs button svg{display:none}.review .thumb{display:none}.item .delete{width:24px}.mobilebar .row .bag{width:25px}.mobilebar .row .cost small{display:none}.mobilebar .row .cost:before{content:"$";font-size:.9rem}}
+.gift-shop{display:grid;grid-template-columns:108px minmax(0,1fr);gap:18px;align-items:start;container-type:inline-size}
+.gift-tabs{display:flex;flex-direction:column;position:sticky;top:16px;gap:7px}
+.gift-tabs button{position:relative;gap:7px;min-height:46px;border-radius:12px;color:#b1afbd;font-weight:600;font-size:.98rem;border:1px solid transparent}
+.gift-tabs svg{width:18px;height:18px}
+.gift-tabs small{font-size:.77rem;font-weight:500;font-variant-numeric:tabular-nums;color:#aaa6b6}
+.gift-tabs button:hover{background:#1b1a21;color:#fff}
+.gift-tabs [aria-selected=true],.gift-tabs [aria-selected=true]:hover{background:linear-gradient(100deg,#352c4b,#211f2b);border-color:#57496d;color:#e4d8ff}
+.gift-tabs [aria-selected=true] small{color:var(--lilac)}
+.gift-tabs [aria-selected=true]:after{content:"";position:absolute;left:0;width:3px;height:19px;border-radius:3px;background:var(--lilac)}
+.gift-shop .bill{flex-wrap:wrap;row-gap:6px}
+.gift-shop .counter{margin-left:auto}
+.gift-shop .price{font-size:.97rem}
+.gift-shop .name{margin-inline:12px}
+.gift-shop .flag{margin-inline:12px;font-size:.85rem}
+.gift-shop .bill{margin-inline:12px}
+.gift-shop .photo{aspect-ratio:1.35}
+@container (max-width:720px){.gift-shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .gift-shop{display:block;container-type:normal}
+ .gift-tabs{flex-direction:row;gap:3px;top:0;background:var(--bg);padding:6px 0 12px;margin-top:-8px;z-index:3}
+ .gift-tabs button{flex:1;min-height:42px;gap:5px;font-size:.94rem;border-radius:10px}
+ .gift-tabs [aria-selected=true]:after{width:22px;height:3px;left:calc(50% - 11px);bottom:0}
+ .gift-shop .name,.gift-shop .bill,.gift-shop .flag{margin-inline:10px}
+ .gift-shop .bill{margin-top:5px}
+ .gift-shop .photo{border-radius:14px 14px 0 0}
+}
+@media(max-width:460px){
+ .gift-tabs svg{display:none}
+ .gift-tabs button{font-size:.9rem;gap:4px}
+ .gift-tabs small{font-size:.72rem}
+ .gift-shop .selected .bill{margin-inline:8px}
+ .gift-shop .selected .price{font-size:.875rem}
+ .gift-shop .selected .prefix{display:none}
+}
+@media(max-width:360px){
+ .gift-tabs small{display:none}
+ .gift-shop .selected .bill{flex-direction:column;align-items:start}
+ .gift-shop .counter{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -272,6 +310,11 @@ dialog li{margin:10px 0}
 <script>
 const $=s=>document.querySelector(s)
 const paths={
+ flame:'<path d="M12 2c1 5-5 6-4 11-2-1-2-3-2-4-6 8 1 13 6 13 7 0 12-10 0-20Z"/><path d="M10 21c-3-3 1-5 2-8 4 4 4 6 2 8"/>',
+ person:'<circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21a8.5 7 0 0 1 17 0Z"/>',
+ outfit:'<path d="M9 3c0 4 6 4 6 0l6 3 1 5-5 1v9H7v-9l-5-1 1-5Z"/>',
+ box:'<path d="M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M8 4.5l9 5"/>',
+ home:'<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
  history:'<path d="M3 4v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/>',
  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.75 2.75 0 1 1 4.3 2.3Q12 12.3 12 14M12 17h.01"/>',
  coins:'<circle cx="9" cy="9" r="6.5"/><path d="M9 6v6M16.8 9a6.5 6.5 0 1 1-8 8M15 15v3"/>',
@@ -393,11 +436,47 @@ async function loadProducts(){
  loading=false
  render(false)
 }
-function catalog(){
+const giftSections=['熱賣','時裝','角色','雜貨','歸宿']
+const giftIcons=['flame','outfit','person','box','home']
+let giftTab=null
+function inSection(p,label){
+ if(p.type!=='gift'||!activeProduct(p))return false
+ return Array.isArray(p.sections)?p.sections.includes(label):label==='雜貨'
+}
+function giftCatalog(){
+ const counts=giftSections.map(label=>products.filter(p=>inSection(p,label)).length)
+ if(giftTab===null&&!loading&&!loadFailed){
+  const first=counts.findIndex(n=>n>0)
+  if(first>=0)giftTab=first
+ }
+ const current=giftTab??0
+ const tabs=giftSections.map((label,i)=>`<button role="tab" id="gift-tab-${i}" data-act="section" data-id="${i}" aria-selected="${current===i}" tabindex="${current===i?0:-1}" aria-controls="gift-list">${icon(giftIcons[i])}${label}${loading||loadFailed?'':'<small>'+counts[i]+'</small>'}</button>`).join('')
+ return `<div class="gift-shop"><div role="tablist" class="gift-tabs" aria-label="代送分類" aria-orientation="${mobileGiftTabs.matches?'horizontal':'vertical'}">${tabs}</div><div id="gift-list" role="tabpanel" aria-labelledby="gift-tab-${current}">${catalog(giftSections[current])}</div></div>`
+}
+const mobileGiftTabs=matchMedia('(max-width:700px)')
+mobileGiftTabs.addEventListener('change',()=>{
+ $('.gift-tabs')?.setAttribute('aria-orientation',mobileGiftTabs.matches?'horizontal':'vertical')
+})
+function browseGifts(i){
+ giftTab=i
+ $('.gift-shop').outerHTML=giftCatalog()
+ $('#gift-tab-'+i).focus({preventScroll:true})
+ const shop=$('.gift-shop')
+ if(shop.getBoundingClientRect().top<0)shop.scrollIntoView({block:'start'})
+}
+document.addEventListener('keydown',e=>{
+ const tab=e.target.closest('[data-act="section"]')
+ if(!tab||busy)return
+ const i=Number(tab.dataset.id),n=giftSections.length
+ const keys=mobileGiftTabs.matches?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown']
+ const next={Home:0,End:n-1,[keys[0]]:(i+n-1)%n,[keys[1]]:(i+1)%n}[e.key]
+ if(Number.isInteger(next)){e.preventDefault();browseGifts(next)}
+})
+function catalog(section){
  if(loading)return '<div class="loading" role="status">正在載入商品與價格…</div><div class="grid" aria-hidden="true">'+Array(6).fill('<div class="skeleton"></div>').join('')+'</div>'
  if(loadFailed)return '<div class="panel notice" role="alert">暫時無法取得商品價格。<button class="textbtn" data-act="reload">重新載入</button></div>'
- const cards=products.map((p,k)=>p.category===categories[kind]&&activeProduct(p)?card(k):'').join('')
- return cards?'<div class="grid">'+cards+'</div>':'<div class="panel notice">目前沒有可購買的品項。<button class="textbtn" data-act="refresh">更新商品</button></div>'
+ const cards=products.map((p,k)=>(section?inSection(p,section):p.type==='topup'&&activeProduct(p))?card(k):'').join('')
+ return cards?'<div class="grid">'+cards+'</div>':'<div class="panel notice">目前沒有'+(section||'代儲')+'商品。<button class="textbtn" data-act="refresh">更新商品</button></div>'
 }
 // 同步新清單時按商品 ID 對應購物袋，試算表調整順序不影響已選品項。
 function reconcile(fresh){
@@ -456,7 +535,7 @@ function saveCustomer(order){
  }catch{}
 }
 
-const labels=['選擇品項','填寫資料','明細確認'],types=['代儲','常駐代送','限時代送']
+const labels=['選擇品項','填寫資料','明細確認'],types=['代儲','代送']
 const paymentMethods=['網銀匯款','中信無卡','LINE Pay']
 const fields=[['fb','Facebook 名稱','請輸入聯絡用的 FB 名稱'],['nick','遊戲暱稱','請輸入遊戲內顯示的名稱'],['uid','遊戲 ID','請輸入遊戲 ID'],['paymentMethod','付款方式'],['note','訂單備註','多品項請備註指定時裝，或有其他需求也可以寫在這裡']]
 let step=0,kind=0,cart={},info=readCustomer(),past=[],toastTimer,modalType=''
@@ -491,7 +570,7 @@ document.addEventListener('error',e=>{
 },true)
 function card(k){
  const p=products[k]
- return `<article class="card ${p.category==='limited'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
+ return `<article class="card ${p.type==='gift'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
  <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
  <span class="art${p.imageUrl?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name">${escapeText(p.name)}</span>
@@ -542,7 +621,7 @@ function render(focus=true){
  document.body.classList.toggle('pending',Boolean(pendingOrder))
  $('#steps').innerHTML=labels.map((label,i)=>`<li class="${i===step?'current':i<step?'passed':''}"><button data-act="goto" data-id="${i}" ${i===step?'aria-current="step"':''} ${pendingOrder||i>=step?'disabled':''}><span>${i<step?icon('check'):i+1}</span>${label}</button></li>`).join('')
  const tabs=types.map((name,k)=>`<button data-act="tab" data-id="${k}" aria-pressed="${kind===k}">${icon(k?'gift':'coins')}${name}</button>`).join('')
- $('#page').innerHTML=`<div class="head"><h1 tabindex="-1">${labels[step]}</h1>${step===0?`<div class="tabs" role="group" aria-label="服務類別">${tabs}</div>`:''}</div>`+(step===0?catalog():step===1?form():review())
+ $('#page').innerHTML=`<div class="head"><h1 tabindex="-1">${labels[step]}</h1>${step===0?`<div class="tabs" role="group" aria-label="服務類別">${tabs}</div>`:''}</div>`+(step===0?(kind?giftCatalog():catalog()):step===1?form():review())
  sidebar()
  if(focus){window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
 }
@@ -716,16 +795,17 @@ document.addEventListener('click',async e=>{
  case 'edit':modal.close();go(0);break
  case 'details':go(1);break
  case 'dismiss':modal.close();break
+ case 'section':browseGifts(k);break
  case 'tab':
   if(kind===k)break
-  if(count()&&Boolean(kind)!==Boolean(k)){
+  if(count()){
    openBox('switch','切換為'+types[k]+'？',`<p class="hint">切換服務會清空目前選擇的 ${count()} 件品項，已填寫的角色資料會保留。</p><button class="primary" data-act="switch" data-id="${k}">清空並切換</button><button class="secondary" data-act="dismiss">取消</button>`)
    break
   }
-  kind=k;render(false);break
- case 'switch':cart={};kind=k;modal.close();render(false);break
+  kind=k;giftTab=null;render(false);break
+ case 'switch':cart={};kind=k;giftTab=null;modal.close();render(false);break
  case 'bag':showBag();break
- case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，常駐代送和限時代送可以合併購買。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID，再選擇付款方式。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
+ case 'help':openBox('help','下單說明','<h3>選擇品項</h3><p class="hint">第五人格代儲可選擇回聲，代送可切換熱賣、時裝、角色、雜貨和歸宿，跨分類一起結帳。同一商品在不同頁籤共用數量。點選商品即可加入，使用「＋」或「－」調整數量。兩種服務請分開下單。</p><h3>填寫資料</h3><p class="hint">填寫聯絡用的 Facebook 名稱、遊戲暱稱和遊戲 ID，再選擇付款方式。請勿填入密碼或驗證碼。</p><h3>確認並複製</h3><p class="hint">核對明細後送出訂單，再複製訂單內容並貼到聊天室。店家確認後才算下單完成。</p><button data-act="dismiss" class="primary">知道了</button>');break
  case 'history':openBox('history','訂單紀錄','<p class="hint">紀錄只保留在目前頁面，重新整理或關閉後會清除。</p>'+(past.length?past.map((o,i)=>`<button class="record" data-act="order" data-id="${i}"><span>${o.kind}　${o.price}</span><span class="hint">${o.when}</span></button>`).join(''):'<div class="empty" style="min-height:120px">目前沒有訂單紀錄</div>'));break
  case 'order':showOrder(k);break
  case 'copy':{
