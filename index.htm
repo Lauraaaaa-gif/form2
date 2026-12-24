@@ -255,10 +255,8 @@ dialog li{margin:10px 0}
 .gift-tabs{display:flex;flex-direction:column;position:sticky;top:16px;gap:7px}
 .gift-tabs button{position:relative;gap:7px;min-height:46px;border-radius:12px;color:#b1afbd;font-weight:600;font-size:.98rem;border:1px solid transparent}
 .gift-tabs svg{width:18px;height:18px}
-.gift-tabs small{font-size:.77rem;font-weight:500;font-variant-numeric:tabular-nums;color:#aaa6b6}
 .gift-tabs button:hover{background:#1b1a21;color:#fff}
 .gift-tabs [aria-selected=true],.gift-tabs [aria-selected=true]:hover{background:linear-gradient(100deg,#352c4b,#211f2b);border-color:#57496d;color:#e4d8ff}
-.gift-tabs [aria-selected=true] small{color:var(--lilac)}
 .gift-tabs [aria-selected=true]:after{content:"";position:absolute;left:0;width:3px;height:19px;border-radius:3px;background:var(--lilac)}
 .gift-shop .bill{flex-wrap:wrap;row-gap:6px}
 .gift-shop .counter{margin-left:auto}
@@ -280,13 +278,11 @@ dialog li{margin:10px 0}
 @media(max-width:460px){
  .gift-tabs svg{display:none}
  .gift-tabs button{font-size:.9rem;gap:4px}
- .gift-tabs small{font-size:.72rem}
  .gift-shop .selected .bill{margin-inline:8px}
  .gift-shop .selected .price{font-size:.875rem}
  .gift-shop .selected .prefix{display:none}
 }
 @media(max-width:360px){
- .gift-tabs small{display:none}
  .gift-shop .selected .bill{flex-direction:column;align-items:start}
  .gift-shop .counter{margin-left:0}
 }
@@ -460,13 +456,12 @@ function inSection(p,label){
  return label==='熱賣'?isHotGift(p):giftTypes(p).includes(label)
 }
 function giftCatalog(){
- const counts=giftSections.map(label=>products.filter(p=>inSection(p,label)).length)
  if(giftTab===null&&!loading&&!loadFailed){
-  const first=counts.findIndex(n=>n>0)
+  const first=giftSections.findIndex(label=>products.some(p=>inSection(p,label)))
   if(first>=0)giftTab=first
  }
  const current=giftTab??0
- const tabs=giftSections.map((label,i)=>`<button role="tab" id="gift-tab-${i}" data-act="section" data-id="${i}" aria-selected="${current===i}" tabindex="${current===i?0:-1}" aria-controls="gift-list">${icon(giftIcons[i])}${label}${loading||loadFailed?'':'<small>'+counts[i]+'</small>'}</button>`).join('')
+ const tabs=giftSections.map((label,i)=>`<button role="tab" id="gift-tab-${i}" data-act="section" data-id="${i}" aria-selected="${current===i}" tabindex="${current===i?0:-1}" aria-controls="gift-list">${icon(giftIcons[i])}${label}</button>`).join('')
  return `<div class="gift-shop"><div role="tablist" class="gift-tabs" aria-label="代送分類" aria-orientation="${mobileGiftTabs.matches?'horizontal':'vertical'}">${tabs}</div><div id="gift-list" role="tabpanel" aria-labelledby="gift-tab-${current}">${catalog(giftSections[current])}</div></div>`
 }
 const mobileGiftTabs=matchMedia('(max-width:700px)')
