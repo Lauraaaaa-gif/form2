@@ -387,10 +387,13 @@ function launchText(p){
 function onOffer(p){
  return p.category==='permanent'&&p.originalPrice>p.price&&p.offerEnd>=taiwanToday()
 }
+function firstWeekDiscount(p){
+ return !!p.regularFrom&&taiwanToday()<p.regularFrom&&p.price<Number(p.regularPrice)
+}
 function productDateMarkup(p){
  if(onOffer(p)){
   const days=daysUntil(p.offerEnd)+1
-  return '<span class="flag"><span class="expiry">'+days+'天後恢復原價</span></span>'
+  return '<span class="flag"><span class="expiry">限時特價倒數'+days+'天</span></span>'
  }
  if(p.category!=='limited')return ''
  const parts=[giftPriceLabel(p),launchText(p)].filter(Boolean).map(escapeText)
@@ -474,7 +477,7 @@ function isHotGift(p){
  if(onOffer(p))return true
  // 有下架日才屬於限時；雙價商品依台灣日期判定折扣，預購沿用首週價。
  if(p.endDate||p.sections?.includes('限時')||/[\[【]限時[\]】]/.test(p.name))return true
- if(p.regularFrom)return taiwanToday()<p.regularFrom&&p.price<Number(p.regularPrice)
+ if(p.regularFrom)return firstWeekDiscount(p)
  return p.sections?.includes('有折扣')||/[\[【]有折扣[\]】]/.test(p.name)
 }
 function inSection(p,label){
@@ -694,12 +697,13 @@ document.addEventListener('error',async e=>{
 },true)
 function card(k){
  const p=products[k]
+ const originalPrice=onOffer(p)?p.originalPrice:firstWeekDiscount(p)?p.regularPrice:null
  return `<article class="card ${p.type==='gift'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
  <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
  <span class="art${p.imageUrl||needsCellImage(p)?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name">${escapeText(p.name)}</span>
  ${productDateMarkup(p)}</button>
- <div class="bill"><span class="price">${onOffer(p)?'<del>'+money(Number(p.originalPrice))+'</del>':''}<span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
+ <div class="bill"><span class="price">${originalPrice?'<del>'+money(Number(originalPrice))+'</del>':''}<span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
 function lines(edit=false){
  return entries().map(k=>{
