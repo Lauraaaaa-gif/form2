@@ -199,9 +199,10 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 .grid .name{overflow-wrap:anywhere}
 .grid .featured .name{font-size:1.04rem;margin-top:14px}
 .grid .price{white-space:nowrap}
-.art.photo{overflow:hidden;border-radius:17px 17px 0 0;margin-top:0;aspect-ratio:1 / 1;background:#111116}
-.art.photo img,.thumb img.sheet{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.art.photo img{inset:0;filter:none}
+/* 沿用禮物盒的 .art 比例，把頂部間距移至圖下，維持品名對齊。 */
+.art.photo{overflow:hidden;margin:0 0 5px;border-radius:17px 17px 0 0}
+.art.photo img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:none}
+.thumb img.sheet{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .art.photo i{display:none}
 img[data-waiting]{background:linear-gradient(120deg,#262432,#383349,#24212f)}
 .thumb{position:relative}.thumb img.sheet{position:absolute;inset:0}
@@ -247,6 +248,7 @@ dialog li{margin:10px 0}
 @media(max-width:700px){
  .head:has(.tabs){align-items:start;flex-direction:column;gap:16px}.head .tabs{width:100%}
  .tabs button{padding:0 3px;flex:1;height:36px;white-space:nowrap}
+ .art.photo{margin-bottom:4px;border-radius:14px 14px 0 0}
  .grid .featured .name{font-size:1rem;margin-top:10px}
  .flag{margin-right:6px;font-size:.86rem}
  .item{gap:8px}.item strong{font-size:.9rem}.thumb{width:44px;height:44px}
@@ -275,7 +277,6 @@ dialog li{margin:10px 0}
  .gift-tabs [aria-selected=true]:after{width:22px;height:3px;left:calc(50% - 11px);bottom:0}
  .gift-shop .name,.gift-shop .bill,.gift-shop .flag{margin-inline:10px}
  .gift-shop .bill{margin-top:5px}
- .gift-shop .photo{border-radius:14px 14px 0 0}
 }
 @media(max-width:460px){
  .gift-tabs svg{display:none}
