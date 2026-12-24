@@ -569,11 +569,47 @@ function counter(k){
 }
 function imageFor(p){
  const fallback='item'+p.img+'.webp'
- return `<img src="${escapeText(p.imageUrl||fallback)}" class="${p.imageUrl?'sheet':''}" data-fallback="${fallback}" alt="" draggable="false" loading="lazy">`
+ const cell=p.cellImage?` data-cell-key="${escapeText(p.key)}" referrerpolicy="no-referrer"`:''
+ return `<img${cell} src="${escapeText(p.imageUrl||fallback)}" class="${p.imageUrl?'sheet':''}" data-fallback="${fallback}" alt="" draggable="false" loading="lazy">`
 }
-document.addEventListener('error',e=>{
+// 長時間停在頁面時，延遲載入的儲存格圖片可能過期。共用一次請求，只更新圖片。
+let imageRefresh=null,nextImageRefresh=0
+async function retryCellImage(img){
+ const key=img.dataset.cellKey
+ const p=products.find(item=>item.key===key)
+ if(!p?.cellImage)return false
+ const failed=img.src
+ if(p.imageUrl===failed){
+  if(!imageRefresh){
+   if(Date.now()<nextImageRefresh)return false
+   imageRefresh=getCatalog().then(fresh=>{
+    const byKey=new Map(fresh.map(item=>[item.key,item]))
+    for(const item of products){
+     const updated=byKey.get(item.key)
+     if(item.cellImage&&updated?.imageUrl&&item.name===updated.name){
+      item.imageUrl=updated.imageUrl
+      item.cellImage=Boolean(updated.cellImage)
+     }
+    }
+   }).catch(()=>{}).finally(()=>{
+    nextImageRefresh=Date.now()+30000
+    imageRefresh=null
+   })
+  }
+  await imageRefresh
+ }
+ if(!img.isConnected||img.src!==failed)return true
+ if(!p.imageUrl||p.imageUrl===failed)return false
+ img.src=p.imageUrl
+ return true
+}
+document.addEventListener('error',async e=>{
  const img=e.target
  if(img.tagName==='IMG'&&img.classList.contains('sheet')){
+  if(img.dataset.cellKey&&!img.dataset.retried){
+   img.dataset.retried='1'
+   if(await retryCellImage(img))return
+  }
   img.classList.remove('sheet')
   img.closest('.art')?.classList.remove('photo')
   img.src=img.dataset.fallback
