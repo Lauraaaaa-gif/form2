@@ -203,6 +203,7 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 .art.photo img,.thumb img.sheet{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .art.photo img{inset:0;filter:none}
 .art.photo i{display:none}
+img[data-waiting]{background:linear-gradient(120deg,#262432,#383349,#24212f)}
 .thumb{position:relative}.thumb img.sheet{position:absolute;inset:0}
 .thumb img{max-height:100%}
 .item div:nth-child(2){min-width:0;overflow-wrap:anywhere}
@@ -387,7 +388,7 @@ function readAPI(action,params={}){
    if(data?.success)resolve(data)
    else reject(new Error(action==='products'?'無法取得商品價格':'無法查詢訂單'))
   }
-  const timer=setTimeout(()=>finish(null),action==='products'?40000:20000)
+  const timer=setTimeout(()=>finish(null),action==='receipt'?20000:40000)
   window[callback]=finish
   script.onerror=()=>finish(null)
   script.src=API_URL+'?'+new URLSearchParams({action,...params,callback,t:Date.now()})
@@ -568,9 +569,62 @@ function counter(k){
  const n=escapeText(products[k].name)
  return `<span class="counter"><button data-act="minus" data-id="${k}" aria-label="減少 ${n}">${icon('minus')}</button><b>${cart[k]}</b><button data-act="plus" data-id="${k}" ${cart[k]>=99?'disabled':''} aria-label="增加 ${n}">${icon('plus')}</button></span>`
 }
+// J 欄貼圖由 Apps Script 讀取。不把暫時的 Google 網址交由訪客瀏覽器嵌入。
+const cellQueue=new Set()
+const cellPending=new Set()
+let activeBatches=0
+function queueCellImage(p){
+ if(cellPending.has(p)||cellQueue.has(p))return
+ cellQueue.add(p)
+ queueMicrotask(loadCellBatch)
+}
+function useFallback(img){
+ img.classList.remove('sheet')
+ img.closest('.art')?.classList.remove('photo')
+ img.src=img.dataset.fallback
+}
+async function loadCellBatch(){
+ if(activeBatches>=2||!cellQueue.size)return
+ const batch=Array.from(cellQueue).slice(0,4)
+ batch.forEach(p=>{cellQueue.delete(p);cellPending.add(p)})
+ activeBatches++
+ let images={}
+ try{
+  const result=await readAPI('images',{ids:batch.map(p=>p.id).join(',')})
+  images=result.images||{}
+ }catch{}finally{
+  activeBatches--
+  batch.forEach(p=>cellPending.delete(p))
+  if(cellQueue.size)queueMicrotask(loadCellBatch)
+ }
+ for(const p of batch){
+  const current=products.find(item=>item.key===p.key)
+  if(!current||current.name!==p.name||!current.cellImage||current.imageUrl)continue
+  const image=images[p.id]
+  if(image?.name===p.name&&['jpeg','png','webp','gif'].includes(image.type)&&
+     typeof image.base64==='string'&&/^[A-Za-z0-9+/]+=*$/.test(image.base64)){
+   current.imageUrl='data:image/'+image.type+';base64,'+image.base64
+  }else{
+   current.imageRetryAt=Date.now()+30000
+  }
+  for(const img of document.querySelectorAll('img[data-waiting]')){
+   if(img.dataset.waiting!==p.key)continue
+   delete img.dataset.waiting
+   if(current.imageUrl)img.src=current.imageUrl
+   else useFallback(img)
+  }
+ }
+}
+function needsCellImage(p){
+ return p.cellImage&&!p.imageUrl&&!(Date.now()<p.imageRetryAt)
+}
 function imageFor(p){
  const fallback='item'+p.img+'.webp'
- const cell=p.cellImage?` data-cell-key="${escapeText(p.key)}" referrerpolicy="no-referrer"`:''
+ if(needsCellImage(p)){
+  queueCellImage(p)
+  return `<img class="sheet" data-waiting="${escapeText(p.key)}" data-fallback="${fallback}" alt="" draggable="false">`
+ }
+ const cell=p.cellImage&&p.imageUrl?.startsWith('https:')?` data-cell-key="${escapeText(p.key)}" referrerpolicy="no-referrer"`:''
  return `<img${cell} src="${escapeText(p.imageUrl||fallback)}" class="${p.imageUrl?'sheet':''}" data-fallback="${fallback}" alt="" draggable="false" loading="lazy">`
 }
 // 長時間停在頁面時，延遲載入的儲存格圖片可能過期。共用一次請求，只更新圖片。
@@ -611,16 +665,14 @@ document.addEventListener('error',async e=>{
    img.dataset.retried='1'
    if(await retryCellImage(img))return
   }
-  img.classList.remove('sheet')
-  img.closest('.art')?.classList.remove('photo')
-  img.src=img.dataset.fallback
+  useFallback(img)
  }
 },true)
 function card(k){
  const p=products[k]
  return `<article class="card ${p.type==='gift'?'featured':''} ${cart[k]?'selected':''}" id="card${k}">
  <button class="add" data-act="plus" data-id="${k}" aria-label="加入 ${escapeText(p.name)}，${money(p.price)}">
- <span class="art${p.imageUrl?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
+ <span class="art${p.imageUrl||needsCellImage(p)?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name">${escapeText(p.name)}</span>
  ${productDateMarkup(p)}</button>
  <div class="bill"><span class="price"><span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
