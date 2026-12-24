@@ -54,7 +54,7 @@ h2{font-size:1.22rem;letter-spacing:.035em;font-weight:650}
 .card.selected{border-color:#c2abff;box-shadow:inset 0 0 0 1px #b298fa47;background:radial-gradient(100% 90% at 50% 25%,#38304e,#221e2d 70%)}
 .add{position:static;display:flex;flex-direction:column;gap:0;width:100%;align-items:stretch;text-align:left}
 .add:after{content:"";position:absolute;inset:0;border-radius:inherit}
-.art{position:relative;display:grid;place-items:center;aspect-ratio:1.55;margin-top:5px;pointer-events:none}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1.55;margin-top:5px;pointer-events:none;overflow:hidden}
 .art:before{content:"";position:absolute;inset:70% 18% 9%;background:radial-gradient(ellipse,#07050fd6 0%,transparent 68%);filter:blur(3px)}
 .art img{position:absolute;display:block;width:100%;height:auto;filter:drop-shadow(0 5px 7px #0c071e55);transition:transform .25s}
 .shine{position:absolute;left:20%;top:24%;width:9px;height:9px;opacity:.86;background:#dacfff;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
@@ -75,8 +75,7 @@ h2{font-size:1.22rem;letter-spacing:.035em;font-weight:650}
 .counter button svg{width:16px}
 .counter b{font-size:.92rem;text-align:center;min-width:21px;font-weight:550}
 @media(hover:hover){
- .card:hover{border-color:#796894}.card:hover .art:not(.photo) img{transform:translateY(-3px) scale(1.045)}
- .card:hover .photo img{transform:scale(1.025)}
+ .card:hover{border-color:#796894}.card:hover .art img{transform:translateY(-3px) scale(1.045)}
  .card:hover .plus,.plus:hover,.counter button:hover,.square:hover{background:var(--lilac);color:#131217}
 }
 .panel,dialog{background:var(--surface);border:1px solid var(--edge);border-radius:20px}
@@ -200,9 +199,21 @@ dialog textarea{font-size:.94rem;line-height:1.65;min-height:214px;margin:15px 0
 .grid .featured .name{font-size:1.04rem;margin-top:14px}
 .grid .price{white-space:nowrap}
 /* 使用與禮物盒相同的圖區；盒身在透明原圖中約佔卡片寬度的一半。 */
-.art.photo img{width:50%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:12%}
+.art{--product-size:51%}
+.art.photo img{width:var(--product-size);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:12%}
 .thumb img.sheet{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .art.photo i{display:none}
+/* 回聲原圖含透明邊，依圖案長邊統一到禮物盒的大小。 */
+.art:not(.photo) img{width:calc(var(--product-size) * 496 / var(--ink-size,253))}
+.art img[data-fallback="item1.webp"]{--ink-size:201}
+.art img[data-fallback="item2.webp"]{--ink-size:272}
+.art img[data-fallback="item3.webp"]{--ink-size:342}
+.art img[data-fallback="item4.webp"]{--ink-size:333}
+.art img[data-fallback="item5.webp"]{--ink-size:324}
+.art img[data-fallback="item6.webp"]{--ink-size:353}
+.art img[data-fallback="item10.webp"]{--ink-size:335}
+.art img[data-fallback="item11.webp"]{--ink-size:355}
+.art img[data-fallback="item12.webp"]{--ink-size:394}
 img[data-waiting]{background:linear-gradient(120deg,#262432,#383349,#24212f)}
 .thumb{position:relative}.thumb img.sheet{position:absolute;inset:0}
 .thumb img{max-height:100%}
