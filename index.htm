@@ -277,10 +277,13 @@ dialog li{margin:10px 0}
 .gift-shop .card{container-type:inline-size}
 .gift-shop .name{margin-inline:12px;height:2.8em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .gift-shop .flag{margin-inline:12px;font-size:.75rem;font-weight:400;color:#a7a3b5;height:1.25rem;line-height:1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gift-shop .bill{margin-inline:12px;min-height:2.4rem}
+.gift-shop .bill{margin-inline:12px;min-height:2.4rem;gap:6px}
+.gift-shop .plus,.gift-shop .counter{flex:none}
 .gift-shop .plus{margin-top:0}
 .gift-shop .flag .expiry{color:#e3a675}
-.gift-shop .price{align-self:flex-end;font-size:.9375rem;font-weight:500;color:#bdaee6}
+/* 只顯示第一行，空間不足時讓原價整段換到隱藏的第二行。 */
+.gift-shop .price{display:flex;flex:1;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:5px;height:1.4em;overflow:hidden;font-size:.9375rem;font-weight:500;color:#bdaee6}
+.gift-shop .price>*{flex:none}
 .gift-shop .price del{font-size:.72rem;color:#9995a5;line-height:1.4;text-decoration-thickness:1px}
 @container (max-width:720px){.gift-shop .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
@@ -298,7 +301,12 @@ dialog li{margin:10px 0}
  .gift-shop .selected .bill{margin-inline:8px}
  .gift-shop .selected .prefix{display:none}
 }
+@container (max-width:165px){
+ .gift-shop .bill{margin-inline:7px 5px;gap:4px}
+ .gift-shop .price{column-gap:4px;letter-spacing:-.02em}
+}
 @container (max-width:150px){
+ .gift-shop .price:has(del) .prefix{display:none}
  .gift-shop .flag{margin-inline:7px}
  .gift-shop .selected .bill{margin-inline:6px}
  .gift-shop .selected .counter button{width:24px}
@@ -708,7 +716,7 @@ function card(k){
  <span class="art${p.imageUrl||needsCellImage(p)?' photo':''}">${imageFor(p)}<i class="shine"></i><i class="shine sm"></i></span>
  <span class="name"${p.type==='gift'?' title="'+escapeText(p.name)+'"':''}>${escapeText(p.name)}</span>
  ${productDateMarkup(p)||(p.type==='gift'?'<span class="flag" aria-hidden="true"></span>':'')}</button>
- <div class="bill"><span class="price">${originalPrice?'<del>'+money(Number(originalPrice))+'</del>':''}<span class="prefix">NT</span>$ ${fmt(p.price)}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
+ <div class="bill"><span class="price"><span><span class="prefix">NT</span>$ ${fmt(p.price)}</span>${originalPrice?'<del>$'+fmt(Number(originalPrice))+'</del>':''}</span>${cart[k]?counter(k):`<button class="plus" data-act="plus" data-id="${k}" aria-label="增加 ${escapeText(p.name)}">${icon('plus')}</button>`}</div></article>`
 }
 function lines(edit=false){
  return entries().map(k=>{
