@@ -594,7 +594,7 @@ function saveCustomer(order){
 }
 
 const labels=['選擇品項','填寫資料','明細確認'],types=['代儲','代送']
-const paymentMethods=['網銀匯款','中信無卡','LINE Pay']
+const paymentMethods=['網銀匯款','中信無卡','LINE轉帳']
 const fields=[['fb','Facebook 名稱','請輸入聯絡用的 FB 名稱'],['nick','遊戲暱稱','請輸入遊戲內顯示的名稱'],['uid','遊戲 ID','請輸入遊戲 ID'],['paymentMethod','付款方式'],['note','訂單備註','多品項請備註指定時裝，或有其他需求也可以寫在這裡']]
 let step=0,kind=0,cart={},info=readCustomer(),past=[],toastTimer,modalType=''
 const modal=$('#modal')
